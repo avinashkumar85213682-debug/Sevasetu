@@ -6,32 +6,22 @@
 <title>SevaSetu | सेवासेतु — Har Kaam, Har Saaman, Ek Jagah</title>
 <style>
   :root {
-    --bg: #f8fafc;
-    --card: #ffffff;
-    --border: #e2e8f0;
-    --text: #0f172a;
-    --muted: #64748b;
-    --primary: #059669;
-    --primary-dark: #047857;
-    --primary-light: #ecfdf5;
-    --amber: #d97706;
-    --amber-light: #fffbeb;
-    --danger: #dc2626;
-    --blue: #2563eb;
+    --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0; --text: #0f172a;
+    --muted: #64748b; --primary: #059669; --primary-dark: #047857;
+    --primary-light: #ecfdf5; --amber: #d97706; --amber-light: #fffbeb;
+    --danger: #dc2626; --blue: #2563eb; --purple: #7c3aed;
     --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
   body { background: var(--bg); color: var(--text); padding-bottom: 100px; }
 
   header {
-    background: var(--card);
-    border-bottom: 1px solid var(--border);
-    position: sticky; top: 0; z-index: 40;
-    padding: 12px 16px;
+    background: var(--card); border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 40; padding: 12px 16px;
     box-shadow: 0 1px 4px rgba(0,0,0,0.04);
   }
   .header-inner {
-    max-width: 1100px; margin: 0 auto;
+    max-width: 1120px; margin: 0 auto;
     display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
   }
   .brand { display: flex; align-items: center; gap: 10px; }
@@ -57,73 +47,52 @@
   .btn-amber { background: var(--amber); color: #fff; border-color: var(--amber); }
   .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
   .btn-blue { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .btn-purple { background: var(--purple); color: #fff; border-color: var(--purple); }
   .btn-sm { padding: 5px 9px; font-size: 11px; }
 
   .badge-dot {
     background: var(--danger); color: #fff; font-size: 10px; font-weight: 700;
     padding: 1px 6px; border-radius: 99px; margin-left: 2px;
   }
-
-  main { max-width: 1100px; margin: 16px auto; padding: 0 14px; }
-
-  .tabs-wrap {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
-    gap: 8px; margin-bottom: 16px;
+  .sync-pill {
+    font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 99px;
+    background: #e2e8f0; color: #334155;
   }
+  .sync-pill.live { background: #d1fae5; color: #065f46; }
+
+  main { max-width: 1120px; margin: 16px auto; padding: 0 14px; }
+  .tabs-wrap { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; margin-bottom: 16px; }
   .tab-card {
-    background: var(--card); border: 1.5px solid var(--border);
-    border-radius: 12px; padding: 10px 6px; text-align: center;
-    cursor: pointer; position: relative; transition: 0.15s;
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 12px;
+    padding: 10px 6px; text-align: center; cursor: pointer; position: relative; transition: 0.15s;
   }
   .tab-card:hover { border-color: var(--primary); }
-  .tab-card.active {
-    border-color: var(--primary); background: var(--primary-light);
-    box-shadow: 0 2px 8px rgba(5,150,105,0.12);
-  }
+  .tab-card.active { border-color: var(--primary); background: var(--primary-light); box-shadow: 0 2px 8px rgba(5,150,105,0.12); }
   .tab-card .icon { font-size: 22px; display: block; margin-bottom: 3px; }
   .tab-card .label { font-size: 11px; font-weight: 700; color: var(--text); }
   .tab-count {
-    position: absolute; top: 5px; right: 5px;
-    background: var(--amber); color: #fff; font-size: 10px; font-weight: 800;
-    padding: 1px 6px; border-radius: 99px;
+    position: absolute; top: 5px; right: 5px; background: var(--amber); color: #fff;
+    font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 99px;
   }
 
   .toolbar {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 10px; flex-wrap: wrap; margin-bottom: 14px;
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 12px; padding: 10px 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    margin-bottom: 14px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px;
   }
-  .toggle-group {
-    display: inline-flex; background: #f1f5f9; border-radius: 8px; padding: 3px;
-  }
-  .toggle-btn {
-    padding: 6px 12px; border: none; background: transparent;
-    font-size: 12px; font-weight: 700; color: var(--muted); border-radius: 6px; cursor: pointer;
-  }
+  .toggle-group { display: inline-flex; background: #f1f5f9; border-radius: 8px; padding: 3px; }
+  .toggle-btn { padding: 6px 12px; border: none; background: transparent; font-size: 12px; font-weight: 700; color: var(--muted); border-radius: 6px; cursor: pointer; }
   .toggle-btn.active { background: var(--card); color: var(--primary); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
-  .notice {
-    background: var(--amber-light); border: 1px solid #fde68a; color: #92400e;
-    font-size: 12px; padding: 8px 12px; border-radius: 8px; margin-bottom: 14px;
-  }
+  .notice { background: var(--amber-light); border: 1px solid #fde68a; color: #92400e; font-size: 12px; padding: 8px 12px; border-radius: 8px; margin-bottom: 14px; }
 
-  .section-title { font-size: 15px; font-weight: 800; margin: 16px 0 10px; display: flex; align-items: center; justify-content: space-between; }
-
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .section-title { font-size: 15px; font-weight: 800; margin: 16px 0 10px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 12px; }
   .card {
     background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-    padding: 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between;
-    overflow: hidden;
+    padding: 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
   }
-  .card-media {
-    width: 100%; height: 145px; object-fit: cover; border-radius: 8px;
-    margin-bottom: 10px; border: 1px solid var(--border); background: #f1f5f9;
-  }
+  .card-media { width: 100%; height: 145px; object-fit: cover; border-radius: 8px; margin-bottom: 8px; border: 1px solid var(--border); background: #f1f5f9; }
   .card-top { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
-  .item-icon {
-    width: 38px; height: 38px; border-radius: 10px; background: #f1f5f9;
-    display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
-  }
+  .item-icon { width: 38px; height: 38px; border-radius: 10px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
   .card h3 { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
   .card .sub { font-size: 11px; color: var(--muted); }
   .price-row { display: flex; align-items: baseline; justify-content: space-between; margin: 8px 0; }
@@ -134,56 +103,32 @@
   .qty-ctrl button { width: 30px; height: 30px; border: none; background: #f8fafc; font-weight: 800; font-size: 15px; cursor: pointer; }
   .qty-ctrl span { min-width: 28px; text-align: center; font-size: 13px; font-weight: 700; }
 
-  .pill {
-    display: inline-block; font-size: 10px; font-weight: 700;
-    padding: 2px 7px; border-radius: 99px; background: #e2e8f0; color: #334155; margin: 2px 3px 2px 0;
-  }
+  .pill { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: #e2e8f0; color: #334155; margin: 2px 3px 2px 0; }
   .pill-green { background: #d1fae5; color: #065f46; }
   .pill-amber { background: #fef3c7; color: #92400e; }
   .pill-blue { background: #dbeafe; color: #1e40af; }
+  .pill-purple { background: #ede9fe; color: #5b21b6; }
 
-  .bottom-bar {
-    position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
-    background: var(--card); border-top: 1px solid var(--border);
-    box-shadow: 0 -4px 16px rgba(15,23,42,0.08);
-    padding: 10px 16px;
-  }
-  .bottom-inner {
-    max-width: 1100px; margin: 0 auto;
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  }
+  .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 45; background: var(--card); border-top: 1px solid var(--border); box-shadow: 0 -4px 16px rgba(15,23,42,0.08); padding: 10px 16px; }
+  .bottom-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .total-label { font-size: 11px; color: var(--muted); }
   .total-amt { font-size: 18px; font-weight: 800; color: var(--primary-dark); }
 
-  .modal-bg {
-    position: fixed; inset: 0; background: rgba(15,23,42,0.55);
-    display: none; align-items: center; justify-content: center;
-    z-index: 60; padding: 14px;
-  }
+  .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.55); display: none; align-items: center; justify-content: center; z-index: 60; padding: 14px; }
   .modal-bg.open { display: flex; }
-  .modal {
-    background: var(--card); border-radius: 16px; width: 100%; max-width: 640px;
-    max-height: 90vh; overflow-y: auto; padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.2);
-  }
+  .modal { background: var(--card); border-radius: 16px; width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto; padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.2); }
   .modal-lg { max-width: 920px; }
   .modal-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px; }
   .modal-head h2 { font-size: 16px; font-weight: 800; }
   .form-group { margin-bottom: 10px; }
   .form-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #334155; }
-  .form-group input, .form-group select, .form-group textarea {
-    width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
-    font-size: 13px; background: #fff; color: var(--text);
-  }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; background: #fff; color: var(--text); }
   .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .summary-box {
-    background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
-    padding: 12px; margin: 12px 0; font-size: 13px;
-  }
+  .check-row { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; }
+  .check-row label { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; cursor: pointer; }
+  .summary-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin: 12px 0; font-size: 13px; }
   .summary-line { display: flex; justify-content: space-between; margin: 4px 0; }
-  .inline-form {
-    background: var(--card); border: 1.5px dashed var(--primary); border-radius: 12px;
-    padding: 14px; margin-bottom: 14px; display: none;
-  }
+  .inline-form { background: var(--card); border: 1.5px dashed var(--primary); border-radius: 12px; padding: 14px; margin-bottom: 14px; display: none; }
   .inline-form.open { display: block; }
 
   table { width: 100%; border-collapse: collapse; font-size: 12px; }
@@ -213,10 +158,12 @@
       </div>
     </div>
     <div class="header-actions">
+      <span class="sync-pill" id="syncStatus">Offline Cache</span>
       <button class="btn" id="langToggle" onclick="toggleLang()">Switch to EN</button>
-      <button class="btn btn-primary" onclick="openWorkerRegModal()">🤝 <span data-i="joinPartner">सेवा पार्टनर</span></button>
-      <button class="btn btn-blue" onclick="openWorkerPanel()">🔔 <span data-i="partnerAlerts">पार्टनर अलर्ट</span> <span class="badge-dot" id="workerAlertBadge" style="display:none;">0</span></button>
-      <button class="btn" onclick="openAdminModal()">🔒 <span data-i="adminBtn">Admin</span></button>
+      <button class="btn btn-primary" onclick="openPartnerRegModal()">🤝 <span>Add a New Service Partner</span></button>
+      <button class="btn btn-purple" onclick="openTeacherRegModal()">👨‍🏫 <span>Add a New Teacher</span></button>
+      <button class="btn btn-blue" onclick="openWorkerPanel()">🔔 <span>Partner Alerts</span> <span class="badge-dot" id="workerAlertBadge" style="display:none;">0</span></button>
+      <button class="btn" onclick="openAdminModal()">🔒 <span>Admin</span></button>
     </div>
   </div>
 </header>
@@ -230,28 +177,27 @@
   <div class="grid" id="catalogGrid"></div>
 </main>
 
-<!-- Sticky Bottom Summary -->
 <div class="bottom-bar" id="bottomBar">
   <div class="bottom-inner">
     <div>
-      <div class="total-label" id="bottomLabel">कुल अनुमानित बिल (Approx. Estimate)</div>
+      <div class="total-label">कुल अनुमानित बिल (Approx. Estimate)</div>
       <div class="total-amt" id="bottomTotal">₹0</div>
     </div>
     <div style="display:flex; gap:8px;">
       <button class="btn" onclick="clearCart()">✕ Clear</button>
-      <button class="btn btn-primary" onclick="openCheckout()">📋 <span data-i="bookNow">ऑर्डर / बुक करें</span> (<span id="cartCount">0</span>)</button>
+      <button class="btn btn-primary" onclick="openCheckout()">📋 <span>ऑर्डर / बुक करें</span> (<span id="cartCount">0</span>)</button>
     </div>
   </div>
 </div>
 
-<!-- Video Player Modal -->
+<!-- Video Modal -->
 <div class="modal-bg" id="videoModal">
   <div class="modal">
     <div class="modal-head">
-      <h2 id="videoModalTitle">▶️ Product Video</h2>
+      <h2 id="videoModalTitle">▶️ Video</h2>
       <button class="btn btn-sm" onclick="closeVideoModal()">✕</button>
     </div>
-    <div id="videoModalBody" style="width:100%;"></div>
+    <div id="videoModalBody"></div>
   </div>
 </div>
 
@@ -259,23 +205,16 @@
 <div class="modal-bg" id="checkoutModal">
   <div class="modal">
     <div class="modal-head">
-      <h2 data-i="checkoutTitle">डिजिटल पर्ची व बुकिंग / Digital Parchi</h2>
+      <h2>डिजिटल पर्ची व बुकिंग / Digital Parchi</h2>
       <button class="btn btn-sm" onclick="closeModal('checkoutModal')">✕</button>
     </div>
     <div id="checkoutItems" class="summary-box"></div>
     <div class="form-row">
-      <div class="form-group">
-        <label>आपका नाम / Name *</label>
-        <input id="cName" placeholder="e.g. Ramesh Kumar">
-      </div>
-      <div class="form-group">
-        <label>मोबाइल नंबर / Mobile *</label>
-        <input id="cPhone" type="tel" placeholder="10 digit number">
-      </div>
+      <div class="form-group"><label>आपका नाम / Name *</label><input id="cName" placeholder="e.g. Ramesh Kumar"></div>
+      <div class="form-group"><label>मोबाइल नंबर / Mobile *</label><input id="cPhone" type="tel" placeholder="10 digit number"></div>
     </div>
     <div class="form-row">
-      <div class="form-group">
-        <label>गाँव / क्षेत्र / Area *</label>
+      <div class="form-group"><label>गाँव / क्षेत्र / Area *</label>
         <select id="cArea">
           <option value="Harnatand">Harnatand (हरनाटांड)</option>
           <option value="Mahuawa Kataharwa">Mahuawa Kataharwa (महुअवा कटहरवा)</option>
@@ -285,59 +224,80 @@
           <option value="Other">Other / अन्य</option>
         </select>
       </div>
-      <div class="form-group">
-        <label>पेमेंट तरीका / Payment Mode</label>
+      <div class="form-group"><label>पेमेंट तरीका / Payment Mode</label>
         <select id="cPay">
           <option value="Rate Lock OTP + COD/UPI">Rate Lock OTP + Cash/UPI</option>
-          <option value="40-40-20 Milestone">40-40-20 Milestone (बड़े काम)</option>
-          <option value="25% Token Advance">25% Token Advance (मटेरियल)</option>
+          <option value="40-40-20 Milestone">40-40-20 Milestone</option>
+          <option value="25% Token Advance">25% Token Advance</option>
         </select>
       </div>
     </div>
-    <div class="form-group">
-      <label>पूरा पता / समस्या का विवरण / Address or Note</label>
-      <textarea id="cAddr" rows="2" placeholder="Landmark, gate color, ya kaam ki jaankari..."></textarea>
-    </div>
+    <div class="form-group"><label>पूरा पता / Address or Note</label><textarea id="cAddr" rows="2"></textarea></div>
     <div class="summary-box" id="payBreakdown"></div>
     <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;">
       <button class="btn" onclick="shareWhatsApp()">💬 WhatsApp पर्ची भेजें</button>
-      <button class="btn btn-primary" onclick="submitOrder()">✅ Confirm Order / ऑर्डर पक्का करें</button>
+      <button class="btn btn-primary" onclick="submitOrder()">✅ Confirm Order</button>
     </div>
   </div>
 </div>
 
 <!-- Service Partner Registration Modal -->
-<div class="modal-bg" id="workerRegModal">
+<div class="modal-bg" id="partnerRegModal">
   <div class="modal">
     <div class="modal-head">
-      <h2 data-i="partnerRegTitle">🤝 नया सदस्य / सेवा पार्टनर रजिस्ट्रेशन</h2>
-      <button class="btn btn-sm" onclick="closeModal('workerRegModal')">✕</button>
+      <h2>🤝 Add a New Service Partner</h2>
+      <button class="btn btn-sm" onclick="closeModal('partnerRegModal')">✕</button>
     </div>
     <div class="form-row">
-      <div class="form-group">
-        <label>नाम / Full Name *</label>
-        <input id="wName" placeholder="e.g. Suresh Sharma">
-      </div>
-      <div class="form-group">
-        <label>मोबाइल नंबर / Mobile *</label>
-        <input id="wPhone" type="tel" placeholder="10 digit number">
-      </div>
+      <div class="form-group"><label>नाम / Full Name *</label><input id="wName"></div>
+      <div class="form-group"><label>मोबाइल नंबर / Mobile *</label><input id="wPhone" type="tel"></div>
     </div>
     <div class="form-row">
-      <div class="form-group">
-        <label>कैटेगरी चुनें / Category *</label>
+      <div class="form-group"><label>Trade Category *</label>
         <select id="wCat">
-          <option value="electrician">⚡ Electrician (इलेक्ट्रीशियन)</option>
-          <option value="plumber">🔧 Plumber (प्लंबर)</option>
-          <option value="carpenter">🪚 Carpenter (बढ़ई)</option>
-          <option value="mason">🧱 Rajmistri (राजमिस्त्री)</option>
-          <option value="painter">🎨 Painter (पेंटर)</option>
-          <option value="teachers">👨‍🏫 Teacher (शिक्षक)</option>
+          <option value="electrician">⚡ Electrician</option>
+          <option value="plumber">🔧 Plumber</option>
+          <option value="carpenter">🪚 Carpenter</option>
+          <option value="mason">🧱 Rajmistri</option>
+          <option value="painter">🎨 Painter</option>
         </select>
       </div>
-      <div class="form-group">
-        <label>गाँव / क्षेत्र / Area *</label>
+      <div class="form-group"><label>Area *</label>
         <select id="wArea">
+          <option value="Harnatand">Harnatand</option>
+          <option value="Mahuawa Kataharwa">Mahuawa Kataharwa</option>
+          <option value="Kataiya">Kataiya</option>
+          <option value="Sidhaw">Sidhaw</option>
+          <option value="Bagaha">Bagaha</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Experience (yrs)</label><input id="wExp" type="number" value="3"></div>
+      <div class="form-group"><label>Visiting Fee (₹)</label><input id="wFee" type="number" value="100"></div>
+    </div>
+    <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="registerPartner()">✅ Submit Partner Registration</button>
+  </div>
+</div>
+
+<!-- Separate Teacher Registration Modal (with Photo) -->
+<div class="modal-bg" id="teacherRegModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>👨‍🏫 नया शिक्षक रजिस्ट्रेशन / Add a New Teacher</h2>
+      <button class="btn btn-sm" onclick="closeModal('teacherRegModal')">✕</button>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>शिक्षक का नाम / Teacher Name *</label><input id="trName" placeholder="e.g. Arvind Kumar"></div>
+      <div class="form-group"><label>मोबाइल नंबर / Mobile *</label><input id="trPhone" type="tel" placeholder="10 digit number"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>विषय व कक्षा / Subjects & Classes *</label><input id="trSub" placeholder="e.g. Math & Science (6th-10th)"></div>
+      <div class="form-group"><label>योग्यता / Qualification *</label><input id="trQual" placeholder="e.g. B.Sc / B.Ed / M.A."></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>गाँव / क्षेत्र / Area *</label>
+        <select id="trArea">
           <option value="Harnatand">Harnatand (हरनाटांड)</option>
           <option value="Mahuawa Kataharwa">Mahuawa Kataharwa (महुअवा कटहरवा)</option>
           <option value="Kataiya">Kataiya (कटैया)</option>
@@ -345,38 +305,34 @@
           <option value="Bagaha">Bagaha (बगहा)</option>
         </select>
       </div>
+      <div class="form-group"><label>अनुभव (साल) / Experience</label><input id="trExp" type="number" value="2"></div>
     </div>
     <div class="form-row">
-      <div class="form-group">
-        <label>अनुभव (साल) / Experience (yrs)</label>
-        <input id="wExp" type="number" min="0" value="3">
-      </div>
-      <div class="form-group">
-        <label>विज़िटिंग चार्ज (₹) / Visiting Fee</label>
-        <input id="wFee" type="number" min="0" value="100">
+      <div class="form-group"><label>अपेक्षित वेतन (₹/माह)</label><input id="trSal" type="number" value="7000"></div>
+      <div class="form-group"><label>उपलब्धता / Mode</label>
+        <select id="trMode">
+          <option value="School & Coaching">School & Coaching</option>
+          <option value="Home Tuition">Home Tuition</option>
+          <option value="Hostel Warden / Tutor">Hostel Warden / Tutor</option>
+        </select>
       </div>
     </div>
-    <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="registerWorker()">✅ Submit Registration / रजिस्टर करें</button>
-    <p style="font-size:11px; color:var(--muted); margin-top:8px;">* Admin अनुमोदन (Approve) के बाद आपका नाम चुनी हुई कैटेगरी में दिखेगा।</p>
+    <div class="form-group">
+      <label>📷 शिक्षक की फोटो / Teacher Photo (URL या Upload)</label>
+      <input id="trImgUrl" placeholder="https://... (recommended for Firebase)" style="margin-bottom:5px;">
+      <input id="trImgFile" type="file" accept="image/*" onchange="handleTeacherImgFile(this)">
+      <div id="trImgPreview" style="margin-top:6px;"></div>
+    </div>
+    <button class="btn btn-purple" style="width:100%; justify-content:center;" onclick="registerTeacher()">✅ Submit Teacher Registration</button>
+    <p style="font-size:11px; color:var(--muted); margin-top:8px;">* Admin अनुमोदन (Approve) के बाद प्रोफ़ाइल Teachers टैब में दिखेगी।</p>
   </div>
 </div>
 
-<!-- Service Partner Notification & Accept Panel -->
+<!-- Partner Alerts Modal -->
 <div class="modal-bg" id="workerPanelModal">
   <div class="modal modal-lg">
-    <div class="modal-head">
-      <h2>🔔 Partner Alerts — अलर्ट व मैप</h2>
-      <button class="btn btn-sm" onclick="closeModal('workerPanelModal')">✕</button>
-    </div>
-    <div class="form-row" style="margin-bottom:12px;">
-      <div class="form-group">
-        <label>अपना प्रोफ़ाइल चुनें / Select Partner</label>
-        <select id="activeWorkerSelect" onchange="renderWorkerPanel()"></select>
-      </div>
-      <div style="display:flex; align-items:flex-end; padding-bottom:10px;">
-        <span style="font-size:12px; color:var(--muted);">* आपकी कैटेगरी के नए ऑर्डर यहाँ दिखते हैं।</span>
-      </div>
-    </div>
+    <div class="modal-head"><h2>🔔 Partner Alerts</h2><button class="btn btn-sm" onclick="closeModal('workerPanelModal')">✕</button></div>
+    <div class="form-group"><label>Select Partner</label><select id="activeWorkerSelect" onchange="renderWorkerPanel()"></select></div>
     <div id="workerOrdersList"></div>
   </div>
 </div>
@@ -384,21 +340,16 @@
 <!-- Admin Modal -->
 <div class="modal-bg" id="adminModal">
   <div class="modal modal-lg">
-    <div class="modal-head">
-      <h2>🔒 Admin Panel (PIN: 1234)</h2>
-      <button class="btn btn-sm" onclick="closeModal('adminModal')">✕</button>
-    </div>
+    <div class="modal-head"><h2>🔒 Admin Panel (PIN: 1234)</h2><button class="btn btn-sm" onclick="closeModal('adminModal')">✕</button></div>
     <div id="adminLoginBox">
-      <div class="form-group">
-        <label>Enter Admin PIN (Default: 1234)</label>
-        <input id="adminPinInput" type="password" placeholder="1234">
-      </div>
-      <button class="btn btn-primary" onclick="loginAdmin()">Unlock Admin Panel</button>
+      <div class="form-group"><label>Enter Admin PIN</label><input id="adminPinInput" type="password" placeholder="1234"></div>
+      <button class="btn btn-primary" onclick="loginAdmin()">Unlock</button>
     </div>
     <div id="adminContent" style="display:none;">
       <div class="admin-tabs">
         <button class="btn btn-primary" id="adTabOrders" onclick="switchAdminTab('orders')">📦 Orders</button>
         <button class="btn" id="adTabWorkers" onclick="switchAdminTab('workers')">🤝 Service Partners</button>
+        <button class="btn" id="adTabTeachers" onclick="switchAdminTab('teachers')">👨‍🏫 Teachers</button>
         <button class="btn" id="adTabRates" onclick="switchAdminTab('rates')">💰 Rates / Products & Media</button>
       </div>
       <div id="adminBody"></div>
@@ -407,13 +358,16 @@
 </div>
 
 <script>
+// Replace with your Firebase Realtime Database project keys to enable live cross-device sync
+const FIREBASE_CONFIG = {
+  apiKey: "",
+  databaseURL: ""
+};
+
 const DEFAULT_COORDS = {
-  "Harnatand": [27.3265, 83.9912],
-  "Mahuawa Kataharwa": [27.3350, 84.0020],
-  "Kataiya": [27.3401, 83.9810],
-  "Sidhaw": [27.3112, 83.9720],
-  "Bagaha": [27.0985, 84.0902],
-  "Other": [27.3300, 83.9950]
+  "Harnatand": [27.3265, 83.9912], "Mahuawa Kataharwa": [27.3350, 84.0020],
+  "Kataiya": [27.3401, 83.9810], "Sidhaw": [27.3112, 83.9720],
+  "Bagaha": [27.0985, 84.0902], "Other": [27.3300, 83.9950]
 };
 
 const TABS = [
@@ -430,54 +384,21 @@ const TABS = [
 
 const DEFAULT_CATALOG = [
   { id: 'e1', cat: 'electrician', icon: '💡', hi: 'स्विच / सॉकेट / फैन रिपेयर', en: 'Switch / Socket / Fan Repair', unit: 'job', minL: 100, maxL: 250, minF: 200, maxF: 450, img: '', video: '' },
-  { id: 'e2', cat: 'electrician', icon: '🔌', hi: 'रूम वायरिंग (प्रति पॉइंट)', en: 'Room Wiring (per point)', unit: 'point', minL: 150, maxL: 300, minF: 450, maxF: 850, img: '', video: '' },
-  { id: 'e3', cat: 'electrician', icon: '⚙️', hi: 'MCB / मेन बोर्ड फिटिंग', en: 'MCB / Main Board Fitting', unit: 'board', minL: 250, maxL: 500, minF: 900, maxF: 1800, img: '', video: '' },
-  { id: 'e4', cat: 'electrician', icon: '🔋', hi: 'इनवर्टर / स्टेबलाइज़र कनेक्शन', en: 'Inverter / Stabilizer Setup', unit: 'job', minL: 300, maxL: 600, minF: 500, maxF: 900, img: '', video: '' },
-  { id: 'p1', cat: 'plumber', icon: '🚰', hi: 'नल / मिक्सर / लीकेज रिपेयर', en: 'Tap / Mixer / Leakage Fix', unit: 'job', minL: 120, maxL: 300, minF: 350, maxF: 750, img: '', video: '' },
-  { id: 'p2', cat: 'plumber', icon: '🚿', hi: 'बाथरूम फिटिंग (प्रति पॉइंट)', en: 'Bathroom Fitting (per point)', unit: 'point', minL: 350, maxL: 700, minF: 850, maxF: 1600, img: '', video: '' },
-  { id: 'p3', cat: 'plumber', icon: '🛢️', hi: 'पानी टंकी फिटिंग (500-1000L)', en: 'Water Tank Fitting', unit: 'tank', minL: 400, maxL: 800, minF: 900, maxF: 1500, img: '', video: '' },
-  { id: 'c1', cat: 'carpenter', icon: '🚪', hi: 'दरवाज़ा लॉक / कब्ज़ा रिपेयर', en: 'Door Lock / Hinge Repair', unit: 'door', minL: 150, maxL: 350, minF: 400, maxF: 900, img: '', video: '' },
-  { id: 'c2', cat: 'carpenter', icon: '🪟', hi: 'खिड़की / प्लाईवुड फिटिंग', en: 'Window / Plywood Fitting', unit: 'sq ft', minL: 80, maxL: 160, minF: 250, maxF: 450, img: '', video: '' },
-  { id: 'c3', cat: 'carpenter', icon: '🛏️', hi: 'अलमारी / बेड / टेबल मेकिंग', en: 'Almirah / Bed / Table Making', unit: 'sq ft', minL: 250, maxL: 500, minF: 900, maxF: 1800, img: '', video: '' },
-  { id: 'm1', cat: 'mason', icon: '🧱', hi: 'दीवार चुनाई (प्रति sq ft)', en: 'Brick Wall Work', unit: 'sq ft', minL: 22, maxL: 35, minF: 95, maxF: 145, img: '', video: '' },
-  { id: 'm2', cat: 'mason', icon: '🪣', hi: 'प्लास्टर कार्य (प्रति sq ft)', en: 'Plaster Work', unit: 'sq ft', minL: 14, maxL: 24, minF: 35, maxF: 55, img: '', video: '' },
-  { id: 'm3', cat: 'mason', icon: '🧰', hi: 'टाइल्स / मार्बल फिटिंग', en: 'Tiles / Marble Fitting', unit: 'sq ft', minL: 20, maxL: 38, minF: 75, maxF: 135, img: '', video: '' },
-  { id: 'pt1', cat: 'painter', icon: '🖌️', hi: 'वॉल पुट्टी (2 कोट)', en: 'Wall Putty (2 Coats)', unit: 'sq ft', minL: 6, maxL: 10, minF: 14, maxF: 22, img: '', video: '' },
-  { id: 'pt2', cat: 'painter', icon: '🎨', hi: 'इंटीरियर इमल्शन पेंट (2 कोट)', en: 'Interior Emulsion Paint', unit: 'sq ft', minL: 7, maxL: 12, minF: 18, maxF: 30, img: '', video: '' },
-  { id: 'pt3', cat: 'painter', icon: '🏡', hi: 'एक्सटीरियर वेदरप्रूफ पेंट', en: 'Exterior Weatherproof Paint', unit: 'sq ft', minL: 8, maxL: 14, minF: 22, maxF: 36, img: '', video: '' },
-  { id: 'pt4', cat: 'painter', icon: '🚪', hi: 'दरवाज़ा / ग्रिल इनेमल पेंट', en: 'Door / Grill Enamel Paint', unit: 'sq ft', minL: 10, maxL: 16, minF: 25, maxF: 40, img: '', video: '' },
-  { id: 'cm1', cat: 'construction', icon: '🧱', hi: 'लाल ईंट (1st Class)', en: 'Red Clay Bricks', unit: '1000 pcs', price: 8500, img: '', video: '' },
-  { id: 'cm2', cat: 'construction', icon: '🛍️', hi: 'सीमेंट (OPC / PPC 50kg)', en: 'Cement (50kg Bag)', unit: 'bag', price: 390, img: '', video: '' },
-  { id: 'cm3', cat: 'construction', icon: '🔩', hi: 'सरिया TMT (8mm-16mm)', en: 'TMT Sariya Steel', unit: 'quintal', price: 6400, img: '', video: '' },
-  { id: 'cm4', cat: 'construction', icon: '🏜️', hi: 'बालू / रेत (River Sand)', en: 'River Sand (Balu)', unit: '100 cft', price: 5200, img: '', video: '' },
-  { id: 'cm5', cat: 'construction', icon: '🪨', hi: 'गिट्टी (10mm / 20mm)', en: 'Aggregate (Gitti)', unit: '100 cft', price: 6800, img: '', video: '' },
-  { id: 'cm6', cat: 'construction', icon: '🧵', hi: 'बाइंडिंग वायर (Binding Wire)', en: 'Binding Wire', unit: 'kg', price: 85, img: '', video: '' },
-  { id: 'cm7', cat: 'construction', icon: '💧', hi: 'Dr. Fixit वॉटरप्रूफिंग (5L)', en: 'Waterproofing Chemical', unit: 'jar', price: 1150, img: '', video: '' },
+  { id: 'cm2', cat: 'construction', icon: '🛍️', hi: 'सीमेंट (50kg Bag)', en: 'Cement (50kg Bag)', unit: 'bag', price: 390, img: '', video: '' },
   { id: 'hs1', cat: 'houseshop', icon: '🪣', hi: 'इंटीरियर पेंट बाल्टी (20L)', en: 'Interior Paint Bucket (20L)', unit: 'bucket', price: 3400, img: '', video: '' },
-  { id: 'hs2', cat: 'houseshop', icon: '⬜', hi: 'फ्लोर टाइल्स (2×2 ft Box)', en: 'Floor Tiles Box', unit: 'box', price: 620, img: '', video: '' },
-  { id: 'hs3', cat: 'houseshop', icon: '🚪', hi: 'फ्लश डोर (Flush Door)', en: 'Flush Door', unit: 'door', price: 2400, img: '', video: '' },
-  { id: 'hs4', cat: 'houseshop', icon: '🛢️', hi: 'वॉटर टैंक (1000L Triple Layer)', en: 'Water Tank 1000L', unit: 'tank', price: 5800, img: '', video: '' },
-  { id: 'hs5', cat: 'houseshop', icon: '💡', hi: 'LED सीलिंग पैनल लाइट (15W)', en: 'LED Ceiling Panel Light', unit: 'pcs', price: 320, img: '', video: '' }
+  { id: 'hs4', cat: 'houseshop', icon: '🛢️', hi: 'वॉटर टैंक (1000L)', en: 'Water Tank 1000L', unit: 'tank', price: 5800, img: '', video: '' }
 ];
 
 const DEFAULT_WORKERS = [
-  { id: 'w1', name: 'Raju Sharma', phone: '9876543210', cat: 'electrician', area: 'Harnatand', exp: 6, fee: 100, approved: true },
-  { id: 'w2', name: 'Manoj Prasad', phone: '9876543211', cat: 'plumber', area: 'Mahuawa Kataharwa', exp: 5, fee: 120, approved: true },
-  { id: 'w3', name: 'Suresh Vishwakarma', phone: '9876543212', cat: 'carpenter', area: 'Harnatand', exp: 8, fee: 150, approved: true },
-  { id: 'w4', name: 'Dinesh Painter', phone: '9876543213', cat: 'painter', area: 'Sidhaw', exp: 4, fee: 100, approved: true },
-  { id: 'w5', name: 'Sunil Mason', phone: '9876543214', cat: 'mason', area: 'Kataiya', exp: 10, fee: 150, approved: true }
+  { id: 'w1', name: 'Raju Sharma', phone: '9876543210', cat: 'electrician', area: 'Harnatand', exp: 6, fee: 100, approved: true }
 ];
 
 const DEFAULT_RENTALS = [
-  { id: 'r1', title: 'Single Student Room (Near Chowk)', owner: 'Ram Prakash', phone: '9800011122', area: 'Harnatand', rent: 1800, tags: ['Wi-Fi', '24x7 Water', 'Study Desk'] },
-  { id: 'r2', title: 'Double Sharing Boys Room', owner: 'Bhola Yadav', phone: '9800011123', area: 'Harnatand', rent: 1200, tags: ['Attached Bath', 'Inverter'] },
-  { id: 'r3', title: '1BHK Family Portion (Ground Floor)', owner: 'Santosh Ji', phone: '9800011124', area: 'Mahuawa Kataharwa', rent: 3500, tags: ['Parking', 'Water', 'Kitchen'] }
+  { id: 'r1', title: 'Single Student Room (Near Chowk)', owner: 'Ram Prakash', phone: '9800011122', area: 'Harnatand', spec: '160 sq ft', rent: 1800, meterRule: 'Sub-meter', meterRate: 8, tenants: ['Students','Boys'], tags: ['Wi-Fi','Water'], photos: [], img: '', video: '' }
 ];
 
 const DEFAULT_TEACHERS = [
-  { id: 't1', name: 'Amit Sir', subject: 'Math & Science (9th-12th)', qual: 'B.Sc / B.Ed', area: 'Harnatand', phone: '9700011122', salary: 8000 },
-  { id: 't2', name: 'Priya Ma\'am', subject: 'English & Spoken', qual: 'M.A. English', area: 'Harnatand', phone: '9700011123', salary: 6500 },
-  { id: 't3', name: 'Gautam Sir', subject: 'All Subjects (Class 1-8)', qual: 'Graduate / D.El.Ed', area: 'Mahuawa Kataharwa', phone: '9700011124', salary: 5500 }
+  { id: 't1', name: 'Amit Sir', subject: 'Math & Science (9th-12th)', qual: 'B.Sc / B.Ed', area: 'Harnatand', exp: 6, mode: 'School & Coaching', phone: '9700011122', salary: 8000, img: '', approved: true }
 ];
 
 let lang = localStorage.getItem('ss_lang') || 'hi';
@@ -491,609 +412,214 @@ let teachers = JSON.parse(localStorage.getItem('ss_teachers') || 'null') || DEFA
 let orders = JSON.parse(localStorage.getItem('ss_orders') || '[]');
 let adminTab = 'orders';
 let tempNewImgBase64 = '';
+let tempTeacherImgBase64 = '';
 
-function saveAll() {
-  localStorage.setItem('ss_catalog', JSON.stringify(catalog));
-  localStorage.setItem('ss_workers', JSON.stringify(workers));
-  localStorage.setItem('ss_rentals', JSON.stringify(rentals));
-  localStorage.setItem('ss_teachers', JSON.stringify(teachers));
-  localStorage.setItem('ss_orders', JSON.stringify(orders));
+function safeSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { alert('Local storage full! Use URLs for photos.'); } }
+function saveAll(skipCloud = false) {
+  safeSet('ss_catalog', catalog);
+  safeSet('ss_workers', workers);
+  safeSet('ss_rentals', rentals);
+  safeSet('ss_teachers', teachers);
+  safeSet('ss_orders', orders);
+  if (!skipCloud && FIREBASE_CONFIG.databaseURL) {
+    const base = FIREBASE_CONFIG.databaseURL.replace(/\/$/, '');
+    fetch(`${base}/sevasetu.json`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ catalog, workers, rentals, teachers, orders, updatedAt: Date.now() })
+    }).catch(() => {});
+  }
 }
 
-function toggleLang() {
-  lang = lang === 'hi' ? 'en' : 'hi';
-  localStorage.setItem('ss_lang', lang);
-  applyLang();
-  renderAll();
+async function pullCloudOnce() {
+  if (!FIREBASE_CONFIG.databaseURL) return;
+  const base = FIREBASE_CONFIG.databaseURL.replace(/\/$/, '');
+  try {
+    const res = await fetch(`${base}/sevasetu.json`);
+    const data = await res.json();
+    if (!data) return;
+    if (Array.isArray(data.catalog)) catalog = data.catalog;
+    if (Array.isArray(data.workers)) workers = data.workers;
+    if (Array.isArray(data.rentals)) rentals = data.rentals;
+    if (Array.isArray(data.teachers)) teachers = data.teachers;
+    if (Array.isArray(data.orders)) orders = data.orders;
+    saveAll(true);
+    const pill = document.getElementById('syncStatus');
+    pill.textContent = 'Firebase Live';
+    pill.classList.add('live');
+    renderAll();
+  } catch (_) {}
 }
 
-function applyLang() {
-  const dict = {
-    joinPartner: lang === 'hi' ? 'सेवा पार्टनर' : 'Service Partner',
-    partnerAlerts: lang === 'hi' ? 'पार्टनर अलर्ट' : 'Partner Alerts',
-    partnerRegTitle: lang === 'hi' ? '🤝 नया सदस्य / सेवा पार्टनर रजिस्ट्रेशन' : '🤝 Join New Member / Service Partner',
-    adminBtn: 'Admin',
-    bookNow: lang === 'hi' ? 'ऑर्डर / बुक करें' : 'Order / Book',
-    checkoutTitle: lang === 'hi' ? 'डिजिटल पर्ची व बुकिंग' : 'Digital Parchi & Booking'
-  };
-  document.querySelectorAll('[data-i]').forEach(el => {
-    const k = el.getAttribute('data-i');
-    if (dict[k]) el.textContent = dict[k];
-  });
-  document.getElementById('langToggle').textContent = lang === 'hi' ? 'Switch to EN' : 'हिंदी में देखें';
-}
-
-function toYouTubeEmbed(url) {
-  if (!url) return '';
-  const m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/);
-  return m ? `https://www.youtube.com/embed/${m[1]}` : '';
-}
-
+function toggleLang() { lang = lang === 'hi' ? 'en' : 'hi'; localStorage.setItem('ss_lang', lang); document.getElementById('langToggle').textContent = lang === 'hi' ? 'Switch to EN' : 'हिंदी में देखें'; renderAll(); }
+function switchTab(id) { activeTab = id; renderAll(); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 function openVideoModal(title, url) {
   document.getElementById('videoModalTitle').textContent = '▶️ ' + title;
-  const yt = toYouTubeEmbed(url);
-  const body = document.getElementById('videoModalBody');
-  if (yt) {
-    body.innerHTML = `<iframe src="${yt}" style="width:100%;height:320px;border:0;border-radius:10px;" allowfullscreen></iframe>`;
-  } else {
-    body.innerHTML = `<video src="${url}" controls autoplay style="width:100%;max-height:360px;border-radius:10px;background:#000;"></video>`;
-  }
+  const m = (url || '').match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/);
+  document.getElementById('videoModalBody').innerHTML = m
+    ? `<iframe src="https://www.youtube.com/embed/${m[1]}" style="width:100%;height:320px;border:0;border-radius:10px;" allowfullscreen></iframe>`
+    : `<video src="${url}" controls autoplay style="width:100%;max-height:360px;border-radius:10px;background:#000;"></video>`;
   document.getElementById('videoModal').classList.add('open');
 }
+function closeVideoModal() { document.getElementById('videoModalBody').innerHTML = ''; closeModal('videoModal'); }
 
-function closeVideoModal() {
-  document.getElementById('videoModalBody').innerHTML = '';
-  closeModal('videoModal');
+function handleTeacherImgFile(input) {
+  const f = input.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = e => { tempTeacherImgBase64 = e.target.result; document.getElementById('trImgPreview').innerHTML = `<img src="${tempTeacherImgBase64}" class="thumb-mini" style="width:68px;height:52px;">`; };
+  r.readAsDataURL(f);
+}
+function openTeacherRegModal() { tempTeacherImgBase64 = ''; document.getElementById('trImgPreview').innerHTML = ''; document.getElementById('teacherRegModal').classList.add('open'); }
+function registerTeacher() {
+  const name = document.getElementById('trName').value.trim();
+  const phone = document.getElementById('trPhone').value.trim();
+  const subject = document.getElementById('trSub').value.trim();
+  const qual = document.getElementById('trQual').value.trim() || 'Graduate';
+  const area = document.getElementById('trArea').value;
+  const exp = Number(document.getElementById('trExp').value) || 1;
+  const salary = Number(document.getElementById('trSal').value) || 5000;
+  const mode = document.getElementById('trMode').value;
+  const img = tempTeacherImgBase64 || document.getElementById('trImgUrl').value.trim();
+  if (!name || !phone || !subject) return alert('Name, Mobile aur Subject zaroori hai!');
+  teachers.unshift({ id: 't' + Date.now(), name, phone, subject, qual, area, exp, salary, mode, img, approved: false });
+  saveAll(); closeModal('teacherRegModal');
+  alert('✅ Teacher registration submit ho gaya! Admin approval ke baad profile Teachers tab mein dikhegi.');
 }
 
-function getCatCount(tabId) {
-  return Object.entries(cart).reduce((sum, [id, qty]) => {
-    if (!qty) return sum;
-    if (tabId === 'rental' && id.startsWith('rent_')) return sum + qty;
-    if (tabId === 'teachers' && id.startsWith('tch_')) return sum + qty;
-    const item = catalog.find(x => x.id === id);
-    return item && item.cat === tabId ? sum + qty : sum;
-  }, 0);
+function openPartnerRegModal() { document.getElementById('partnerRegModal').classList.add('open'); }
+function registerPartner() {
+  const name = document.getElementById('wName').value.trim();
+  const phone = document.getElementById('wPhone').value.trim();
+  if (!name || !phone) return alert('Naam aur Mobile zaroori hai!');
+  workers.unshift({ id: 'w' + Date.now(), name, phone, cat: document.getElementById('wCat').value, area: document.getElementById('wArea').value, exp: Number(document.getElementById('wExp').value)||1, fee: Number(document.getElementById('wFee').value)||100, approved: false });
+  saveAll(); closeModal('partnerRegModal'); alert('✅ Service Partner registration submit ho gaya!');
 }
 
 function renderTabs() {
-  const el = document.getElementById('tabsContainer');
-  el.innerHTML = TABS.map(t => {
-    const cnt = getCatCount(t.id);
-    return `<div class="tab-card ${activeTab === t.id ? 'active' : ''}" onclick="switchTab('${t.id}')">
-      ${cnt > 0 ? `<span class="tab-count">${cnt}</span>` : ''}
-      <span class="icon">${t.icon}</span>
-      <span class="label">${lang === 'hi' ? t.hi : t.en}</span>
-    </div>`;
-  }).join('');
-}
-
-function switchTab(id) { activeTab = id; renderAll(); }
-
-function renderMediaBlock(item) {
-  const imgHtml = item.img ? `<img class="card-media" src="${item.img}" alt="${item.en}" onerror="this.style.display='none'">` : '';
-  const vidBtn = item.video ? `<button class="btn btn-sm btn-blue" onclick="openVideoModal('${(lang==='hi'?item.hi:item.en).replace(/'/g,'')}','${item.video.replace(/'/g,'')}')">▶️ Video</button>` : '';
-  return { imgHtml, vidBtn };
+  document.getElementById('tabsContainer').innerHTML = TABS.map(t => `<div class="tab-card ${activeTab===t.id?'active':''}" onclick="switchTab('${t.id}')"><span class="icon">${t.icon}</span><span class="label">${lang==='hi'?t.hi:t.en}</span></div>`).join('');
 }
 
 function renderAll() {
   renderTabs();
   const tab = TABS.find(t => t.id === activeTab);
-  const tb = document.getElementById('tabToolbar');
-  const nt = document.getElementById('tabNotice');
-  const sp = document.getElementById('specialSection');
-  const hd = document.getElementById('catalogHeading');
-  const gr = document.getElementById('catalogGrid');
+  const tb = document.getElementById('tabToolbar'), nt = document.getElementById('tabNotice'), sp = document.getElementById('specialSection'), hd = document.getElementById('catalogHeading'), gr = document.getElementById('catalogGrid');
   tb.innerHTML = ''; nt.innerHTML = ''; sp.innerHTML = ''; hd.innerHTML = ''; gr.innerHTML = '';
 
   if (tab.type === 'service') {
-    tb.innerHTML = `<div class="toolbar">
-      <div style="font-size:13px;font-weight:700;">${tab.icon} ${lang === 'hi' ? 'अनुमान का प्रकार:' : 'Estimate Mode:'}</div>
-      <div class="toggle-group">
-        <button class="toggle-btn ${serviceMode==='labour'?'active':''}" onclick="serviceMode='labour';renderAll();">${lang==='hi'?'सिर्फ मजदूरी':'Labour Only'}</button>
-        <button class="toggle-btn ${serviceMode==='full'?'active':''}" onclick="serviceMode='full';renderAll();">${lang==='hi'?'मजदूरी + सामान':'Labour + Material'}</button>
-      </div>
-    </div>`;
-    nt.innerHTML = `<div class="notice">${lang==='hi'
-      ?'⚠️ यह अनुमानित डिजिटल रेट है। काम शुरू होने से पहले सेवा पार्टनर के साथ OTP/रेट लॉक करें।'
-      :'⚠️ Approximate digital estimate. Final bill is locked with the service partner before starting work.'}</div>`;
-
-    const verified = workers.filter(w => w.cat === activeTab && w.approved);
-    if (verified.length) {
-      sp.innerHTML = `<div class="section-title"><span>✅ ${lang==='hi'?'वेरिफाइड सेवा पार्टनर':'Verified Service Partners'} (${verified.length})</span></div>
-      <div class="grid" style="margin-bottom:14px;">
-        ${verified.map(w => `<div class="card">
-          <div>
-            <h3>${w.name} <span class="pill pill-green">Verified</span></h3>
-            <p class="sub">📍 ${w.area} • ${w.exp} yrs exp • Visit ₹${w.fee}</p>
-          </div>
-          <div style="margin-top:8px; display:flex; gap:6px;">
-            <a class="btn btn-sm" href="tel:${w.phone}" style="text-decoration:none;">📞 Call</a>
-            <button class="btn btn-sm btn-primary" onclick="alert('Is category ki service select karke order book karein — ${w.name} ko turant alert jayega!')">🔔 Alert</button>
-          </div>
-        </div>`).join('')}
-      </div>`;
-    }
-
-    hd.innerHTML = `<span>${lang==='hi'?'काम और अनुमानित रेट चुनें':'Select Work & Live Estimate'}</span>`;
+    tb.innerHTML = `<div class="toolbar"><strong>${tab.icon} ${lang==='hi'?'अनुमान का प्रकार:':'Estimate Mode:'}</strong><div class="toggle-group"><button class="toggle-btn ${serviceMode==='labour'?'active':''}" onclick="serviceMode='labour';renderAll();">Labour Only</button><button class="toggle-btn ${serviceMode==='full'?'active':''}" onclick="serviceMode='full';renderAll();">Labour + Material</button></div></div>`;
+    hd.innerHTML = `<span>${lang==='hi'?tab.hi:tab.en}</span>`;
     gr.innerHTML = catalog.filter(i => i.cat === activeTab).map(item => {
-      const lo = serviceMode === 'labour' ? item.minL : item.minF;
-      const hi = serviceMode === 'labour' ? item.maxL : item.maxF;
-      const qty = cart[item.id] || 0;
-      const { imgHtml, vidBtn } = renderMediaBlock(item);
-      return `<div class="card">
-        <div>
-          ${imgHtml}
-          <div class="card-top">
-            <div class="item-icon">${item.icon}</div>
-            <div><h3>${lang==='hi'?item.hi:item.en}</h3><div class="sub">${lang==='hi'?item.en:item.hi}</div></div>
-          </div>
-          <div class="price-row">
-            <span class="price">₹${lo} – ₹${hi}</span>
-            <span class="unit">/ ${item.unit}</span>
-          </div>
-        </div>
-        <div class="qty-bar">
-          <div style="display:flex; gap:4px; align-items:center;">
-            ${vidBtn || `<span class="pill ${qty?'pill-green':''}">${qty ? (qty + ' selected') : 'Rate Lock'}</span>`}
-          </div>
-          <div class="qty-ctrl">
-            <button onclick="changeQty('${item.id}', -1)">−</button>
-            <span>${qty}</span>
-            <button onclick="changeQty('${item.id}', 1)">+</button>
-          </div>
-        </div>
-      </div>`;
+      const lo = serviceMode==='labour'?item.minL:item.minF, hi = serviceMode==='labour'?item.maxL:item.maxF, qty = cart[item.id]||0;
+      return `<div class="card"><div>${item.img?`<img class="card-media" src="${item.img}">`:''}<div class="card-top"><div class="item-icon">${item.icon}</div><div><h3>${lang==='hi'?item.hi:item.en}</h3></div></div><div class="price-row"><span class="price">₹${lo} – ₹${hi}</span><span class="unit">/ ${item.unit}</span></div></div><div class="qty-bar">${item.video?`<button class="btn btn-sm btn-blue" onclick="openVideoModal('${item.en}','${item.video}')">▶️ Video</button>`:'<span></span>'}<div class="qty-ctrl"><button onclick="changeQty('${item.id}',-1)">−</button><span>${qty}</span><button onclick="changeQty('${item.id}',1)">+</button></div></div></div>`;
     }).join('');
   } else if (tab.type === 'material') {
-    nt.innerHTML = `<div class="notice">${lang==='hi'
-      ?'🚚 डायरेक्ट-टू-साइट डिलीवरी: बिना दुकान के पार्टनर डीलर से सप्लाई। रेट रोज़ के बाज़ार भाव के अनुसार कन्फर्म होगा (~25% टोकन एडवांस)।'
-      :'🚚 Direct-to-Site Partner Delivery: Prices subject to daily market confirmation (~25% token advance on order).'}</div>`;
+    nt.innerHTML = `<div class="notice">${activeTab==='houseshop'
+      ? '🏠 House Shop: Admin / verified local shop partners products, photos, aur rates update karte hain. Customer order + ~25% token advance se book kar sakta hai.'
+      : '🚚 Direct-to-Site Partner Delivery (~25% token advance).'}</div>`;
     hd.innerHTML = `<span>${tab.icon} ${lang==='hi'?tab.hi:tab.en}</span>`;
     gr.innerHTML = catalog.filter(i => i.cat === activeTab).map(item => {
-      const qty = cart[item.id] || 0;
-      const { imgHtml, vidBtn } = renderMediaBlock(item);
-      return `<div class="card">
-        <div>
-          ${imgHtml}
-          <div class="card-top">
-            <div class="item-icon">${item.icon}</div>
-            <div><h3>${lang==='hi'?item.hi:item.en}</h3><div class="sub">${lang==='hi'?item.en:item.hi}</div></div>
-          </div>
-          <div class="price-row">
-            <span class="price">₹${item.price}</span>
-            <span class="unit">/ ${item.unit}</span>
-          </div>
-        </div>
-        <div class="qty-bar">
-          <div style="display:flex; gap:4px; align-items:center;">
-            ${vidBtn || `<span class="pill pill-amber">Market Rate</span>`}
-          </div>
-          <div class="qty-ctrl">
-            <button onclick="changeQty('${item.id}', -1)">−</button>
-            <span>${qty}</span>
-            <button onclick="changeQty('${item.id}', 1)">+</button>
-          </div>
-        </div>
-      </div>`;
-    }).join('');
-  } else if (tab.type === 'rental') {
-    hd.innerHTML = `<span>🛏️ ${lang==='hi'?'उपलब्ध रूम व हॉस्टल':'Available Rooms & Hostels'}</span>
-      <button class="btn btn-sm btn-primary" onclick="document.getElementById('rentForm').classList.toggle('open')">+ ${lang==='hi'?'मकान मालिक: रूम जोड़ें':'List Your Room'}</button>`;
-    sp.innerHTML = `<div class="inline-form" id="rentForm">
-      <div class="form-row">
-        <div class="form-group"><label>Room Title</label><input id="rfTitle" placeholder="e.g. Single Room near Library"></div>
-        <div class="form-group"><label>Owner Name</label><input id="rfOwner" placeholder="Naam"></div>
-      </div>
-      <div class="form-row">
-        <div class="form-group"><label>Mobile</label><input id="rfPhone" placeholder="10 digit"></div>
-        <div class="form-group"><label>Monthly Rent (₹)</label><input id="rfRent" type="number" value="1500"></div>
-      </div>
-      <div class="form-row">
-        <div class="form-group"><label>Area</label><input id="rfArea" value="Harnatand"></div>
-        <div class="form-group"><label>Facilities</label><input id="rfTags" value="Wi-Fi, Water, Electricity"></div>
-      </div>
-      <button class="btn btn-primary" onclick="addRental()">✅ Publish Room</button>
-    </div>`;
-    gr.innerHTML = rentals.map(r => {
-      const key = 'rent_' + r.id;
-      const qty = cart[key] || 0;
-      return `<div class="card">
-        <div>
-          <h3>${r.title}</h3>
-          <p class="sub">👤 ${r.owner} • 📍 ${r.area}</p>
-          <div style="margin:6px 0;">${(r.tags||[]).map(tg => `<span class="pill pill-blue">${tg}</span>`).join('')}</div>
-          <div class="price-row"><span class="price">₹${r.rent}</span><span class="unit">/ month</span></div>
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
-          <a class="btn btn-sm" href="tel:${r.phone}" style="text-decoration:none;">📞 Call</a>
-          <button class="btn btn-sm ${qty?'btn-amber':'btn-primary'}" onclick="toggleOne('${key}')">${qty?'✓ Selected':'+ Visit / Book'}</button>
-        </div>
-      </div>`;
+      const qty = cart[item.id]||0;
+      return `<div class="card"><div>${item.img?`<img class="card-media" src="${item.img}">`:''}<div class="card-top"><div class="item-icon">${item.icon}</div><div><h3>${lang==='hi'?item.hi:item.en}</h3></div></div><div class="price-row"><span class="price">₹${item.price}</span><span class="unit">/ ${item.unit}</span></div></div><div class="qty-bar">${item.video?`<button class="btn btn-sm btn-blue" onclick="openVideoModal('${item.en}','${item.video}')">▶️ Video</button>`:'<span></span>'}<div class="qty-ctrl"><button onclick="changeQty('${item.id}',-1)">−</button><span>${qty}</span><button onclick="changeQty('${item.id}',1)">+</button></div></div></div>`;
     }).join('');
   } else if (tab.type === 'teacher') {
-    hd.innerHTML = `<span>👨‍🏫 ${lang==='hi'?'शिक्षक प्रबंधन (Shiksha Setu)':'Teachers & Staffing'}</span>
-      <button class="btn btn-sm btn-primary" onclick="document.getElementById('teachForm').classList.toggle('open')">+ ${lang==='hi'?'शिक्षक रजिस्टर करें':'Register Teacher'}</button>`;
-    sp.innerHTML = `<div class="inline-form" id="teachForm">
-      <div class="form-row">
-        <div class="form-group"><label>Teacher Name</label><input id="tfName" placeholder="Naam"></div>
-        <div class="form-group"><label>Mobile</label><input id="tfPhone" placeholder="10 digit"></div>
-      </div>
-      <div class="form-row">
-        <div class="form-group"><label>Subject / Classes</label><input id="tfSub" placeholder="e.g. Math 9th-12th"></div>
-        <div class="form-group"><label>Qualification</label><input id="tfQual" placeholder="B.Sc / B.Ed"></div>
-      </div>
-      <div class="form-row">
-        <div class="form-group"><label>Area</label><input id="tfArea" value="Harnatand"></div>
-        <div class="form-group"><label>Expected Salary (₹/mo)</label><input id="tfSal" type="number" value="6000"></div>
-      </div>
-      <button class="btn btn-primary" onclick="addTeacher()">✅ Publish Profile</button>
-    </div>`;
-    gr.innerHTML = teachers.map(t => {
-      const key = 'tch_' + t.id;
-      const qty = cart[key] || 0;
-      return `<div class="card">
-        <div>
-          <h3>${t.name} <span class="pill pill-green">${t.qual}</span></h3>
-          <p class="sub">📚 ${t.subject}</p>
-          <p class="sub">📍 ${t.area}</p>
-          <div class="price-row"><span class="price">₹${t.salary}</span><span class="unit">/ month (approx)</span></div>
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
-          <a class="btn btn-sm" href="tel:${t.phone}" style="text-decoration:none;">📞 Call</a>
-          <button class="btn btn-sm ${qty?'btn-amber':'btn-primary'}" onclick="toggleOne('${key}')">${qty?'✓ Selected':'+ Request'}</button>
-        </div>
-      </div>`;
+    hd.innerHTML = `<span>👨‍🏫 Teachers (Shiksha Setu)</span><button class="btn btn-sm btn-purple" onclick="openTeacherRegModal()">+ Add a New Teacher</button>`;
+    gr.innerHTML = teachers.filter(t => t.approved).map(t => {
+      const key = 'tch_' + t.id, qty = cart[key]||0;
+      return `<div class="card"><div>${t.img?`<img class="card-media" src="${t.img}">`:''}<h3>${t.name} <span class="pill pill-green">${t.qual}</span></h3><p class="sub">📚 ${t.subject} • 📍 ${t.area}</p><div class="price-row"><span class="price">₹${t.salary}</span><span class="unit">/ month</span></div></div><div style="display:flex;justify-content:space-between;margin-top:8px;"><a class="btn btn-sm" href="tel:${t.phone}" style="text-decoration:none;">📞 Call</a><button class="btn btn-sm ${qty?'btn-amber':'btn-primary'}" onclick="toggleOne('${key}')">${qty?'✓ Selected':'+ Request'}</button></div></div>`;
+    }).join('');
+  } else if (tab.type === 'rental') {
+    hd.innerHTML = `<span>🛏️ Rooms & Hostels</span>`;
+    gr.innerHTML = rentals.map(r => {
+      const key = 'rent_' + r.id, qty = cart[key]||0;
+      return `<div class="card"><div><h3>${r.title}</h3><p class="sub">👤 ${r.owner} • 📍 ${r.area} • ⚡ ${r.meterRule}</p><div style="margin:6px 0;">${(r.tags||[]).map(x=>`<span class="pill pill-blue">${x}</span>`).join('')}</div><div class="price-row"><span class="price">₹${r.rent}</span><span class="unit">/ month</span></div></div><div style="display:flex;justify-content:space-between;margin-top:8px;"><a class="btn btn-sm" href="tel:${r.phone}" style="text-decoration:none;">📞 Call</a><button class="btn btn-sm ${qty?'btn-amber':'btn-primary'}" onclick="toggleOne('${key}')">${qty?'✓ Selected':'+ Visit'}</button></div></div>`;
     }).join('');
   }
-  updateTotals();
-  updateWorkerBadge();
+  updateTotals(); updateWorkerBadge();
 }
 
-function changeQty(id, delta) {
-  cart[id] = Math.max(0, (cart[id] || 0) + delta);
-  if (cart[id] === 0) delete cart[id];
-  renderAll();
-}
-function toggleOne(key) { if (cart[key]) delete cart[key]; else cart[key] = 1; renderAll(); }
+function changeQty(id, d) { cart[id] = Math.max(0, (cart[id]||0)+d); if (!cart[id]) delete cart[id]; renderAll(); }
+function toggleOne(k) { if (cart[k]) delete cart[k]; else cart[k]=1; renderAll(); }
 function clearCart() { cart = {}; renderAll(); }
 
 function getCartSummary() {
-  let min = 0, max = 0, count = 0, lines = [], cats = new Set();
+  let min=0, max=0, count=0, lines=[], cats=new Set();
   Object.entries(cart).forEach(([id, qty]) => {
-    if (!qty) return;
-    count += qty;
-    if (id.startsWith('rent_')) {
-      const r = rentals.find(x => 'rent_' + x.id === id);
-      if (r) { min += r.rent * qty; max += r.rent * qty; cats.add('rental'); lines.push({ name: r.title, qty, lo: r.rent*qty, hi: r.rent*qty }); }
-      return;
-    }
-    if (id.startsWith('tch_')) {
-      const t = teachers.find(x => 'tch_' + x.id === id);
-      if (t) { min += t.salary * qty; max += t.salary * qty; cats.add('teachers'); lines.push({ name: t.name + ' (' + t.subject + ')', qty, lo: t.salary*qty, hi: t.salary*qty }); }
-      return;
-    }
-    const item = catalog.find(x => x.id === id);
-    if (!item) return;
-    cats.add(item.cat);
-    if (item.price !== undefined) {
-      min += item.price * qty; max += item.price * qty;
-      lines.push({ name: lang==='hi'?item.hi:item.en, qty, lo: item.price*qty, hi: item.price*qty });
-    } else {
-      const lo = (serviceMode==='labour'?item.minL:item.minF) * qty;
-      const hi = (serviceMode==='labour'?item.maxL:item.maxF) * qty;
-      min += lo; max += hi;
-      lines.push({ name: lang==='hi'?item.hi:item.en, qty, lo, hi });
-    }
+    if (!qty) return; count += qty;
+    if (id.startsWith('tch_')) { const t = teachers.find(x=>'tch_'+x.id===id); if(t){min+=t.salary*qty;max+=t.salary*qty;cats.add('teachers');lines.push({name:t.name,qty,lo:t.salary*qty,hi:t.salary*qty});} return; }
+    if (id.startsWith('rent_')) { const r = rentals.find(x=>'rent_'+x.id===id); if(r){min+=r.rent*qty;max+=r.rent*qty;cats.add('rental');lines.push({name:r.title,qty,lo:r.rent*qty,hi:r.rent*qty});} return; }
+    const item = catalog.find(x=>x.id===id); if(!item) return; cats.add(item.cat);
+    const lo = (item.price!==undefined?item.price:(serviceMode==='labour'?item.minL:item.minF))*qty;
+    const hi = (item.price!==undefined?item.price:(serviceMode==='labour'?item.maxL:item.maxF))*qty;
+    min+=lo; max+=hi; lines.push({name:lang==='hi'?item.hi:item.en,qty,lo,hi});
   });
   return { min, max, count, lines, cats: Array.from(cats) };
 }
-
-function updateTotals() {
-  const s = getCartSummary();
-  document.getElementById('cartCount').textContent = s.count;
-  document.getElementById('bottomTotal').textContent = s.min === s.max ? `₹${s.min.toLocaleString()}` : `₹${s.min.toLocaleString()} – ₹${s.max.toLocaleString()}`;
-}
-
+function updateTotals() { const s = getCartSummary(); document.getElementById('cartCount').textContent = s.count; document.getElementById('bottomTotal').textContent = s.min===s.max?`₹${s.min}`:`₹${s.min} – ₹${s.max}`; }
 function openCheckout() {
-  const s = getCartSummary();
-  if (!s.count) return alert(lang==='hi'?'Pehle koi service ya saaman chunein!':'Please select at least one item!');
-  document.getElementById('checkoutItems').innerHTML = s.lines.map(l =>
-    `<div class="summary-line"><span>${l.name} × ${l.qty}</span><strong>${l.lo===l.hi?'₹'+l.lo:'₹'+l.lo+'–₹'+l.hi}</strong></div>`
-  ).join('');
-  const adv = Math.round(s.min * 0.25);
-  document.getElementById('payBreakdown').innerHTML =
-    `<div class="summary-line"><span>Total Approx. Estimate:</span><strong>${s.min===s.max?'₹'+s.min:'₹'+s.min+'–₹'+s.max}</strong></div>
-     <div class="summary-line"><span>Suggested Token Advance (25%):</span><strong style="color:var(--amber);">₹${adv}</strong></div>
-     <div class="summary-line"><span>Balance on Delivery / Work:</span><strong style="color:var(--primary-dark);">₹${s.min - adv} – ₹${s.max - adv}</strong></div>`;
+  const s = getCartSummary(); if (!s.count) return alert('Pehle item chunein!');
+  document.getElementById('checkoutItems').innerHTML = s.lines.map(l=>`<div class="summary-line"><span>${l.name} × ${l.qty}</span><strong>₹${l.lo}</strong></div>`).join('');
+  document.getElementById('payBreakdown').innerHTML = `<div class="summary-line"><span>Token Advance (25%):</span><strong>₹${Math.round(s.min*0.25)}</strong></div>`;
   document.getElementById('checkoutModal').classList.add('open');
 }
-
-function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-
 function submitOrder() {
-  const name = document.getElementById('cName').value.trim();
-  const phone = document.getElementById('cPhone').value.trim();
-  const area = document.getElementById('cArea').value;
-  const addr = document.getElementById('cAddr').value.trim();
-  const payMode = document.getElementById('cPay').value;
-  if (!name || !phone) return alert('Naam aur Mobile number zaroori hai!');
+  const name = document.getElementById('cName').value.trim(), phone = document.getElementById('cPhone').value.trim();
+  if (!name || !phone) return alert('Naam aur Mobile zaroori hai!');
   const s = getCartSummary();
-  const order = {
-    id: 'SS-' + Date.now().toString().slice(-5),
-    date: new Date().toLocaleString('en-IN'),
-    name, phone, area, addr, payMode,
-    lines: s.lines, cats: s.cats, min: s.min, max: s.max,
-    status: 'Pending', acceptedBy: null, acceptedPhone: null
-  };
-  orders.unshift(order);
-  saveAll(); cart = {}; closeModal('checkoutModal'); renderAll();
-  alert(`✅ Order ${order.id} confirm ho gaya! Category ke service partners ko notification bhej diya gaya hai.`);
+  orders.unshift({ id:'SS-'+Date.now().toString().slice(-5), date:new Date().toLocaleString('en-IN'), name, phone, area:document.getElementById('cArea').value, lines:s.lines, cats:s.cats, min:s.min, max:s.max, status:'Pending', acceptedBy:null });
+  saveAll(); cart={}; closeModal('checkoutModal'); renderAll(); alert('✅ Order confirmed & synced!');
 }
-
 function shareWhatsApp() {
   const s = getCartSummary();
-  const name = document.getElementById('cName').value.trim() || 'Customer';
-  const area = document.getElementById('cArea').value;
-  let txt = `*SevaSetu | सेवासेतु — Digital Parchi*\nName: ${name}\nArea: ${area}\n---\n`;
-  s.lines.forEach(l => txt += `• ${l.name} x${l.qty}: ₹${l.lo}${l.hi>l.lo?'-'+l.hi:''}\n`);
-  txt += `---\n*Approx Total: ₹${s.min}${s.max>s.min?'-'+s.max:''}*`;
+  let txt = `*SevaSetu Digital Parchi*\n` + s.lines.map(l=>`• ${l.name} x${l.qty}: ₹${l.lo}`).join('\n') + `\nTotal: ₹${s.min}`;
   window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
 }
 
-function addRental() {
-  const title = document.getElementById('rfTitle').value.trim();
-  const owner = document.getElementById('rfOwner').value.trim();
-  const phone = document.getElementById('rfPhone').value.trim();
-  const rent = Number(document.getElementById('rfRent').value) || 0;
-  const area = document.getElementById('rfArea').value.trim() || 'Harnatand';
-  const tags = document.getElementById('rfTags').value.split(',').map(x=>x.trim()).filter(Boolean);
-  if (!title || !owner || !phone) return alert('Title, Owner, aur Mobile zaroori hai!');
-  rentals.unshift({ id: 'r' + Date.now(), title, owner, phone, area, rent, tags });
-  saveAll(); renderAll();
-}
-
-function addTeacher() {
-  const name = document.getElementById('tfName').value.trim();
-  const phone = document.getElementById('tfPhone').value.trim();
-  const subject = document.getElementById('tfSub').value.trim();
-  const qual = document.getElementById('tfQual').value.trim() || 'Graduate';
-  const area = document.getElementById('tfArea').value.trim() || 'Harnatand';
-  const salary = Number(document.getElementById('tfSal').value) || 0;
-  if (!name || !phone || !subject) return alert('Name, Mobile aur Subject zaroori hai!');
-  teachers.unshift({ id: 't' + Date.now(), name, phone, subject, qual, area, salary });
-  saveAll(); renderAll();
-}
-
-function openWorkerRegModal() { document.getElementById('workerRegModal').classList.add('open'); }
-function registerWorker() {
-  const name = document.getElementById('wName').value.trim();
-  const phone = document.getElementById('wPhone').value.trim();
-  const cat = document.getElementById('wCat').value;
-  const area = document.getElementById('wArea').value;
-  const exp = Number(document.getElementById('wExp').value) || 1;
-  const fee = Number(document.getElementById('wFee').value) || 100;
-  if (!name || !phone) return alert('Naam aur Mobile number zaroori hai!');
-  workers.unshift({ id: 'w' + Date.now(), name, phone, cat, area, exp, fee, approved: false });
-  saveAll(); closeModal('workerRegModal');
-  alert('✅ Registration submit ho gaya! Admin approval ke baad aapka naam ' + cat + ' category mein dikhega.');
-}
-
-function updateWorkerBadge() {
-  const pending = orders.filter(o => o.status === 'Pending').length;
-  const b = document.getElementById('workerAlertBadge');
-  b.style.display = pending ? 'inline-block' : 'none';
-  b.textContent = pending;
-}
-
-function calcDistKm(a1, a2) {
-  const c1 = DEFAULT_COORDS[a1] || DEFAULT_COORDS['Harnatand'];
-  const c2 = DEFAULT_COORDS[a2] || DEFAULT_COORDS['Harnatand'];
-  const R = 6371;
-  const dLat = (c2[0]-c1[0]) * Math.PI / 180;
-  const dLon = (c2[1]-c1[1]) * Math.PI / 180;
-  const a = Math.sin(dLat/2)**2 + Math.cos(c1[0]*Math.PI/180)*Math.cos(c2[0]*Math.PI/180)*Math.sin(dLon/2)**2;
-  return (R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a))).toFixed(1);
-}
-
+function updateWorkerBadge() { const p = orders.filter(o=>o.status==='Pending').length; const b = document.getElementById('workerAlertBadge'); b.style.display = p?'inline-block':'none'; b.textContent = p; }
 function openWorkerPanel() {
-  const sel = document.getElementById('activeWorkerSelect');
-  sel.innerHTML = workers.filter(w => w.approved).map(w => `<option value="${w.id}">${w.name} (${w.cat} • ${w.area})</option>`).join('');
-  document.getElementById('workerPanelModal').classList.add('open');
-  renderWorkerPanel();
+  document.getElementById('activeWorkerSelect').innerHTML = workers.filter(w=>w.approved).map(w=>`<option value="${w.id}">${w.name} (${w.cat})</option>`).join('');
+  document.getElementById('workerPanelModal').classList.add('open'); renderWorkerPanel();
 }
-
 function renderWorkerPanel() {
-  const wId = document.getElementById('activeWorkerSelect').value;
-  const w = workers.find(x => x.id === wId);
+  const w = workers.find(x=>x.id===document.getElementById('activeWorkerSelect').value);
   const box = document.getElementById('workerOrdersList');
-  if (!w) { box.innerHTML = '<p>No approved service partner selected.</p>'; return; }
-  const relevant = orders.filter(o => o.cats && o.cats.includes(w.cat));
-  if (!relevant.length) {
-    box.innerHTML = `<div class="summary-box">Abhi <strong>${w.cat}</strong> category mein koi naya order nahi hai.</div>`;
-    return;
-  }
-  box.innerHTML = relevant.map(o => {
-    const dist = calcDistKm(w.area, o.area);
-    const mapUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(w.area + ', West Champaran, Bihar')}&destination=${encodeURIComponent(o.area + ', West Champaran, Bihar')}`;
-    const isAccepted = o.status === 'Accepted';
-    return `<div class="card" style="margin-bottom:10px;">
-      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
-        <strong>Order ${o.id} — ${o.name}</strong>
-        <span class="pill ${isAccepted?'pill-green':'pill-amber'}">${isAccepted ? 'Accepted by ' + o.acceptedBy : 'Pending Alert'}</span>
-      </div>
-      <p class="sub">📍 ${o.area} (${dist} km approx) • 📞 ${o.phone} • ${o.date}</p>
-      <p style="font-size:12px; margin:6px 0;">${o.lines.map(l=>l.name+' ×'+l.qty).join(', ')}</p>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <a class="btn btn-sm" href="${mapUrl}" target="_blank" style="text-decoration:none;">🗺️ Map / रास्ता देखें</a>
-        ${isAccepted
-          ? `<button class="btn btn-sm" disabled>🔒 Accepted (${o.acceptedBy})</button>`
-          : `<button class="btn btn-sm btn-primary" onclick="acceptOrder('${o.id}', '${w.id}')">✅ Accept Order</button>`
-        }
-      </div>
-    </div>`;
-  }).join('');
+  if (!w) { box.innerHTML = 'No approved partner.'; return; }
+  const rel = orders.filter(o=>o.cats && o.cats.includes(w.cat));
+  box.innerHTML = rel.length ? rel.map(o => `<div class="card" style="margin-bottom:8px;"><strong>${o.id} — ${o.name} (${o.area})</strong><div style="margin-top:6px;"><a class="btn btn-sm" target="_blank" href="https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(w.area)}&destination=${encodeURIComponent(o.area)}">🗺️ Map</a> ${o.status==='Accepted'?`<span class="pill pill-green">Accepted by ${o.acceptedBy}</span>`:`<button class="btn btn-sm btn-primary" onclick="acceptOrder('${o.id}','${w.id}')">✅ Accept</button>`}</div></div>`).join('') : '<div class="summary-box">No orders in this category.</div>';
 }
+function acceptOrder(oid, wid) { const o=orders.find(x=>x.id===oid), w=workers.find(x=>x.id===wid); if(!o||!w||o.status==='Accepted')return; o.status='Accepted'; o.acceptedBy=w.name; saveAll(); renderWorkerPanel(); updateWorkerBadge(); }
 
-function acceptOrder(orderId, workerId) {
-  const o = orders.find(x => x.id === orderId);
-  const w = workers.find(x => x.id === workerId);
-  if (!o || !w || o.status === 'Accepted') return;
-  o.status = 'Accepted'; o.acceptedBy = w.name; o.acceptedPhone = w.phone;
-  saveAll(); renderWorkerPanel(); updateWorkerBadge();
-  alert(`✅ Order ${o.id} aapne (${w.name}) accept kar liya hai!`);
-}
-
-// Admin
 function openAdminModal() { document.getElementById('adminModal').classList.add('open'); }
-function loginAdmin() {
-  if (document.getElementById('adminPinInput').value === '1234') {
-    document.getElementById('adminLoginBox').style.display = 'none';
-    document.getElementById('adminContent').style.display = 'block';
-    renderAdminBody();
-  } else alert('Galat PIN! Default PIN: 1234');
-}
-function switchAdminTab(t) {
-  adminTab = t;
-  ['orders','workers','rates'].forEach(x => {
-    document.getElementById('adTab' + x[0].toUpperCase() + x.slice(1)).className = 'btn ' + (t===x?'btn-primary':'');
-  });
-  renderAdminBody();
-}
-
-function handleNewImgFile(input) {
-  const file = input.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = e => { tempNewImgBase64 = e.target.result; };
-  reader.readAsDataURL(file);
-}
-
-function handleRowImgFile(id, input) {
-  const file = input.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = e => {
-    const i = catalog.find(x => x.id === id);
-    if (i) { i.img = e.target.result; saveAll(); renderAdminBody(); renderAll(); }
-  };
-  reader.readAsDataURL(file);
-}
+function loginAdmin() { if(document.getElementById('adminPinInput').value==='1234'){document.getElementById('adminLoginBox').style.display='none';document.getElementById('adminContent').style.display='block';renderAdminBody();} else alert('PIN: 1234'); }
+function switchAdminTab(t) { adminTab=t; ['orders','workers','teachers','rates'].forEach(x=>{const el=document.getElementById('adTab'+x[0].toUpperCase()+x.slice(1));if(el)el.className='btn '+(t===x?'btn-primary':'');}); renderAdminBody(); }
+function handleNewImgFile(inp) { const f=inp.files[0]; if(!f)return; const r=new FileReader(); r.onload=e=>{tempNewImgBase64=e.target.result;}; r.readAsDataURL(f); }
 
 function renderAdminBody() {
   const body = document.getElementById('adminBody');
   if (adminTab === 'orders') {
-    body.innerHTML = `<div class="table-wrap"><table>
-      <tr><th>ID</th><th>Customer</th><th>Area</th><th>Total</th><th>Status</th><th>Action</th></tr>
-      ${orders.map(o => `<tr>
-        <td>${o.id}</td><td>${o.name}<br><small>${o.phone}</small></td><td>${o.area}</td>
-        <td>₹${o.min}${o.max>o.min?'-'+o.max:''}</td>
-        <td><span class="pill ${o.status==='Accepted'?'pill-green':'pill-amber'}">${o.status}${o.acceptedBy?' ('+o.acceptedBy+')':''}</span></td>
-        <td><button class="btn btn-sm btn-danger" onclick="delOrder('${o.id}')">Del</button></td>
-      </tr>`).join('') || '<tr><td colspan="6">Koi order nahi hai.</td></tr>'}
-    </table></div>`;
+    body.innerHTML = `<div class="table-wrap"><table><tr><th>ID</th><th>Customer</th><th>Area</th><th>Total</th><th>Status</th></tr>${orders.map(o=>`<tr><td>${o.id}</td><td>${o.name}</td><td>${o.area}</td><td>₹${o.min}</td><td>${o.status}${o.acceptedBy?' ('+o.acceptedBy+')':''}</td></tr>`).join('')}</table></div>`;
   } else if (adminTab === 'workers') {
-    body.innerHTML = `<div class="table-wrap"><table>
-      <tr><th>Name</th><th>Category</th><th>Area</th><th>Status</th><th>Action</th></tr>
-      ${workers.map(w => `<tr>
-        <td>${w.name}<br><small>${w.phone}</small></td><td>${w.cat}</td><td>${w.area}</td>
-        <td><span class="pill ${w.approved?'pill-green':'pill-amber'}">${w.approved?'Approved':'Pending'}</span></td>
-        <td style="display:flex;gap:4px;">
-          ${!w.approved ? `<button class="btn btn-sm btn-primary" onclick="approveWorker('${w.id}')">Approve</button>` : ''}
-          <button class="btn btn-sm btn-danger" onclick="delWorker('${w.id}')">Remove</button>
-        </td>
-      </tr>`).join('')}
-    </table></div>`;
-  } else if (adminTab === 'rates') {
-    body.innerHTML = `<div class="inline-form open" style="margin-bottom:10px;">
-      <div class="form-row">
-        <div class="form-group"><label>Category</label>
-          <select id="npCat">${TABS.filter(t=>t.type==='service'||t.type==='material').map(t=>`<option value="${t.id}">${t.en}</option>`).join('')}</select>
-        </div>
-        <div class="form-group"><label>Unit</label><input id="npUnit" placeholder="bag / pcs / job"></div>
-      </div>
-      <div class="form-row">
-        <div class="form-group"><label>Hindi Name</label><input id="npHi" placeholder="नया सामान / काम"></div>
-        <div class="form-group"><label>English Name</label><input id="npEn" placeholder="New item name"></div>
-      </div>
-      <div class="form-row">
-        <div class="form-group"><label>Price / Min Rate (₹)</label><input id="npPrice" type="number" value="100"></div>
-        <div class="form-group"><label>📷 Photo URL या Upload</label>
-          <input id="npImgUrl" placeholder="https://... (ya neeche file chunein)" style="margin-bottom:4px;">
-          <input type="file" accept="image/*" onchange="handleNewImgFile(this)">
-        </div>
-      </div>
-      <div class="form-row">
-        <div class="form-group"><label>▶️ Video URL (YouTube / MP4)</label>
-          <input id="npVideoUrl" placeholder="https://youtu.be/... ya .mp4 link">
-        </div>
-        <div style="display:flex; align-items:flex-end; padding-bottom:10px;">
-          <button class="btn btn-primary" onclick="addProduct()">+ Add New Product</button>
-        </div>
-      </div>
-    </div>
-    <div class="table-wrap"><table>
-      <tr><th>Cat</th><th>Item</th><th>Rate (₹)</th><th>📷 Image / ▶️ Video</th><th>Action</th></tr>
-      ${catalog.map(i => `<tr>
-        <td>${i.cat}</td>
-        <td>${i.img ? `<img class="thumb-mini" src="${i.img}"><br>` : ''}${i.icon} ${lang==='hi'?i.hi:i.en}</td>
-        <td>${i.price !== undefined
-          ? `<input class="rate-input" id="ri_${i.id}" type="number" value="${i.price}">`
-          : `<input class="rate-input" id="rmin_${i.id}" type="number" value="${i.minL}"> – <input class="rate-input" id="rmax_${i.id}" type="number" value="${i.maxL}">`
-        }</td>
-        <td>
-          <input class="media-input" id="img_${i.id}" placeholder="Image URL" value="${(i.img||'').startsWith('data:') ? '' : (i.img||'')}">
-          <input type="file" accept="image/*" style="font-size:10px;width:120px;margin-bottom:4px;" onchange="handleRowImgFile('${i.id}', this)">
-          <input class="media-input" id="vid_${i.id}" placeholder="Video URL" value="${i.video||''}">
-        </td>
-        <td style="display:flex;gap:4px;">
-          <button class="btn btn-sm btn-primary" onclick="saveRate('${i.id}')">Save</button>
-          <button class="btn btn-sm btn-danger" onclick="delProduct('${i.id}')">✕</button>
-        </td>
-      </tr>`).join('')}
-    </table></div>`;
+    body.innerHTML = `<div class="table-wrap"><table><tr><th>Name</th><th>Cat</th><th>Status</th><th>Action</th></tr>${workers.map(w=>`<tr><td>${w.name}</td><td>${w.cat}</td><td>${w.approved?'Approved':'Pending'}</td><td>${!w.approved?`<button class="btn btn-sm btn-primary" onclick="approveWorker('${w.id}')">Approve</button>`:''}</td></tr>`).join('')}</table></div>`;
+  } else if (adminTab === 'teachers') {
+    body.innerHTML = `<div class="table-wrap"><table><tr><th>Photo</th><th>Name</th><th>Subject</th><th>Status</th><th>Action</th></tr>${teachers.map(t=>`<tr><td>${t.img?`<img class="thumb-mini" src="${t.img}">`:'—'}</td><td>${t.name}</td><td>${t.subject}</td><td>${t.approved?'Approved':'Pending'}</td><td>${!t.approved?`<button class="btn btn-sm btn-primary" onclick="approveTeacher('${t.id}')">Approve</button>`:''}</td></tr>`).join('')}</table></div>`;
+  } else {
+    body.innerHTML = `<div class="inline-form open"><div class="form-row"><div class="form-group"><label>Category</label><select id="npCat"><option value="houseshop">House Shop</option><option value="construction">Construction</option><option value="electrician">Electrician</option><option value="plumber">Plumber</option><option value="carpenter">Carpenter</option><option value="mason">Rajmistri</option><option value="painter">Painter</option></select></div><div class="form-group"><label>Name</label><input id="npName" placeholder="Product / Service Name"></div></div><div class="form-row"><div class="form-group"><label>Price / Min Rate (₹)</label><input id="npPrice" type="number" value="500"></div><div class="form-group"><label>Photo URL / Upload</label><input id="npImgUrl" placeholder="https://..." style="margin-bottom:4px;"><input type="file" accept="image/*" onchange="handleNewImgFile(this)"></div></div><div class="form-row"><div class="form-group"><label>Video URL</label><input id="npVideoUrl" placeholder="YouTube / MP4"></div><div style="display:flex;align-items:flex-end;padding-bottom:10px;"><button class="btn btn-primary" onclick="addProduct()">+ Add Product</button></div></div></div><div class="table-wrap"><table><tr><th>Cat</th><th>Item</th><th>Price</th><th>Action</th></tr>${catalog.map(i=>`<tr><td>${i.cat}</td><td>${i.img?`<img class="thumb-mini" src="${i.img}"> `:''}${i.en||i.hi}</td><td>₹${i.price??i.minL}</td><td><button class="btn btn-sm btn-danger" onclick="delProduct('${i.id}')">✕</button></td></tr>`).join('')}</table></div>`;
   }
 }
-
-function delOrder(id) { orders = orders.filter(x=>x.id!==id); saveAll(); renderAdminBody(); updateWorkerBadge(); }
-function approveWorker(id) { const w = workers.find(x=>x.id===id); if(w) w.approved=true; saveAll(); renderAdminBody(); renderAll(); }
-function delWorker(id) { workers = workers.filter(x=>x.id!==id); saveAll(); renderAdminBody(); renderAll(); }
-
-function saveRate(id) {
-  const i = catalog.find(x=>x.id===id);
-  if (!i) return;
-  if (i.price !== undefined) i.price = Number(document.getElementById('ri_'+id).value) || 0;
-  else {
-    i.minL = Number(document.getElementById('rmin_'+id).value) || 0;
-    i.maxL = Number(document.getElementById('rmax_'+id).value) || 0;
-  }
-  const imgVal = document.getElementById('img_'+id).value.trim();
-  if (imgVal) i.img = imgVal;
-  i.video = document.getElementById('vid_'+id).value.trim();
-  saveAll(); renderAll(); alert('Rate & Media updated!');
+function approveWorker(id){const w=workers.find(x=>x.id===id);if(w)w.approved=true;saveAll();renderAdminBody();renderAll();}
+function approveTeacher(id){const t=teachers.find(x=>x.id===id);if(t)t.approved=true;saveAll();renderAdminBody();renderAll();}
+function addProduct(){
+  const cat=document.getElementById('npCat').value, name=document.getElementById('npName').value.trim(), price=Number(document.getElementById('npPrice').value)||0;
+  const img=tempNewImgBase64||document.getElementById('npImgUrl').value.trim(), video=document.getElementById('npVideoUrl').value.trim();
+  if(!name)return alert('Naam likhein!');
+  const isMat=['houseshop','construction'].includes(cat);
+  catalog.unshift({id:'c_'+Date.now(),cat,icon:'📦',hi:name,en:name,unit:'pcs',img,video,...(isMat?{price}:{minL:price,maxL:Math.round(price*1.5),minF:price*2,maxF:price*3})});
+  tempNewImgBase64=''; saveAll(); renderAdminBody(); renderAll();
 }
+function delProduct(id){catalog=catalog.filter(x=>x.id!==id);saveAll();renderAdminBody();renderAll();}
 
-function addProduct() {
-  const cat = document.getElementById('npCat').value;
-  const hi = document.getElementById('npHi').value.trim();
-  const en = document.getElementById('npEn').value.trim() || hi;
-  const unit = document.getElementById('npUnit').value.trim() || 'pcs';
-  const price = Number(document.getElementById('npPrice').value) || 0;
-  const img = tempNewImgBase64 || document.getElementById('npImgUrl').value.trim();
-  const video = document.getElementById('npVideoUrl').value.trim();
-  if (!hi) return alert('Item naam likhein!');
-  const tab = TABS.find(t=>t.id===cat);
-  const obj = { id: 'custom_' + Date.now(), cat, icon: '📦', hi, en, unit, img, video };
-  if (tab && tab.type === 'material') obj.price = price;
-  else { obj.minL = price; obj.maxL = Math.round(price * 1.5); obj.minF = Math.round(price * 2); obj.maxF = Math.round(price * 3); }
-  catalog.unshift(obj);
-  tempNewImgBase64 = '';
-  saveAll(); renderAdminBody(); renderAll();
-}
-function delProduct(id) { catalog = catalog.filter(x=>x.id!==id); saveAll(); renderAdminBody(); renderAll(); }
-
-applyLang();
 renderAll();
+pullCloudOnce();
 </script>
 </body>
 </html>
