@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#059669">
+<link rel="manifest" href="manifest.json">
 <title>SevaSetu | सेवासेतु — A-to-Z Complete Marketplace</title>
 <style>
   :root {
@@ -1207,6 +1209,22 @@ function approveEntity(listName, id) {
   saveAll(); renderAdminBody(); renderApp(); showToast('Approved & notified!');
 }
 
+function deleteEntity(listName, id) {
+  if (listName === 'partners') {
+    workers = workers.filter(x => x.id !== id);
+  } else if (listName === 'teachers') {
+    teachers = teachers.filter(x => x.id !== id);
+  } else if (listName === 'sellers') {
+    sellers = sellers.filter(x => x.id !== id);
+  } else if (listName === 'owners') {
+    owners = owners.filter(x => x.id !== id);
+  }
+  saveAll();
+  renderAdminBody();
+  renderApp();
+  showToast('🗑️ Member removed successfully!');
+}
+
 function saveSupportInfo() {
   supportInfo = {
     phone: supPhone.value.trim() || '9876543210',
@@ -1221,13 +1239,13 @@ function renderAdminBody() {
   if (adminTab === 'orders') {
     b.innerHTML = `<div class="table-wrap"><table><tr><th>ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th></tr>${orders.map(o => `<tr><td>${o.id}</td><td>${o.name} (${o.phone})</td><td>${(o.items||[]).join(', ')}</td><td>₹${o.total||0}</td><td>${o.paymentStatus||'Unpaid'}</td></tr>`).join('') || '<tr><td colspan="5">No orders yet.</td></tr>'}</table></div>`;
   } else if (adminTab === 'partners') {
-    b.innerHTML = `<div class="table-wrap"><table><tr><th>Name</th><th>Cat</th><th>Area</th><th>Status</th><th>Action</th></tr>${workers.map(w => `<tr><td>${w.name}</td><td>${w.cat}</td><td>${w.area}</td><td>${w.approved?'Approved':'Pending'}</td><td>${!w.approved?`<button class="btn btn-sm btn-primary" onclick="approveEntity('partners','${w.id}')">Approve</button>`:'✅'}</td></tr>`).join('')}</table></div>`;
+    b.innerHTML = `<div class="table-wrap"><table><tr><th>Name</th><th>Cat</th><th>Area</th><th>Status</th><th>Action</th></tr>${workers.map(w => `<tr><td>${w.name}</td><td>${w.cat}</td><td>${w.area}</td><td>${w.approved?'Approved':'Pending'}</td><td>${!w.approved?`<button class="btn btn-sm btn-primary" onclick="approveEntity('partners','${w.id}')">Approve</button> `:''}<button class="btn btn-sm btn-danger" onclick="deleteEntity('partners','${w.id}')">🗑️ Remove</button></td></tr>`).join('')}</table></div>`;
   } else if (adminTab === 'teachers') {
-    b.innerHTML = `<div class="table-wrap"><table><tr><th>Name</th><th>Subject</th><th>Status</th><th>Action</th></tr>${teachers.map(t => `<tr><td>${t.name}</td><td>${t.subject}</td><td>${t.approved?'Approved':'Pending'}</td><td>${!t.approved?`<button class="btn btn-sm btn-primary" onclick="approveEntity('teachers','${t.id}')">Approve</button>`:'✅'}</td></tr>`).join('')}</table></div>`;
+    b.innerHTML = `<div class="table-wrap"><table><tr><th>Name</th><th>Subject</th><th>Status</th><th>Action</th></tr>${teachers.map(t => `<tr><td>${t.name}</td><td>${t.subject}</td><td>${t.approved?'Approved':'Pending'}</td><td>${!t.approved?`<button class="btn btn-sm btn-primary" onclick="approveEntity('teachers','${t.id}')">Approve</button> `:''}<button class="btn btn-sm btn-danger" onclick="deleteEntity('teachers','${t.id}')">🗑️ Remove</button></td></tr>`).join('')}</table></div>`;
   } else if (adminTab === 'sellers') {
-    b.innerHTML = `<div class="table-wrap"><table><tr><th>Shop</th><th>Cat</th><th>Status</th><th>Action</th></tr>${sellers.map(s => `<tr><td>${s.name}</td><td>${s.shopCat}</td><td>${s.approved?'Approved':'Pending'}</td><td>${!s.approved?`<button class="btn btn-sm btn-primary" onclick="approveEntity('sellers','${s.id}')">Approve</button>`:'✅'}</td></tr>`).join('')}</table></div>`;
+    b.innerHTML = `<div class="table-wrap"><table><tr><th>Shop</th><th>Cat</th><th>Status</th><th>Action</th></tr>${sellers.map(s => `<tr><td>${s.name}</td><td>${s.shopCat}</td><td>${s.approved?'Approved':'Pending'}</td><td>${!s.approved?`<button class="btn btn-sm btn-primary" onclick="approveEntity('sellers','${s.id}')">Approve</button> `:''}<button class="btn btn-sm btn-danger" onclick="deleteEntity('sellers','${s.id}')">🗑️ Remove</button></td></tr>`).join('')}</table></div>`;
   } else if (adminTab === 'owners') {
-    b.innerHTML = `<div class="table-wrap"><table><tr><th>Name</th><th>Phone / ID</th><th>Rooms</th><th>Status</th></tr>${owners.map(o => `<tr><td>${o.name}</td><td>${o.phone}${o.customId?' / '+o.customId:''}</td><td>${rooms.filter(r=>r.ownerId===o.id).length}</td><td>${o.approved?'Active':'Pending'}</td></tr>`).join('')}</table></div>`;
+    b.innerHTML = `<div class="table-wrap"><table><tr><th>Name</th><th>Phone / ID</th><th>Rooms</th><th>Status</th><th>Action</th></tr>${owners.map(o => `<tr><td>${o.name}</td><td>${o.phone}${o.customId?' / '+o.customId:''}</td><td>${rooms.filter(r=>r.ownerId===o.id).length}</td><td>${o.approved?'Active':'Pending'}</td><td><button class="btn btn-sm btn-danger" onclick="deleteEntity('owners','${o.id}')">🗑️ Remove</button></td></tr>`).join('')}</table></div>`;
   } else if (adminTab === 'categories') {
     b.innerHTML = `
       <div class="summary-box" style="margin-bottom:12px;">
