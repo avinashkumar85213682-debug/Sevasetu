@@ -23,7 +23,6 @@
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
   body { background: var(--bg); color: var(--text); padding-bottom: 100px; }
 
-  /* Header */
   header {
     background: var(--card);
     border-bottom: 1px solid var(--border);
@@ -65,10 +64,8 @@
     padding: 1px 6px; border-radius: 99px; margin-left: 2px;
   }
 
-  /* Container */
   main { max-width: 1100px; margin: 16px auto; padding: 0 14px; }
 
-  /* Tabs */
   .tabs-wrap {
     display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
     gap: 8px; margin-bottom: 16px;
@@ -91,7 +88,6 @@
     padding: 1px 6px; border-radius: 99px;
   }
 
-  /* Notice & Controls */
   .toolbar {
     display: flex; align-items: center; justify-content: space-between;
     gap: 10px; flex-wrap: wrap; margin-bottom: 14px;
@@ -111,14 +107,17 @@
     font-size: 12px; padding: 8px 12px; border-radius: 8px; margin-bottom: 14px;
   }
 
-  /* Section headings */
   .section-title { font-size: 15px; font-weight: 800; margin: 16px 0 10px; display: flex; align-items: center; justify-content: space-between; }
 
-  /* Grid & Cards */
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
   .card {
     background: var(--card); border: 1px solid var(--border); border-radius: 12px;
     padding: 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between;
+    overflow: hidden;
+  }
+  .card-media {
+    width: 100%; height: 145px; object-fit: cover; border-radius: 8px;
+    margin-bottom: 10px; border: 1px solid var(--border); background: #f1f5f9;
   }
   .card-top { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
   .item-icon {
@@ -142,9 +141,7 @@
   .pill-green { background: #d1fae5; color: #065f46; }
   .pill-amber { background: #fef3c7; color: #92400e; }
   .pill-blue { background: #dbeafe; color: #1e40af; }
-  .pill-red { background: #fee2e2; color: #991b1b; }
 
-  /* Sticky Bottom Bar */
   .bottom-bar {
     position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
     background: var(--card); border-top: 1px solid var(--border);
@@ -158,9 +155,8 @@
   .total-label { font-size: 11px; color: var(--muted); }
   .total-amt { font-size: 18px; font-weight: 800; color: var(--primary-dark); }
 
-  /* Modals */
   .modal-bg {
-    position: fixed; inset: 0; background: rgba(15,23,42,0.45);
+    position: fixed; inset: 0; background: rgba(15,23,42,0.55);
     display: none; align-items: center; justify-content: center;
     z-index: 60; padding: 14px;
   }
@@ -169,7 +165,7 @@
     background: var(--card); border-radius: 16px; width: 100%; max-width: 640px;
     max-height: 90vh; overflow-y: auto; padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.2);
   }
-  .modal-lg { max-width: 860px; }
+  .modal-lg { max-width: 920px; }
   .modal-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px; }
   .modal-head h2 { font-size: 16px; font-weight: 800; }
   .form-group { margin-bottom: 10px; }
@@ -190,13 +186,15 @@
   }
   .inline-form.open { display: block; }
 
-  /* Admin Table */
   table { width: 100%; border-collapse: collapse; font-size: 12px; }
   th, td { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; vertical-align: middle; }
   th { background: #f8fafc; font-weight: 700; color: #334155; }
   .admin-tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
   .table-wrap { overflow-x: auto; }
-  .rate-input { width: 70px; padding: 4px 6px; border: 1px solid var(--border); border-radius: 6px; font-size: 12px; }
+  .rate-input { width: 65px; padding: 4px 6px; border: 1px solid var(--border); border-radius: 6px; font-size: 12px; }
+  .media-input { width: 120px; padding: 4px 6px; border: 1px solid var(--border); border-radius: 6px; font-size: 11px; margin-bottom: 3px; }
+  .thumb-mini { width: 42px; height: 32px; object-fit: cover; border-radius: 5px; border: 1px solid var(--border); }
+
   @media (max-width: 600px) {
     .form-row { grid-template-columns: 1fr; }
     .tabs-wrap { grid-template-columns: repeat(3, 1fr); }
@@ -215,7 +213,7 @@
       </div>
     </div>
     <div class="header-actions">
-      <button class="btn" id="langToggle" onclick="toggleLang()">EN / हिंदी</button>
+      <button class="btn" id="langToggle" onclick="toggleLang()">Switch to EN</button>
       <button class="btn btn-primary" onclick="openWorkerRegModal()">🤝 <span data-i="joinPartner">सेवा पार्टनर</span></button>
       <button class="btn btn-blue" onclick="openWorkerPanel()">🔔 <span data-i="partnerAlerts">पार्टनर अलर्ट</span> <span class="badge-dot" id="workerAlertBadge" style="display:none;">0</span></button>
       <button class="btn" onclick="openAdminModal()">🔒 <span data-i="adminBtn">Admin</span></button>
@@ -240,9 +238,20 @@
       <div class="total-amt" id="bottomTotal">₹0</div>
     </div>
     <div style="display:flex; gap:8px;">
-      <button class="btn" onclick="clearCart()" id="clearBtn">✕ Clear</button>
-      <button class="btn btn-primary" onclick="openCheckout()" id="checkoutBtn">📋 <span data-i="bookNow">ऑर्डर / बुक करें</span> (<span id="cartCount">0</span>)</button>
+      <button class="btn" onclick="clearCart()">✕ Clear</button>
+      <button class="btn btn-primary" onclick="openCheckout()">📋 <span data-i="bookNow">ऑर्डर / बुक करें</span> (<span id="cartCount">0</span>)</button>
     </div>
+  </div>
+</div>
+
+<!-- Video Player Modal -->
+<div class="modal-bg" id="videoModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="videoModalTitle">▶️ Product Video</h2>
+      <button class="btn btn-sm" onclick="closeVideoModal()">✕</button>
+    </div>
+    <div id="videoModalBody" style="width:100%;"></div>
   </div>
 </div>
 
@@ -256,17 +265,17 @@
     <div id="checkoutItems" class="summary-box"></div>
     <div class="form-row">
       <div class="form-group">
-        <label data-i="custName">आपका नाम / Name *</label>
+        <label>आपका नाम / Name *</label>
         <input id="cName" placeholder="e.g. Ramesh Kumar">
       </div>
       <div class="form-group">
-        <label data-i="custPhone">मोबाइल नंबर / Mobile *</label>
+        <label>मोबाइल नंबर / Mobile *</label>
         <input id="cPhone" type="tel" placeholder="10 digit number">
       </div>
     </div>
     <div class="form-row">
       <div class="form-group">
-        <label data-i="custArea">गाँव / क्षेत्र / Area *</label>
+        <label>गाँव / क्षेत्र / Area *</label>
         <select id="cArea">
           <option value="Harnatand">Harnatand (हरनाटांड)</option>
           <option value="Mahuawa Kataharwa">Mahuawa Kataharwa (महुअवा कटहरवा)</option>
@@ -277,7 +286,7 @@
         </select>
       </div>
       <div class="form-group">
-        <label data-i="payMode">पेमेंट तरीका / Payment Mode</label>
+        <label>पेमेंट तरीका / Payment Mode</label>
         <select id="cPay">
           <option value="Rate Lock OTP + COD/UPI">Rate Lock OTP + Cash/UPI</option>
           <option value="40-40-20 Milestone">40-40-20 Milestone (बड़े काम)</option>
@@ -286,7 +295,7 @@
       </div>
     </div>
     <div class="form-group">
-      <label data-i="custAddr">पूरा पता / समस्या का विवरण / Address or Note</label>
+      <label>पूरा पता / समस्या का विवरण / Address or Note</label>
       <textarea id="cAddr" rows="2" placeholder="Landmark, gate color, ya kaam ki jaankari..."></textarea>
     </div>
     <div class="summary-box" id="payBreakdown"></div>
@@ -390,7 +399,7 @@
       <div class="admin-tabs">
         <button class="btn btn-primary" id="adTabOrders" onclick="switchAdminTab('orders')">📦 Orders</button>
         <button class="btn" id="adTabWorkers" onclick="switchAdminTab('workers')">🤝 Service Partners</button>
-        <button class="btn" id="adTabRates" onclick="switchAdminTab('rates')">💰 Rates / Products</button>
+        <button class="btn" id="adTabRates" onclick="switchAdminTab('rates')">💰 Rates / Products & Media</button>
       </div>
       <div id="adminBody"></div>
     </div>
@@ -420,35 +429,35 @@ const TABS = [
 ];
 
 const DEFAULT_CATALOG = [
-  { id: 'e1', cat: 'electrician', icon: '💡', hi: 'स्विच / सॉकेट / फैन रिपेयर', en: 'Switch / Socket / Fan Repair', unit: 'job', minL: 100, maxL: 250, minF: 200, maxF: 450 },
-  { id: 'e2', cat: 'electrician', icon: '🔌', hi: 'रूम वायरिंग (प्रति पॉइंट)', en: 'Room Wiring (per point)', unit: 'point', minL: 150, maxL: 300, minF: 450, maxF: 850 },
-  { id: 'e3', cat: 'electrician', icon: '⚙️', hi: 'MCB / मेन बोर्ड फिटिंग', en: 'MCB / Main Board Fitting', unit: 'board', minL: 250, maxL: 500, minF: 900, maxF: 1800 },
-  { id: 'e4', cat: 'electrician', icon: '🔋', hi: 'इनवर्टर / स्टेबलाइज़र कनेक्शन', en: 'Inverter / Stabilizer Setup', unit: 'job', minL: 300, maxL: 600, minF: 500, maxF: 900 },
-  { id: 'p1', cat: 'plumber', icon: '🚰', hi: 'नल / मिक्सर / लीकेज रिपेयर', en: 'Tap / Mixer / Leakage Fix', unit: 'job', minL: 120, maxL: 300, minF: 350, maxF: 750 },
-  { id: 'p2', cat: 'plumber', icon: '🚿', hi: 'बाथरूम फिटिंग (प्रति पॉइंट)', en: 'Bathroom Fitting (per point)', unit: 'point', minL: 350, maxL: 700, minF: 850, maxF: 1600 },
-  { id: 'p3', cat: 'plumber', icon: '🛢️', hi: 'पानी टंकी फिटिंग (500-1000L)', en: 'Water Tank Fitting', unit: 'tank', minL: 400, maxL: 800, minF: 900, maxF: 1500 },
-  { id: 'c1', cat: 'carpenter', icon: '🚪', hi: 'दरवाज़ा लॉक / कब्ज़ा रिपेयर', en: 'Door Lock / Hinge Repair', unit: 'door', minL: 150, maxL: 350, minF: 400, maxF: 900 },
-  { id: 'c2', cat: 'carpenter', icon: '🪟', hi: 'खिड़की / प्लाईवुड फिटिंग', en: 'Window / Plywood Fitting', unit: 'sq ft', minL: 80, maxL: 160, minF: 250, maxF: 450 },
-  { id: 'c3', cat: 'carpenter', icon: '🛏️', hi: 'अलमारी / बेड / टेबल मेकिंग', en: 'Almirah / Bed / Table Making', unit: 'sq ft', minL: 250, maxL: 500, minF: 900, maxF: 1800 },
-  { id: 'm1', cat: 'mason', icon: '🧱', hi: 'दीवार चुनाई (प्रति sq ft)', en: 'Brick Wall Work', unit: 'sq ft', minL: 22, maxL: 35, minF: 95, maxF: 145 },
-  { id: 'm2', cat: 'mason', icon: '🪣', hi: 'प्लास्टर कार्य (प्रति sq ft)', en: 'Plaster Work', unit: 'sq ft', minL: 14, maxL: 24, minF: 35, maxF: 55 },
-  { id: 'm3', cat: 'mason', icon: '🧰', hi: 'टाइल्स / मार्बल फिटिंग', en: 'Tiles / Marble Fitting', unit: 'sq ft', minL: 20, maxL: 38, minF: 75, maxF: 135 },
-  { id: 'pt1', cat: 'painter', icon: '🖌️', hi: 'वॉल पुट्टी (2 कोट)', en: 'Wall Putty (2 Coats)', unit: 'sq ft', minL: 6, maxL: 10, minF: 14, maxF: 22 },
-  { id: 'pt2', cat: 'painter', icon: '🎨', hi: 'इंटीरियर इमल्शन पेंट (2 कोट)', en: 'Interior Emulsion Paint', unit: 'sq ft', minL: 7, maxL: 12, minF: 18, maxF: 30 },
-  { id: 'pt3', cat: 'painter', icon: '🏡', hi: 'एक्सटीरियर वेदरप्रूफ पेंट', en: 'Exterior Weatherproof Paint', unit: 'sq ft', minL: 8, maxL: 14, minF: 22, maxF: 36 },
-  { id: 'pt4', cat: 'painter', icon: '🚪', hi: 'दरवाज़ा / ग्रिल इनेमल पेंट', en: 'Door / Grill Enamel Paint', unit: 'sq ft', minL: 10, maxL: 16, minF: 25, maxF: 40 },
-  { id: 'cm1', cat: 'construction', icon: '🧱', hi: 'लाल ईंट (1st Class)', en: 'Red Clay Bricks', unit: '1000 pcs', price: 8500 },
-  { id: 'cm2', cat: 'construction', icon: '🛍️', hi: 'सीमेंट (OPC / PPC 50kg)', en: 'Cement (50kg Bag)', unit: 'bag', price: 390 },
-  { id: 'cm3', cat: 'construction', icon: '🔩', hi: 'सरिया TMT (8mm-16mm)', en: 'TMT Sariya Steel', unit: 'quintal', price: 6400 },
-  { id: 'cm4', cat: 'construction', icon: '🏜️', hi: 'बालू / रेत (River Sand)', en: 'River Sand (Balu)', unit: '100 cft', price: 5200 },
-  { id: 'cm5', cat: 'construction', icon: '🪨', hi: 'गिट्टी (10mm / 20mm)', en: 'Aggregate (Gitti)', unit: '100 cft', price: 6800 },
-  { id: 'cm6', cat: 'construction', icon: '🧵', hi: 'बाइंडिंग वायर (Binding Wire)', en: 'Binding Wire', unit: 'kg', price: 85 },
-  { id: 'cm7', cat: 'construction', icon: '💧', hi: 'Dr. Fixit वॉटरप्रूफिंग (5L)', en: 'Waterproofing Chemical', unit: 'jar', price: 1150 },
-  { id: 'hs1', cat: 'houseshop', icon: '🪣', hi: 'इंटीरियर पेंट बाल्टी (20L)', en: 'Interior Paint Bucket (20L)', unit: 'bucket', price: 3400 },
-  { id: 'hs2', cat: 'houseshop', icon: '⬜', hi: 'फ्लोर टाइल्स (2×2 ft Box)', en: 'Floor Tiles Box', unit: 'box', price: 620 },
-  { id: 'hs3', cat: 'houseshop', icon: '🚪', hi: 'फ्लश डोर (Flush Door)', en: 'Flush Door', unit: 'door', price: 2400 },
-  { id: 'hs4', cat: 'houseshop', icon: '🛢️', hi: 'वॉटर टैंक (1000L Triple Layer)', en: 'Water Tank 1000L', unit: 'tank', price: 5800 },
-  { id: 'hs5', cat: 'houseshop', icon: '💡', hi: 'LED सीलिंग पैनल लाइट (15W)', en: 'LED Ceiling Panel Light', unit: 'pcs', price: 320 }
+  { id: 'e1', cat: 'electrician', icon: '💡', hi: 'स्विच / सॉकेट / फैन रिपेयर', en: 'Switch / Socket / Fan Repair', unit: 'job', minL: 100, maxL: 250, minF: 200, maxF: 450, img: '', video: '' },
+  { id: 'e2', cat: 'electrician', icon: '🔌', hi: 'रूम वायरिंग (प्रति पॉइंट)', en: 'Room Wiring (per point)', unit: 'point', minL: 150, maxL: 300, minF: 450, maxF: 850, img: '', video: '' },
+  { id: 'e3', cat: 'electrician', icon: '⚙️', hi: 'MCB / मेन बोर्ड फिटिंग', en: 'MCB / Main Board Fitting', unit: 'board', minL: 250, maxL: 500, minF: 900, maxF: 1800, img: '', video: '' },
+  { id: 'e4', cat: 'electrician', icon: '🔋', hi: 'इनवर्टर / स्टेबलाइज़र कनेक्शन', en: 'Inverter / Stabilizer Setup', unit: 'job', minL: 300, maxL: 600, minF: 500, maxF: 900, img: '', video: '' },
+  { id: 'p1', cat: 'plumber', icon: '🚰', hi: 'नल / मिक्सर / लीकेज रिपेयर', en: 'Tap / Mixer / Leakage Fix', unit: 'job', minL: 120, maxL: 300, minF: 350, maxF: 750, img: '', video: '' },
+  { id: 'p2', cat: 'plumber', icon: '🚿', hi: 'बाथरूम फिटिंग (प्रति पॉइंट)', en: 'Bathroom Fitting (per point)', unit: 'point', minL: 350, maxL: 700, minF: 850, maxF: 1600, img: '', video: '' },
+  { id: 'p3', cat: 'plumber', icon: '🛢️', hi: 'पानी टंकी फिटिंग (500-1000L)', en: 'Water Tank Fitting', unit: 'tank', minL: 400, maxL: 800, minF: 900, maxF: 1500, img: '', video: '' },
+  { id: 'c1', cat: 'carpenter', icon: '🚪', hi: 'दरवाज़ा लॉक / कब्ज़ा रिपेयर', en: 'Door Lock / Hinge Repair', unit: 'door', minL: 150, maxL: 350, minF: 400, maxF: 900, img: '', video: '' },
+  { id: 'c2', cat: 'carpenter', icon: '🪟', hi: 'खिड़की / प्लाईवुड फिटिंग', en: 'Window / Plywood Fitting', unit: 'sq ft', minL: 80, maxL: 160, minF: 250, maxF: 450, img: '', video: '' },
+  { id: 'c3', cat: 'carpenter', icon: '🛏️', hi: 'अलमारी / बेड / टेबल मेकिंग', en: 'Almirah / Bed / Table Making', unit: 'sq ft', minL: 250, maxL: 500, minF: 900, maxF: 1800, img: '', video: '' },
+  { id: 'm1', cat: 'mason', icon: '🧱', hi: 'दीवार चुनाई (प्रति sq ft)', en: 'Brick Wall Work', unit: 'sq ft', minL: 22, maxL: 35, minF: 95, maxF: 145, img: '', video: '' },
+  { id: 'm2', cat: 'mason', icon: '🪣', hi: 'प्लास्टर कार्य (प्रति sq ft)', en: 'Plaster Work', unit: 'sq ft', minL: 14, maxL: 24, minF: 35, maxF: 55, img: '', video: '' },
+  { id: 'm3', cat: 'mason', icon: '🧰', hi: 'टाइल्स / मार्बल फिटिंग', en: 'Tiles / Marble Fitting', unit: 'sq ft', minL: 20, maxL: 38, minF: 75, maxF: 135, img: '', video: '' },
+  { id: 'pt1', cat: 'painter', icon: '🖌️', hi: 'वॉल पुट्टी (2 कोट)', en: 'Wall Putty (2 Coats)', unit: 'sq ft', minL: 6, maxL: 10, minF: 14, maxF: 22, img: '', video: '' },
+  { id: 'pt2', cat: 'painter', icon: '🎨', hi: 'इंटीरियर इमल्शन पेंट (2 कोट)', en: 'Interior Emulsion Paint', unit: 'sq ft', minL: 7, maxL: 12, minF: 18, maxF: 30, img: '', video: '' },
+  { id: 'pt3', cat: 'painter', icon: '🏡', hi: 'एक्सटीरियर वेदरप्रूफ पेंट', en: 'Exterior Weatherproof Paint', unit: 'sq ft', minL: 8, maxL: 14, minF: 22, maxF: 36, img: '', video: '' },
+  { id: 'pt4', cat: 'painter', icon: '🚪', hi: 'दरवाज़ा / ग्रिल इनेमल पेंट', en: 'Door / Grill Enamel Paint', unit: 'sq ft', minL: 10, maxL: 16, minF: 25, maxF: 40, img: '', video: '' },
+  { id: 'cm1', cat: 'construction', icon: '🧱', hi: 'लाल ईंट (1st Class)', en: 'Red Clay Bricks', unit: '1000 pcs', price: 8500, img: '', video: '' },
+  { id: 'cm2', cat: 'construction', icon: '🛍️', hi: 'सीमेंट (OPC / PPC 50kg)', en: 'Cement (50kg Bag)', unit: 'bag', price: 390, img: '', video: '' },
+  { id: 'cm3', cat: 'construction', icon: '🔩', hi: 'सरिया TMT (8mm-16mm)', en: 'TMT Sariya Steel', unit: 'quintal', price: 6400, img: '', video: '' },
+  { id: 'cm4', cat: 'construction', icon: '🏜️', hi: 'बालू / रेत (River Sand)', en: 'River Sand (Balu)', unit: '100 cft', price: 5200, img: '', video: '' },
+  { id: 'cm5', cat: 'construction', icon: '🪨', hi: 'गिट्टी (10mm / 20mm)', en: 'Aggregate (Gitti)', unit: '100 cft', price: 6800, img: '', video: '' },
+  { id: 'cm6', cat: 'construction', icon: '🧵', hi: 'बाइंडिंग वायर (Binding Wire)', en: 'Binding Wire', unit: 'kg', price: 85, img: '', video: '' },
+  { id: 'cm7', cat: 'construction', icon: '💧', hi: 'Dr. Fixit वॉटरप्रूफिंग (5L)', en: 'Waterproofing Chemical', unit: 'jar', price: 1150, img: '', video: '' },
+  { id: 'hs1', cat: 'houseshop', icon: '🪣', hi: 'इंटीरियर पेंट बाल्टी (20L)', en: 'Interior Paint Bucket (20L)', unit: 'bucket', price: 3400, img: '', video: '' },
+  { id: 'hs2', cat: 'houseshop', icon: '⬜', hi: 'फ्लोर टाइल्स (2×2 ft Box)', en: 'Floor Tiles Box', unit: 'box', price: 620, img: '', video: '' },
+  { id: 'hs3', cat: 'houseshop', icon: '🚪', hi: 'फ्लश डोर (Flush Door)', en: 'Flush Door', unit: 'door', price: 2400, img: '', video: '' },
+  { id: 'hs4', cat: 'houseshop', icon: '🛢️', hi: 'वॉटर टैंक (1000L Triple Layer)', en: 'Water Tank 1000L', unit: 'tank', price: 5800, img: '', video: '' },
+  { id: 'hs5', cat: 'houseshop', icon: '💡', hi: 'LED सीलिंग पैनल लाइट (15W)', en: 'LED Ceiling Panel Light', unit: 'pcs', price: 320, img: '', video: '' }
 ];
 
 const DEFAULT_WORKERS = [
@@ -481,6 +490,7 @@ let rentals = JSON.parse(localStorage.getItem('ss_rentals') || 'null') || DEFAUL
 let teachers = JSON.parse(localStorage.getItem('ss_teachers') || 'null') || DEFAULT_TEACHERS;
 let orders = JSON.parse(localStorage.getItem('ss_orders') || '[]');
 let adminTab = 'orders';
+let tempNewImgBase64 = '';
 
 function saveAll() {
   localStorage.setItem('ss_catalog', JSON.stringify(catalog));
@@ -513,6 +523,29 @@ function applyLang() {
   document.getElementById('langToggle').textContent = lang === 'hi' ? 'Switch to EN' : 'हिंदी में देखें';
 }
 
+function toYouTubeEmbed(url) {
+  if (!url) return '';
+  const m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/);
+  return m ? `https://www.youtube.com/embed/${m[1]}` : '';
+}
+
+function openVideoModal(title, url) {
+  document.getElementById('videoModalTitle').textContent = '▶️ ' + title;
+  const yt = toYouTubeEmbed(url);
+  const body = document.getElementById('videoModalBody');
+  if (yt) {
+    body.innerHTML = `<iframe src="${yt}" style="width:100%;height:320px;border:0;border-radius:10px;" allowfullscreen></iframe>`;
+  } else {
+    body.innerHTML = `<video src="${url}" controls autoplay style="width:100%;max-height:360px;border-radius:10px;background:#000;"></video>`;
+  }
+  document.getElementById('videoModal').classList.add('open');
+}
+
+function closeVideoModal() {
+  document.getElementById('videoModalBody').innerHTML = '';
+  closeModal('videoModal');
+}
+
 function getCatCount(tabId) {
   return Object.entries(cart).reduce((sum, [id, qty]) => {
     if (!qty) return sum;
@@ -535,9 +568,12 @@ function renderTabs() {
   }).join('');
 }
 
-function switchTab(id) {
-  activeTab = id;
-  renderAll();
+function switchTab(id) { activeTab = id; renderAll(); }
+
+function renderMediaBlock(item) {
+  const imgHtml = item.img ? `<img class="card-media" src="${item.img}" alt="${item.en}" onerror="this.style.display='none'">` : '';
+  const vidBtn = item.video ? `<button class="btn btn-sm btn-blue" onclick="openVideoModal('${(lang==='hi'?item.hi:item.en).replace(/'/g,'')}','${item.video.replace(/'/g,'')}')">▶️ Video</button>` : '';
+  return { imgHtml, vidBtn };
 }
 
 function renderAll() {
@@ -548,7 +584,6 @@ function renderAll() {
   const sp = document.getElementById('specialSection');
   const hd = document.getElementById('catalogHeading');
   const gr = document.getElementById('catalogGrid');
-
   tb.innerHTML = ''; nt.innerHTML = ''; sp.innerHTML = ''; hd.innerHTML = ''; gr.innerHTML = '';
 
   if (tab.type === 'service') {
@@ -581,22 +616,27 @@ function renderAll() {
     }
 
     hd.innerHTML = `<span>${lang==='hi'?'काम और अनुमानित रेट चुनें':'Select Work & Live Estimate'}</span>`;
-    const items = catalog.filter(i => i.cat === activeTab);
-    gr.innerHTML = items.map(item => {
+    gr.innerHTML = catalog.filter(i => i.cat === activeTab).map(item => {
       const lo = serviceMode === 'labour' ? item.minL : item.minF;
       const hi = serviceMode === 'labour' ? item.maxL : item.maxF;
       const qty = cart[item.id] || 0;
+      const { imgHtml, vidBtn } = renderMediaBlock(item);
       return `<div class="card">
-        <div class="card-top">
-          <div class="item-icon">${item.icon}</div>
-          <div><h3>${lang==='hi'?item.hi:item.en}</h3><div class="sub">${lang==='hi'?item.en:item.hi}</div></div>
-        </div>
-        <div class="price-row">
-          <span class="price">₹${lo} – ₹${hi}</span>
-          <span class="unit">/ ${item.unit}</span>
+        <div>
+          ${imgHtml}
+          <div class="card-top">
+            <div class="item-icon">${item.icon}</div>
+            <div><h3>${lang==='hi'?item.hi:item.en}</h3><div class="sub">${lang==='hi'?item.en:item.hi}</div></div>
+          </div>
+          <div class="price-row">
+            <span class="price">₹${lo} – ₹${hi}</span>
+            <span class="unit">/ ${item.unit}</span>
+          </div>
         </div>
         <div class="qty-bar">
-          <span class="pill ${qty?'pill-green':''}">${qty ? (qty + ' selected') : 'Rate Lock'}</span>
+          <div style="display:flex; gap:4px; align-items:center;">
+            ${vidBtn || `<span class="pill ${qty?'pill-green':''}">${qty ? (qty + ' selected') : 'Rate Lock'}</span>`}
+          </div>
           <div class="qty-ctrl">
             <button onclick="changeQty('${item.id}', -1)">−</button>
             <span>${qty}</span>
@@ -610,20 +650,25 @@ function renderAll() {
       ?'🚚 डायरेक्ट-टू-साइट डिलीवरी: बिना दुकान के पार्टनर डीलर से सप्लाई। रेट रोज़ के बाज़ार भाव के अनुसार कन्फर्म होगा (~25% टोकन एडवांस)।'
       :'🚚 Direct-to-Site Partner Delivery: Prices subject to daily market confirmation (~25% token advance on order).'}</div>`;
     hd.innerHTML = `<span>${tab.icon} ${lang==='hi'?tab.hi:tab.en}</span>`;
-    const items = catalog.filter(i => i.cat === activeTab);
-    gr.innerHTML = items.map(item => {
+    gr.innerHTML = catalog.filter(i => i.cat === activeTab).map(item => {
       const qty = cart[item.id] || 0;
+      const { imgHtml, vidBtn } = renderMediaBlock(item);
       return `<div class="card">
-        <div class="card-top">
-          <div class="item-icon">${item.icon}</div>
-          <div><h3>${lang==='hi'?item.hi:item.en}</h3><div class="sub">${lang==='hi'?item.en:item.hi}</div></div>
-        </div>
-        <div class="price-row">
-          <span class="price">₹${item.price}</span>
-          <span class="unit">/ ${item.unit}</span>
+        <div>
+          ${imgHtml}
+          <div class="card-top">
+            <div class="item-icon">${item.icon}</div>
+            <div><h3>${lang==='hi'?item.hi:item.en}</h3><div class="sub">${lang==='hi'?item.en:item.hi}</div></div>
+          </div>
+          <div class="price-row">
+            <span class="price">₹${item.price}</span>
+            <span class="unit">/ ${item.unit}</span>
+          </div>
         </div>
         <div class="qty-bar">
-          <span class="pill pill-amber">Market Rate</span>
+          <div style="display:flex; gap:4px; align-items:center;">
+            ${vidBtn || `<span class="pill pill-amber">Market Rate</span>`}
+          </div>
           <div class="qty-ctrl">
             <button onclick="changeQty('${item.id}', -1)">−</button>
             <span>${qty}</span>
@@ -646,7 +691,7 @@ function renderAll() {
       </div>
       <div class="form-row">
         <div class="form-group"><label>Area</label><input id="rfArea" value="Harnatand"></div>
-        <div class="form-group"><label>Facilities (comma separated)</label><input id="rfTags" value="Wi-Fi, Water, Electricity"></div>
+        <div class="form-group"><label>Facilities</label><input id="rfTags" value="Wi-Fi, Water, Electricity"></div>
       </div>
       <button class="btn btn-primary" onclick="addRental()">✅ Publish Room</button>
     </div>`;
@@ -701,7 +746,6 @@ function renderAll() {
       </div>`;
     }).join('');
   }
-
   updateTotals();
   updateWorkerBadge();
 }
@@ -711,10 +755,7 @@ function changeQty(id, delta) {
   if (cart[id] === 0) delete cart[id];
   renderAll();
 }
-function toggleOne(key) {
-  if (cart[key]) delete cart[key]; else cart[key] = 1;
-  renderAll();
-}
+function toggleOne(key) { if (cart[key]) delete cart[key]; else cart[key] = 1; renderAll(); }
 function clearCart() { cart = {}; renderAll(); }
 
 function getCartSummary() {
@@ -782,17 +823,11 @@ function submitOrder() {
     id: 'SS-' + Date.now().toString().slice(-5),
     date: new Date().toLocaleString('en-IN'),
     name, phone, area, addr, payMode,
-    lines: s.lines, cats: s.cats,
-    min: s.min, max: s.max,
-    status: 'Pending',
-    acceptedBy: null,
-    acceptedPhone: null
+    lines: s.lines, cats: s.cats, min: s.min, max: s.max,
+    status: 'Pending', acceptedBy: null, acceptedPhone: null
   };
   orders.unshift(order);
-  saveAll();
-  cart = {};
-  closeModal('checkoutModal');
-  renderAll();
+  saveAll(); cart = {}; closeModal('checkoutModal'); renderAll();
   alert(`✅ Order ${order.id} confirm ho gaya! Category ke service partners ko notification bhej diya gaya hai.`);
 }
 
@@ -815,8 +850,7 @@ function addRental() {
   const tags = document.getElementById('rfTags').value.split(',').map(x=>x.trim()).filter(Boolean);
   if (!title || !owner || !phone) return alert('Title, Owner, aur Mobile zaroori hai!');
   rentals.unshift({ id: 'r' + Date.now(), title, owner, phone, area, rent, tags });
-  saveAll();
-  renderAll();
+  saveAll(); renderAll();
 }
 
 function addTeacher() {
@@ -828,8 +862,7 @@ function addTeacher() {
   const salary = Number(document.getElementById('tfSal').value) || 0;
   if (!name || !phone || !subject) return alert('Name, Mobile aur Subject zaroori hai!');
   teachers.unshift({ id: 't' + Date.now(), name, phone, subject, qual, area, salary });
-  saveAll();
-  renderAll();
+  saveAll(); renderAll();
 }
 
 function openWorkerRegModal() { document.getElementById('workerRegModal').classList.add('open'); }
@@ -842,8 +875,7 @@ function registerWorker() {
   const fee = Number(document.getElementById('wFee').value) || 100;
   if (!name || !phone) return alert('Naam aur Mobile number zaroori hai!');
   workers.unshift({ id: 'w' + Date.now(), name, phone, cat, area, exp, fee, approved: false });
-  saveAll();
-  closeModal('workerRegModal');
+  saveAll(); closeModal('workerRegModal');
   alert('✅ Registration submit ho gaya! Admin approval ke baad aapka naam ' + cat + ' category mein dikhega.');
 }
 
@@ -866,8 +898,7 @@ function calcDistKm(a1, a2) {
 
 function openWorkerPanel() {
   const sel = document.getElementById('activeWorkerSelect');
-  const approved = workers.filter(w => w.approved);
-  sel.innerHTML = approved.map(w => `<option value="${w.id}">${w.name} (${w.cat} • ${w.area})</option>`).join('');
+  sel.innerHTML = workers.filter(w => w.approved).map(w => `<option value="${w.id}">${w.name} (${w.cat} • ${w.area})</option>`).join('');
   document.getElementById('workerPanelModal').classList.add('open');
   renderWorkerPanel();
 }
@@ -908,12 +939,8 @@ function acceptOrder(orderId, workerId) {
   const o = orders.find(x => x.id === orderId);
   const w = workers.find(x => x.id === workerId);
   if (!o || !w || o.status === 'Accepted') return;
-  o.status = 'Accepted';
-  o.acceptedBy = w.name;
-  o.acceptedPhone = w.phone;
-  saveAll();
-  renderWorkerPanel();
-  updateWorkerBadge();
+  o.status = 'Accepted'; o.acceptedBy = w.name; o.acceptedPhone = w.phone;
+  saveAll(); renderWorkerPanel(); updateWorkerBadge();
   alert(`✅ Order ${o.id} aapne (${w.name}) accept kar liya hai!`);
 }
 
@@ -933,6 +960,26 @@ function switchAdminTab(t) {
   });
   renderAdminBody();
 }
+
+function handleNewImgFile(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => { tempNewImgBase64 = e.target.result; };
+  reader.readAsDataURL(file);
+}
+
+function handleRowImgFile(id, input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const i = catalog.find(x => x.id === id);
+    if (i) { i.img = e.target.result; saveAll(); renderAdminBody(); renderAll(); }
+  };
+  reader.readAsDataURL(file);
+}
+
 function renderAdminBody() {
   const body = document.getElementById('adminBody');
   if (adminTab === 'orders') {
@@ -971,20 +1018,34 @@ function renderAdminBody() {
       </div>
       <div class="form-row">
         <div class="form-group"><label>Price / Min Rate (₹)</label><input id="npPrice" type="number" value="100"></div>
+        <div class="form-group"><label>📷 Photo URL या Upload</label>
+          <input id="npImgUrl" placeholder="https://... (ya neeche file chunein)" style="margin-bottom:4px;">
+          <input type="file" accept="image/*" onchange="handleNewImgFile(this)">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>▶️ Video URL (YouTube / MP4)</label>
+          <input id="npVideoUrl" placeholder="https://youtu.be/... ya .mp4 link">
+        </div>
         <div style="display:flex; align-items:flex-end; padding-bottom:10px;">
           <button class="btn btn-primary" onclick="addProduct()">+ Add New Product</button>
         </div>
       </div>
     </div>
     <div class="table-wrap"><table>
-      <tr><th>Cat</th><th>Item</th><th>Rate (₹)</th><th>Action</th></tr>
+      <tr><th>Cat</th><th>Item</th><th>Rate (₹)</th><th>📷 Image / ▶️ Video</th><th>Action</th></tr>
       ${catalog.map(i => `<tr>
         <td>${i.cat}</td>
-        <td>${i.icon} ${lang==='hi'?i.hi:i.en}</td>
+        <td>${i.img ? `<img class="thumb-mini" src="${i.img}"><br>` : ''}${i.icon} ${lang==='hi'?i.hi:i.en}</td>
         <td>${i.price !== undefined
           ? `<input class="rate-input" id="ri_${i.id}" type="number" value="${i.price}">`
           : `<input class="rate-input" id="rmin_${i.id}" type="number" value="${i.minL}"> – <input class="rate-input" id="rmax_${i.id}" type="number" value="${i.maxL}">`
         }</td>
+        <td>
+          <input class="media-input" id="img_${i.id}" placeholder="Image URL" value="${(i.img||'').startsWith('data:') ? '' : (i.img||'')}">
+          <input type="file" accept="image/*" style="font-size:10px;width:120px;margin-bottom:4px;" onchange="handleRowImgFile('${i.id}', this)">
+          <input class="media-input" id="vid_${i.id}" placeholder="Video URL" value="${i.video||''}">
+        </td>
         <td style="display:flex;gap:4px;">
           <button class="btn btn-sm btn-primary" onclick="saveRate('${i.id}')">Save</button>
           <button class="btn btn-sm btn-danger" onclick="delProduct('${i.id}')">✕</button>
@@ -997,6 +1058,7 @@ function renderAdminBody() {
 function delOrder(id) { orders = orders.filter(x=>x.id!==id); saveAll(); renderAdminBody(); updateWorkerBadge(); }
 function approveWorker(id) { const w = workers.find(x=>x.id===id); if(w) w.approved=true; saveAll(); renderAdminBody(); renderAll(); }
 function delWorker(id) { workers = workers.filter(x=>x.id!==id); saveAll(); renderAdminBody(); renderAll(); }
+
 function saveRate(id) {
   const i = catalog.find(x=>x.id===id);
   if (!i) return;
@@ -1005,20 +1067,27 @@ function saveRate(id) {
     i.minL = Number(document.getElementById('rmin_'+id).value) || 0;
     i.maxL = Number(document.getElementById('rmax_'+id).value) || 0;
   }
-  saveAll(); renderAll(); alert('Rate updated!');
+  const imgVal = document.getElementById('img_'+id).value.trim();
+  if (imgVal) i.img = imgVal;
+  i.video = document.getElementById('vid_'+id).value.trim();
+  saveAll(); renderAll(); alert('Rate & Media updated!');
 }
+
 function addProduct() {
   const cat = document.getElementById('npCat').value;
   const hi = document.getElementById('npHi').value.trim();
   const en = document.getElementById('npEn').value.trim() || hi;
   const unit = document.getElementById('npUnit').value.trim() || 'pcs';
   const price = Number(document.getElementById('npPrice').value) || 0;
+  const img = tempNewImgBase64 || document.getElementById('npImgUrl').value.trim();
+  const video = document.getElementById('npVideoUrl').value.trim();
   if (!hi) return alert('Item naam likhein!');
   const tab = TABS.find(t=>t.id===cat);
-  const obj = { id: 'custom_' + Date.now(), cat, icon: '📦', hi, en, unit };
+  const obj = { id: 'custom_' + Date.now(), cat, icon: '📦', hi, en, unit, img, video };
   if (tab && tab.type === 'material') obj.price = price;
   else { obj.minL = price; obj.maxL = Math.round(price * 1.5); obj.minF = Math.round(price * 2); obj.maxF = Math.round(price * 3); }
   catalog.unshift(obj);
+  tempNewImgBase64 = '';
   saveAll(); renderAdminBody(); renderAll();
 }
 function delProduct(id) { catalog = catalog.filter(x=>x.id!==id); saveAll(); renderAdminBody(); renderAll(); }
