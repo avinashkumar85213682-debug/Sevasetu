@@ -1,12 +1,21 @@
 {
-  "background_color": "#ffffff",
-  "dir": "ltr",
-  "display": "standalone",
-  "name": "SevaSetu",
-  "orientation": "any",
-  "scope": "/SevaSetu",
+  "name": "SevaSetu | सेवासेतु",
   "short_name": "SevaSetu",
-  "start_url": "/SevaSetu",
+  "description": "Har Kaam, Har Saaman, Ek Jagah — Local Services, Materials, Rentals & Teachers",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
   "theme_color": "#059669",
-  "lang": "hi"
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }
