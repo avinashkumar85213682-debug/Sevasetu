@@ -204,7 +204,7 @@
   </div>
 </div>
 
-<!-- Dynamic Trade-Wise Estimate Calculator Modal -->
+<!-- Estimate Calculator Modal -->
 <div class="modal-bg" id="estimateModal">
   <div class="modal" style="max-width:560px;">
     <div class="modal-head"><h2>🧮 कुल अनुमानित खर्च कैलकुलेटर</h2><button class="btn btn-sm" onclick="closeModal('estimateModal')">✕</button></div>
@@ -396,7 +396,7 @@
   </div>
 </div>
 
-<!-- Forgot / Change Password (PIN) Modal -->
+<!-- Forgot / Change PIN Modal -->
 <div class="modal-bg" id="forgotPinModal">
   <div class="modal" style="max-width:420px;">
     <div class="modal-head"><h2>🔑 Forgot / Change PIN</h2><button class="btn btn-sm" onclick="closeModal('forgotPinModal')">✕</button></div>
@@ -1263,9 +1263,17 @@ renderApp();
 
   async function initCloudSync() {
     try {
-      const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-      const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
-      if (!firebaseConfig) return;
+      const appId = 'sevasetu-3d03c';
+      const firebaseConfig = {
+        apiKey: "AIzaSyBV5ttuBkZr1i6rndiA4cOIU0bMIfKVn-I",
+        authDomain: "sevasetu-3d03c.firebaseapp.com",
+        databaseURL: "https://sevasetu-3d03c-default-rtdb.firebaseio.com",
+        projectId: "sevasetu-3d03c",
+        storageBucket: "sevasetu-3d03c.firebasestorage.app",
+        messagingSenderId: "1027086441559",
+        appId: "1:1027086441559:web:fc00344dd56dff7f72d712",
+        measurementId: "G-NGNML6EL7Z"
+      };
 
       const app = initializeApp(firebaseConfig);
       auth = getAuth(app);
