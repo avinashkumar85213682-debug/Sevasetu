@@ -1,0 +1,2185 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Harnatand Seva Mart | हरनाटांड सेवा मार्ट</title>
+  <style>
+    :root {
+      --bg: #070d19;
+      --bg-elev: #0f172a;
+      --card: #111c32;
+      --card-hover: #162442;
+      --border: rgba(148, 163, 184, 0.18);
+      --border-strong: rgba(52, 211, 153, 0.4);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --emerald: #10b981;
+      --emerald-light: #34d399;
+      --amber: #f59e0b;
+      --amber-light: #fbbf24;
+      --sky: #38bdf8;
+      --rose: #f43f5e;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top right, #0e1e38 0%, var(--bg) 52%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      min-height: 100vh;
+      line-height: 1.45;
+      padding-bottom: 108px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .hidden { display: none !important; }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(7, 13, 25, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--emerald), #059669);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      line-height: 1.15;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--emerald-light);
+      font-weight: 600;
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    /* Buttons */
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+      position: relative;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--card-hover); border-color: rgba(148, 163, 184, 0.4); }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--emerald), #059669);
+      border-color: rgba(52, 211, 153, 0.6);
+      color: #032216;
+      font-weight: 800;
+    }
+    .btn-primary:hover { filter: brightness(1.08); background: linear-gradient(135deg, var(--emerald-light), var(--emerald)); }
+    .btn-amber {
+      background: linear-gradient(135deg, var(--amber-light), var(--amber));
+      border-color: rgba(251, 191, 36, 0.6);
+      color: #271502;
+      font-weight: 800;
+    }
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.14);
+      border-color: rgba(244, 63, 94, 0.45);
+      color: #fda4af;
+    }
+    .btn-lang {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: var(--sky);
+    }
+    .notif-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--rose);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 10px rgba(244, 63, 94, 0.7);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 14px 20px;
+    }
+
+    /* Category Tabs */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(9, minmax(0, 1fr));
+      gap: 8px;
+      margin: 6px 0 16px;
+    }
+    @media (max-width: 1024px) {
+      .cat-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .cat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+    }
+    .cat-card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 6px 9px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      color: var(--text);
+      text-align: center;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .cat-card:hover { background: var(--card-hover); border-color: rgba(52, 211, 153, 0.35); }
+    .cat-card.active {
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.22), rgba(17, 28, 50, 0.95));
+      border-color: var(--emerald-light);
+      box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.35), 0 8px 20px rgba(16, 185, 129, 0.16);
+    }
+    .cat-icon { font-size: 21px; line-height: 1.1; }
+    .cat-label { font-size: 11px; font-weight: 700; line-height: 1.2; }
+    .cat-badge {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--amber);
+      color: #1c1002;
+      font-size: 10px;
+      font-weight: 800;
+      display: none;
+      place-items: center;
+    }
+    .cat-badge.show { display: grid; }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .section-title { margin: 0; font-size: 18px; font-weight: 800; }
+    .section-sub { font-size: 12px; color: var(--muted); }
+
+    /* Toggle Switch */
+    .mode-toggle {
+      display: inline-flex;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: var(--emerald);
+      color: #032216;
+    }
+
+    /* Notices */
+    .notice {
+      padding: 10px 13px;
+      border-radius: 12px;
+      font-size: 12px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.08);
+      color: #bae6fd;
+    }
+    .notice.amber {
+      border-color: rgba(245, 158, 11, 0.4);
+      background: rgba(245, 158, 11, 0.1);
+      color: #fde68a;
+    }
+
+    /* Item Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 960px) {
+      .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+
+    .item-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+    .item-card:hover { border-color: rgba(148, 163, 184, 0.38); }
+    .item-card.selected {
+      border-color: var(--emerald-light);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.1), var(--card));
+    }
+    .card-top {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .card-title { margin: 0 0 3px; font-size: 14px; font-weight: 800; line-height: 1.3; }
+    .card-note { margin: 4px 0 0; font-size: 11.5px; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+    .tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+    }
+    .tag.amber { background: rgba(245, 158, 11, 0.14); color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); }
+    .tag.emerald { background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); }
+    .tag.sky { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.35); }
+    .tag.rose { background: rgba(244, 63, 94, 0.14); color: #fda4af; border-color: rgba(244, 63, 94, 0.35); }
+
+    .card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.2);
+    }
+    .price-main { font-size: 15px; font-weight: 800; color: var(--amber-light); }
+    .price-unit { font-size: 11px; color: var(--muted); margin-left: 3px; }
+
+    /* Qty control */
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 2px;
+    }
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-radius: 8px;
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--emerald-light);
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .qty-btn:hover { background: var(--emerald); color: #032216; }
+    .qty-val { min-width: 20px; text-align: center; font-size: 13px; font-weight: 800; }
+
+    /* Verified Workers Strip */
+    .workers-section {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .worker-card {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), var(--card));
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .worker-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .worker-name { font-size: 14px; font-weight: 800; }
+    .worker-meta { font-size: 11.5px; color: var(--muted); }
+
+    /* Inline Form Box (Landlord & Teacher) */
+    .inline-form-box {
+      background: var(--bg-elev);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 640px) {
+      .form-grid, .form-grid-3 { grid-template-columns: 1fr; }
+    }
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+    .field label { font-size: 11px; font-weight: 700; color: #cbd5e1; }
+    .input, .select, .textarea {
+      width: 100%;
+      background: #0a1224;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 10px;
+      color: var(--text);
+      padding: 9px 10px;
+      font-size: 13px;
+      outline: none;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--emerald-light); }
+
+    /* Sticky Bottom Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 35;
+      background: rgba(7, 13, 25, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 10px 14px;
+    }
+    .bottom-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .total-label { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .total-val { font-size: 19px; font-weight: 900; color: var(--amber-light); line-height: 1.15; }
+    .total-sub { font-size: 11px; color: var(--emerald-light); font-weight: 600; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(2, 6, 23, 0.8);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal {
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-elev);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+    .modal.wide { max-width: 980px; }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .modal-title { margin: 0; font-size: 17px; font-weight: 800; }
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    /* Tabs inside Admin */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .sub-tab {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sub-tab.active {
+      background: var(--emerald);
+      color: #032216;
+      border-color: var(--emerald-light);
+    }
+
+    /* List Items inside Modals */
+    .list-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .row-between {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .summary-box {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px;
+      margin: 10px 0;
+      font-size: 12.5px;
+    }
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      padding: 3px 0;
+    }
+    .summary-line.strong {
+      border-top: 1px dashed var(--border);
+      margin-top: 5px;
+      padding-top: 7px;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--amber-light);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      background: #064e3b;
+      border: 1px solid var(--emerald-light);
+      color: #ecfdf5;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+      transition: opacity 0.25s ease;
+    }
+    .toast.error { background: #7f1d1d; border-color: #fb7185; color: #ffe4e6; }
+
+    /* Rate Edit Table Row */
+    .rate-row {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 10px;
+      margin-bottom: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .rate-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .mini-input {
+      width: 78px;
+      padding: 6px 7px;
+      font-size: 12px;
+      background: #091122;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .footer-note {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">🛠️</div>
+        <div>
+          <div id="brandTitle" class="brand-title">हरनाटांड सेवा मार्ट</div>
+          <div id="brandSub" class="brand-sub">Harnatand Seva Mart • Local Services & Direct Supply</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="langToggleBtn" type="button" class="btn btn-lang">हिंदी | EN</button>
+        <button id="openRegisterBtn" type="button" class="btn">👷 <span id="lblJoinBtn">जुड़ें / Register</span></button>
+        <button id="openWorkerPanelBtn" type="button" class="btn">
+          👷 <span id="lblWorkerPanelBtn">वर्कर पैनल</span>
+          <span id="workerAlertBadge" class="notif-badge hidden">0</span>
+        </button>
+        <button id="openAdminBtn" type="button" class="btn btn-amber">🔐 <span id="lblAdminBtn">Admin</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 9 Separate Category Tabs -->
+    <nav id="categoryTabs" class="cat-grid" aria-label="Categories">
+      <button type="button" class="cat-card active" data-tab="electrician">
+        <span class="cat-badge" id="badge-electrician">0</span>
+        <span class="cat-icon">⚡</span>
+        <span class="cat-label" data-cat="electrician">इलेक्ट्रीशियन</span>
+      </button>
+      <button type="button" class="cat-card" data-tab="plumber">
+        <span class="cat-badge" id="badge-plumber">0</span>
+        <span class="cat-icon">🔧</span>
+        <span class="cat-label" data-cat="plumber">प्लंबर</span>
+      </button>
+      <button type="button" class="cat-card" data-tab="carpenter">
+        <span class="cat-badge" id="badge-carpenter">0</span>
+        <span class="cat-icon">🪚</span>
+        <span class="cat-label" data-cat="carpenter">बढ़ई</span>
+      </button>
+      <button type="button" class="cat-card" data-tab="mason">
+        <span class="cat-badge" id="badge-mason">0</span>
+        <span class="cat-icon">🧱</span>
+        <span class="cat-label" data-cat="mason">राजमिस्त्री</span>
+      </button>
+      <button type="button" class="cat-card" data-tab="painter">
+        <span class="cat-badge" id="badge-painter">0</span>
+        <span class="cat-icon">🎨</span>
+        <span class="cat-label" data-cat="painter">पेंटर</span>
+      </button>
+      <button type="button" class="cat-card" data-tab="raw">
+        <span class="cat-badge" id="badge-raw">0</span>
+        <span class="cat-icon">🏗️</span>
+        <span class="cat-label" data-cat="raw">निर्माण सामग्री</span>
+      </button>
+      <button type="button" class="cat-card" data-tab="houseshop">
+        <span class="cat-badge" id="badge-houseshop">0</span>
+        <span class="cat-icon">🏠</span>
+        <span class="cat-label" data-cat="houseshop">हाउस शॉप</span>
+      </button>
+      <button type="button" class="cat-card" data-tab="rental">
+        <span class="cat-badge" id="badge-rental">0</span>
+        <span class="cat-icon">🛏️</span>
+        <span class="cat-label" data-cat="rental">रूम व किराया</span>
+      </button>
+      <button type="button" class="cat-card" data-tab="teachers">
+        <span class="cat-badge" id="badge-teachers">0</span>
+        <span class="cat-icon">👨‍🏫</span>
+        <span class="cat-label" data-cat="teachers">शिक्षक प्रबंधन</span>
+      </button>
+    </nav>
+
+    <!-- Services Section (Electrician, Plumber, Carpenter, Mason, Painter) -->
+    <section id="sectionServices">
+      <div class="section-head">
+        <div>
+          <h2 id="serviceSectionTitle" class="section-title">⚡ इलेक्ट्रीशियन सेवाएँ</h2>
+          <div id="serviceSectionSub" class="section-sub">अनुमानित मिन–मैक्स रेट चुनें और तुरंत बुकिंग करें</div>
+        </div>
+        <div class="mode-toggle" role="group" aria-label="Pricing mode">
+          <button type="button" class="mode-btn active" id="modeLabourBtn">सिर्फ मजदूरी</button>
+          <button type="button" class="mode-btn" id="modeFullBtn">लेबर + सामग्री</button>
+        </div>
+      </div>
+
+      <div id="serviceNotice" class="notice"></div>
+      <div id="servicesGrid" class="cards-grid"></div>
+
+      <!-- Approved Workers in Selected Category -->
+      <div class="workers-section">
+        <div class="section-head">
+          <div>
+            <h3 id="verifiedWorkersTitle" class="section-title" style="font-size:15.5px;">✅ सत्यापित स्थानीय वर्कर</h3>
+            <div id="verifiedWorkersSub" class="section-sub">इस श्रेणी में रजिस्टर्ड व अप्रूव्ड मिस्त्री</div>
+          </div>
+          <button id="quickJoinWorkerBtn" type="button" class="btn">👷 + जुड़ें</button>
+        </div>
+        <div id="verifiedWorkersGrid" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- Construction Material Section -->
+    <section id="sectionRaw" class="hidden">
+      <div class="section-head">
+        <div>
+          <h2 id="rawTitle" class="section-title">🏗️ निर्माण सामग्री (Construction Material)</h2>
+          <div id="rawSub" class="section-sub">डायरेक्ट-टू-साइट सप्लाई — बिना दुकान के लोकल पार्टनर डिस्पैच</div>
+        </div>
+      </div>
+      <div id="rawNotice" class="notice amber"></div>
+      <div id="rawGrid" class="cards-grid"></div>
+    </section>
+
+    <!-- House Material Shop Section -->
+    <section id="sectionHouseShop" class="hidden">
+      <div class="section-head">
+        <div>
+          <h2 id="houseTitle" class="section-title">🏠 हाउस मटेरियल शॉप (House Shop)</h2>
+          <div id="houseSub" class="section-sub">पेंट, टाइल्स, सैनिटरी, दरवाजे, प्लाईवुड, हार्डवेयर व लाइट्स</div>
+        </div>
+      </div>
+      <div id="houseNotice" class="notice amber"></div>
+      <div id="houseGrid" class="cards-grid"></div>
+    </section>
+
+    <!-- Room / Rental Section -->
+    <section id="sectionRental" class="hidden">
+      <div class="section-head">
+        <div>
+          <h2 id="rentalTitle" class="section-title">🛏️ रूम व किराया (Student & Family Rentals)</h2>
+          <div id="rentalSub" class="section-sub">हरनाटांड के छात्रों व परिवारों के लिए सत्यापित रूम और हॉस्टल</div>
+        </div>
+        <button id="toggleLandlordBtn" type="button" class="btn btn-primary">+ मकान मालिक: रूम जोड़ें</button>
+      </div>
+      <div id="rentalNotice" class="notice"></div>
+
+      <div id="landlordFormBox" class="inline-form-box hidden">
+        <div class="row-between" style="margin-bottom:8px;">
+          <strong style="color:var(--emerald-light);font-size:13.5px;">🏠 अपना रूम / हॉस्टल लिस्ट करें</strong>
+          <button type="button" class="close-btn" id="closeLandlordBtn">×</button>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label>मकान मालिक का नाम / Owner Name *</label><input id="llOwner" class="input" placeholder="उदा. राजेश प्रसाद" /></div>
+          <div class="field"><label>मोबाइल नंबर / Mobile *</label><input id="llPhone" class="input" maxlength="10" placeholder="10-digit mobile" /></div>
+        </div>
+        <div class="form-grid-3">
+          <div class="field"><label>एरिया / गाँव *</label>
+            <select id="llArea" class="select">
+              <option value="Harnatand">Harnatand / हरनाटांड</option>
+              <option value="Mahuawa Kataharwa">Mahuawa Kataharwa / महुअवा कटहरवा</option>
+              <option value="Kataiya">Kataiya / कटैया</option>
+              <option value="Sidhaw">Sidhaw / सिधाव</option>
+              <option value="Bagaha">Bagaha / बगहा</option>
+            </select>
+          </div>
+          <div class="field"><label>रूम का प्रकार / Room Type *</label><input id="llType" class="input" placeholder="Single Student Room / 1BHK" /></div>
+          <div class="field"><label>मासिक किराया (₹) *</label><input id="llRent" type="number" min="500" class="input" placeholder="2500" /></div>
+        </div>
+        <div class="field"><label>सुविधाएँ (कॉमा लगाकर लिखें) / Facilities</label><input id="llFacs" class="input" placeholder="Wi-Fi, Water, Electricity, CCTV, Parking" /></div>
+        <div style="display:flex;justify-content:flex-end;">
+          <button id="submitLandlordBtn" type="button" class="btn btn-primary">✅ रूम पब्लिश करें</button>
+        </div>
+      </div>
+
+      <div id="rentalGrid" class="cards-grid"></div>
+    </section>
+
+    <!-- Teachers Management Section -->
+    <section id="sectionTeachers" class="hidden">
+      <div class="section-head">
+        <div>
+          <h2 id="teachersTitle" class="section-title">👨‍🏫 शिक्षक प्रबंधन (Shiksha Setu)</h2>
+          <div id="teachersSub" class="section-sub">स्कूल, कोचिंग, हॉस्टल व होम ट्यूशन के लिए सत्यापित शिक्षक</div>
+        </div>
+        <button id="toggleTeacherBtn" type="button" class="btn btn-primary">+ शिक्षक रजिस्टर करें</button>
+      </div>
+      <div id="teachersNotice" class="notice"></div>
+
+      <div id="teacherFormBox" class="inline-form-box hidden">
+        <div class="row-between" style="margin-bottom:8px;">
+          <strong style="color:var(--emerald-light);font-size:13.5px;">👨‍🏫 शिक्षक प्रोफाइल जोड़ें (Register Teacher)</strong>
+          <button type="button" class="close-btn" id="closeTeacherBtn">×</button>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label>पूरा नाम / Full Name *</label><input id="tcName" class="input" placeholder="उदा. संदीप कुमार" /></div>
+          <div class="field"><label>मोबाइल नंबर / Mobile *</label><input id="tcPhone" class="input" maxlength="10" placeholder="10-digit mobile" /></div>
+        </div>
+        <div class="form-grid-3">
+          <div class="field"><label>विषय / Subject or Role *</label><input id="tcSubject" class="input" placeholder="Math & Science" /></div>
+          <div class="field"><label>कक्षा स्तर / Class Level</label>
+            <select id="tcClass" class="select">
+              <option value="1st–5th (Primary)">1st–5th (Primary)</option>
+              <option value="6th–8th (Middle)">6th–8th (Middle)</option>
+              <option value="9th–10th (High School)">9th–10th (High School)</option>
+              <option value="11th–12th (Inter)">11th–12th (Inter)</option>
+              <option value="Competitive / Coaching">Competitive / Coaching</option>
+              <option value="Hostel / Computer Staff">Hostel / Computer Staff</option>
+            </select>
+          </div>
+          <div class="field"><label>योग्यता / Qualification</label><input id="tcQual" class="input" placeholder="B.Sc, B.Ed" /></div>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label>एरिया / गाँव *</label>
+            <select id="tcArea" class="select">
+              <option value="Harnatand">Harnatand / हरनाटांड</option>
+              <option value="Mahuawa Kataharwa">Mahuawa Kataharwa / महुअवा कटहरवा</option>
+              <option value="Kataiya">Kataiya / कटैया</option>
+              <option value="Sidhaw">Sidhaw / सिधाव</option>
+              <option value="Bagaha">Bagaha / बगहा</option>
+            </select>
+          </div>
+          <div class="field"><label>अपेक्षित वेतन (₹/माह) *</label><input id="tcSalary" type="number" min="1000" class="input" placeholder="8500" /></div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;">
+          <button id="submitTeacherBtn" type="button" class="btn btn-primary">✅ प्रोफाइल पब्लिश करें</button>
+        </div>
+      </div>
+
+      <div id="teachersGrid" class="cards-grid"></div>
+    </section>
+
+    <div id="footerNote" class="footer-note">
+      * निर्माण सामग्री के रेट दैनिक बाज़ार दर के अधीन हैं। बुकिंग के बाद रेट कन्फर्म किया जाएगा।
+    </div>
+  </main>
+
+  <!-- Sticky Bottom Bar -->
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <div>
+        <div id="lblTotalLabel" class="total-label">कुल अनुमानित खर्च (Total Estimate)</div>
+        <div id="bottomTotal" class="total-val">₹0</div>
+        <div id="bottomSub" class="total-sub">0 आइटम चुने गए</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button id="clearCartBtn" type="button" class="btn btn-danger hidden">🗑️</button>
+        <button id="openCheckoutBtn" type="button" class="btn btn-primary" style="padding:10px 16px;font-size:13.5px;">
+          🧾 <span id="lblProceedBtn">डिजिटल पर्ची / ऑर्डर</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout / Digital Parchi Modal -->
+  <div id="checkoutModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="checkoutTitle" class="modal-title">🧾 डिजिटल पर्ची व ऑर्डर कन्फर्म करें</h3>
+        <button type="button" class="close-btn" data-close="checkoutModal">×</button>
+      </div>
+
+      <div id="checkoutItemsList" class="summary-box"></div>
+      <div id="checkoutBreakdown" class="summary-box"></div>
+
+      <div class="form-grid">
+        <div class="field"><label id="lblCustName">ग्राहक का नाम / Customer Name *</label><input id="custName" class="input" placeholder="उदा. अमन कुमार" /></div>
+        <div class="field"><label id="lblCustPhone">मोबाइल नंबर / Mobile *</label><input id="custPhone" class="input" maxlength="10" placeholder="10-digit mobile" /></div>
+      </div>
+      <div class="form-grid">
+        <div class="field"><label id="lblCustArea">गाँव / एरिया (Village / Area) *</label>
+          <select id="custArea" class="select">
+            <option value="Harnatand">Harnatand / हरनाटांड</option>
+            <option value="Mahuawa Kataharwa">Mahuawa Kataharwa / महुअवा कटहरवा</option>
+            <option value="Kataiya">Kataiya / कटैया</option>
+            <option value="Sidhaw">Sidhaw / सिधाव</option>
+            <option value="Bagaha">Bagaha / बगहा</option>
+          </select>
+        </div>
+        <div class="field"><label id="lblPayMode">पेमेंट मोड / Payment Mode</label>
+          <select id="payMode" class="select">
+            <option value="Rate Lock OTP">Rate Lock OTP (Safe Billing)</option>
+            <option value="40-40-20 Milestone">40-40-20 Milestone (Big Work)</option>
+            <option value="Cash/UPI on Delivery">Cash / UPI on Delivery</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label id="lblCustAddr">पूरा पता / नोट (Landmark / Work Note)</label><textarea id="custAddr" class="textarea" rows="2" placeholder="चौक, मंदिर या मकान का पता लिखें..."></textarea></div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:10px;">
+        <button id="whatsappShareBtn" type="button" class="btn btn-amber">📲 <span id="lblWaBtn">WhatsApp पर पर्ची भेजें</span></button>
+        <button id="confirmOrderBtn" type="button" class="btn btn-primary">✅ <span id="lblConfirmOrderBtn">ऑर्डर कन्फर्म करें</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Worker Registration Modal -->
+  <div id="registerModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="regTitle" class="modal-title">👷 मिस्त्री / वर्कर / शिक्षक रजिस्ट्रेशन</h3>
+        <button type="button" class="close-btn" data-close="registerModal">×</button>
+      </div>
+      <div class="notice">
+        रजिस्ट्रेशन सबमिट करने के बाद Admin अप्रूव करते ही आपका नाम उसी श्रेणी (Category) टैब में ऑटोमैटिक जुड़ जाएगा और आपको नई बुकिंग का अलर्ट मिलेगा।
+      </div>
+      <div class="form-grid">
+        <div class="field"><label>नाम / Full Name *</label><input id="regName" class="input" placeholder="उदा. रमेश शर्मा" /></div>
+        <div class="field"><label>मोबाइल नंबर / Mobile *</label><input id="regPhone" class="input" maxlength="10" placeholder="10-digit mobile" /></div>
+      </div>
+      <div class="form-grid">
+        <div class="field"><label>श्रेणी / Category *</label>
+          <select id="regCategory" class="select">
+            <option value="electrician">⚡ Electrician / इलेक्ट्रीशियन</option>
+            <option value="plumber">🔧 Plumber / प्लंबर</option>
+            <option value="carpenter">🪚 Carpenter / बढ़ई</option>
+            <option value="mason">🧱 Rajmistri / राजमिस्त्री</option>
+            <option value="painter">🎨 Painter / पेंटर</option>
+            <option value="teachers">👨‍🏫 Teacher / शिक्षक</option>
+          </select>
+        </div>
+        <div class="field"><label>गाँव / एरिया *</label>
+          <select id="regArea" class="select">
+            <option value="Harnatand">Harnatand / हरनाटांड</option>
+            <option value="Mahuawa Kataharwa">Mahuawa Kataharwa / महुअवा कटहरवा</option>
+            <option value="Kataiya">Kataiya / कटैया</option>
+            <option value="Sidhaw">Sidhaw / सिधाव</option>
+            <option value="Bagaha">Bagaha / बगहा</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="field"><label>अनुभव (साल) / Experience (yrs)</label><input id="regExp" type="number" min="0" value="3" class="input" /></div>
+        <div class="field"><label>विज़िटिंग चार्ज (₹) / Visiting Fee</label><input id="regFee" type="number" min="0" value="150" class="input" /></div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+        <button id="submitRegBtn" type="button" class="btn btn-primary">✅ रजिस्ट्रेशन सबमिट करें</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Worker Panel Modal (Notifications + Distance Map + Accept Lock) -->
+  <div id="workerPanelModal" class="modal-backdrop hidden">
+    <div class="modal wide">
+      <div class="modal-head">
+        <h3 class="modal-title">👷 वर्कर पैनल — नई बुकिंग अलर्ट व डिस्टेंस मैप</h3>
+        <button type="button" class="close-btn" data-close="workerPanelModal">×</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label>अपना नाम / वर्कर चुनें (Select Worker Profile)</label>
+          <select id="wpWorkerSelect" class="select"></select>
+        </div>
+        <div class="field">
+          <label>श्रेणी फ़िल्टर (Category)</label>
+          <select id="wpCatFilter" class="select">
+            <option value="auto">मेरी श्रेणी के अनुसार (My Category)</option>
+            <option value="all">सभी श्रेणियाँ (All)</option>
+            <option value="electrician">⚡ Electrician</option>
+            <option value="plumber">🔧 Plumber</option>
+            <option value="carpenter">🪚 Carpenter</option>
+            <option value="mason">🧱 Rajmistri</option>
+            <option value="painter">🎨 Painter</option>
+            <option value="teachers">👨‍🏫 Teacher</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="wpBookingsList"></div>
+    </div>
+  </div>
+
+  <!-- Admin Modal (PIN: 1234) -->
+  <div id="adminModal" class="modal-backdrop hidden">
+    <div class="modal wide">
+      <div class="modal-head">
+        <h3 class="modal-title">🔐 Admin & Dispatch Panel (PIN: 1234)</h3>
+        <button type="button" class="close-btn" data-close="adminModal">×</button>
+      </div>
+
+      <div id="adminPinView" style="max-width:340px;margin:20px auto;text-align:center;">
+        <p style="font-size:13px;color:var(--muted);">एडमिन पैनल खोलने के लिए 4-अंकों का PIN डालें (Default: <strong>1234</strong>)</p>
+        <input id="adminPinInput" type="password" maxlength="8" class="input" style="text-align:center;font-size:18px;letter-spacing:6px;margin-bottom:10px;" placeholder="••••" />
+        <button id="adminLoginBtn" type="button" class="btn btn-primary" style="width:100%;justify-content:center;">🔓 अनलॉक करें (Unlock)</button>
+      </div>
+
+      <div id="adminContentView" class="hidden">
+        <div class="sub-tabs">
+          <button type="button" class="sub-tab active" data-adm-tab="orders">📦 ऑर्डर (Orders)</button>
+          <button type="button" class="sub-tab" data-adm-tab="workers">👷 वर्कर अप्रूवल (Workers)</button>
+          <button type="button" class="sub-tab" data-adm-tab="rates">💰 रेट / सामान (Rates & Products)</button>
+        </div>
+
+        <!-- Admin Tab: Orders -->
+        <div id="admTabOrders"></div>
+
+        <!-- Admin Tab: Workers -->
+        <div id="admTabWorkers" class="hidden"></div>
+
+        <!-- Admin Tab: Rates & Products -->
+        <div id="admTabRates" class="hidden">
+          <div class="inline-form-box" style="margin-bottom:12px;">
+            <div style="font-size:13px;font-weight:800;color:var(--emerald-light);margin-bottom:8px;">+ नया प्रोडक्ट या सर्विस जोड़ें (Add New Product / Service)</div>
+            <div class="form-grid-3">
+              <div class="field"><label>Category</label>
+                <select id="npCat" class="select">
+                  <option value="electrician">⚡ Electrician</option>
+                  <option value="plumber">🔧 Plumber</option>
+                  <option value="carpenter">🪚 Carpenter</option>
+                  <option value="mason">🧱 Rajmistri</option>
+                  <option value="painter">🎨 Painter</option>
+                  <option value="raw">🏗️ Construction Material</option>
+                  <option value="houseshop">🏠 House Shop</option>
+                  <option value="rental">🛏️ Room / Rental</option>
+                  <option value="teachers">👨‍🏫 Teachers</option>
+                </select>
+              </div>
+              <div class="field"><label>Hindi Name *</label><input id="npHi" class="input" placeholder="उदा. पंखा फिटिंग" /></div>
+              <div class="field"><label>English Name *</label><input id="npEn" class="input" placeholder="e.g. Fan Fitting" /></div>
+            </div>
+            <div class="form-grid-3">
+              <div class="field"><label>Icon (Emoji)</label><input id="npIcon" class="input" value="📦" /></div>
+              <div class="field"><label>Unit</label><input id="npUnit" class="input" value="unit" placeholder="bag / pc / point / month" /></div>
+              <div class="field"><label>Price (₹) *</label><input id="npPrice" type="number" min="0" class="input" placeholder="350" /></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+              <button id="resetRatesBtn" type="button" class="btn btn-danger">↺ Default Rates Reset करें</button>
+              <button id="addProductBtn" type="button" class="btn btn-primary">+ आइटम जोड़ें</button>
+            </div>
+          </div>
+
+          <div class="row-between" style="margin-bottom:8px;">
+            <strong style="font-size:13px;">मौजूदा रेट एडिट करें (Inline Price Edit)</strong>
+            <select id="admCatFilter" class="select" style="width:auto;min-width:170px;">
+              <option value="all">All Categories / सभी</option>
+              <option value="electrician">⚡ Electrician</option>
+              <option value="plumber">🔧 Plumber</option>
+              <option value="carpenter">🪚 Carpenter</option>
+              <option value="mason">🧱 Rajmistri</option>
+              <option value="painter">🎨 Painter</option>
+              <option value="raw">🏗️ Construction Material</option>
+              <option value="houseshop">🏠 House Shop</option>
+              <option value="rental">🛏️ Room / Rental</option>
+              <option value="teachers">👨‍🏫 Teachers</option>
+            </select>
+          </div>
+          <div id="admRatesList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    (() => {
+      // ============================================================
+      // Coordinates for Approximate Village Distance Calculation
+      // ============================================================
+      const VILLAGE_COORDS = {
+        'Harnatand': { lat: 27.3195, lng: 84.0830 },
+        'Mahuawa Kataharwa': { lat: 27.3380, lng: 84.1120 },
+        'Kataiya': { lat: 27.2950, lng: 84.0580 },
+        'Sidhaw': { lat: 27.2720, lng: 84.0950 },
+        'Bagaha': { lat: 27.0989, lng: 84.0885 }
+      };
+
+      function calcDistanceKm(areaA, areaB) {
+        const a = VILLAGE_COORDS[areaA] || VILLAGE_COORDS['Harnatand'];
+        const b = VILLAGE_COORDS[areaB] || VILLAGE_COORDS['Harnatand'];
+        if (areaA === areaB) return '0.5';
+        const R = 6371;
+        const dLat = (b.lat - a.lat) * Math.PI / 180;
+        const dLng = (b.lng - a.lng) * Math.PI / 180;
+        const x = Math.sin(dLat/2)**2 + Math.cos(a.lat*Math.PI/180)*Math.cos(b.lat*Math.PI/180)*Math.sin(dLng/2)**2;
+        const d = R * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1-x));
+        return d.toFixed(1);
+      }
+
+      // ============================================================
+      // Subtle Web Audio Notification Beep
+      // ============================================================
+      function playAlertBeep() {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          const ctx = new AC();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(780, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(1040, ctx.currentTime + 0.14);
+          gain.gain.setValueAtTime(0.14, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.26);
+        } catch (_) {}
+      }
+
+      // ============================================================
+      // LocalStorage Keys & Safe Helpers
+      // ============================================================
+      const KEYS = {
+        lang: 'hsm_final_lang',
+        services: 'hsm_final_services',
+        raw: 'hsm_final_raw',
+        house: 'hsm_final_house',
+        rentals: 'hsm_final_rentals',
+        teachers: 'hsm_final_teachers',
+        workers: 'hsm_final_workers',
+        orders: 'hsm_final_orders'
+      };
+
+      const load = (k, fallback) => {
+        try {
+          const raw = localStorage.getItem(k);
+          return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(fallback));
+        } catch (_) {
+          return JSON.parse(JSON.stringify(fallback));
+        }
+      };
+      const save = (k, val) => {
+        try { localStorage.setItem(k, JSON.stringify(val)); } catch (_) {}
+      };
+      const inr = n => '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN');
+
+      // ============================================================
+      // Default Data
+      // ============================================================
+      const SERVICE_CATS = ['electrician', 'plumber', 'carpenter', 'mason', 'painter'];
+
+      const DEFAULT_SERVICES = [
+        // Electrician
+        { id:'el1', cat:'electrician', icon:'💡', hi:'स्विच / सॉकेट रिपेयर', en:'Switch / Socket Repair', unit:'point', labMin:80, labMax:140, fullMin:160, fullMax:280 },
+        { id:'el2', cat:'electrician', icon:'🌀', hi:'सीलिंग फैन फिटिंग / रिपेयर', en:'Ceiling Fan Fitting / Repair', unit:'unit', labMin:150, labMax:250, fullMin:250, fullMax:450 },
+        { id:'el3', cat:'electrician', icon:'🔌', hi:'कम्प्लीट रूम वायरिंग', en:'Complete Room Wiring', unit:'point', labMin:180, labMax:280, fullMin:420, fullMax:650 },
+        { id:'el4', cat:'electrician', icon:'⚡', hi:'MCB / डिस्ट्रीब्यूशन बॉक्स', en:'MCB / DB Box Installation', unit:'set', labMin:350, labMax:600, fullMin:950, fullMax:1600 },
+        { id:'el5', cat:'electrician', icon:'🔋', hi:'इन्वर्टर व बैटरी कनेक्शन', en:'Inverter & Battery Setup', unit:'set', labMin:400, labMax:700, fullMin:650, fullMax:1100 },
+        { id:'el6', cat:'electrician', icon:'🚿', hi:'गीज़र / एसी पॉइंट सेटअप', en:'Geyser / AC Power Point', unit:'unit', labMin:250, labMax:450, fullMin:550, fullMax:900 },
+        // Plumber
+        { id:'pl1', cat:'plumber', icon:'🚰', hi:'नल / मिक्सर बदलना व लीकेज', en:'Tap / Mixer & Leakage Fix', unit:'unit', labMin:100, labMax:180, fullMin:280, fullMax:550 },
+        { id:'pl2', cat:'plumber', icon:'🚽', hi:'बाथरूम सैनिटरी फिटिंग', en:'Bathroom Sanitary Fitting', unit:'point', labMin:350, labMax:650, fullMin:850, fullMax:1600 },
+        { id:'pl3', cat:'plumber', icon:'🛢️', hi:'छत की पानी टंकी कनेक्शन', en:'Overhead Tank Connection', unit:'tank', labMin:500, labMax:900, fullMin:1100, fullMax:1900 },
+        { id:'pl4', cat:'plumber', icon:'⚙️', hi:'टुल्लू / समर्सिबल मोटर फिटिंग', en:'Water Motor Installation', unit:'unit', labMin:400, labMax:750, fullMin:750, fullMax:1300 },
+        { id:'pl5', cat:'plumber', icon:'🕳️', hi:'ड्रेनेज पाइप ब्लॉकेज साफ़ करना', en:'Drainage Pipe Unclogging', unit:'job', labMin:250, labMax:450, fullMin:400, fullMax:700 },
+        // Carpenter
+        { id:'cp1', cat:'carpenter', icon:'🚪', hi:'दरवाजा लॉक व कब्ज़ा रिपेयर', en:'Door Lock & Hinge Repair', unit:'door', labMin:150, labMax:300, fullMin:450, fullMax:900 },
+        { id:'cp2', cat:'carpenter', icon:'🛏️', hi:'बेड / पलंग बनाना या मरम्मत', en:'Wooden Bed Making / Repair', unit:'job', labMin:800, labMax:1800, fullMin:2200, fullMax:4500 },
+        { id:'cp3', cat:'carpenter', icon:'🗄️', hi:'अलमारी / वार्डरोब कार्य', en:'Almari / Wardrobe Work', unit:'sqft', labMin:180, labMax:320, fullMin:850, fullMax:1450 },
+        { id:'cp4', cat:'carpenter', icon:'🪟', hi:'खिड़की फ्रेम व पल्ला फिटिंग', en:'Window Frame & Shutter', unit:'window', labMin:350, labMax:650, fullMin:1100, fullMax:2200 },
+        { id:'cp5', cat:'carpenter', icon:'🪑', hi:'कुर्सी / टेबल फर्नीचर रिपेयर', en:'Chair / Table Repair', unit:'unit', labMin:200, labMax:400, fullMin:450, fullMax:850 },
+        // Mason / Rajmistri
+        { id:'ms1', cat:'mason', icon:'🧱', hi:'ईंट की जुड़ाई (Brickwork)', en:'Brickwork / Wall Construction', unit:'sqft', labMin:22, labMax:38, fullMin:78, fullMax:115 },
+        { id:'ms2', cat:'mason', icon:'🪣', hi:'सीमेंट प्लास्टर कार्य', en:'Cement Plastering Work', unit:'sqft', labMin:16, labMax:28, fullMin:42, fullMax:68 },
+        { id:'ms3', cat:'mason', icon:'🏗️', hi:'छत ढलाई / स्लैब कार्य', en:'Roof Slab Casting Work', unit:'sqft', labMin:35, labMax:55, fullMin:145, fullMax:210 },
+        { id:'ms4', cat:'mason', icon:'◼️', hi:'फर्श व दीवार टाइल्स फिटिंग', en:'Floor & Wall Tile Laying', unit:'sqft', labMin:20, labMax:36, fullMin:65, fullMax:120 },
+        { id:'ms5', cat:'mason', icon:'🔨', hi:'छोटी मरम्मत व क्रैक पैचिंग', en:'Small Masonry Repair / Patch', unit:'job', labMin:400, labMax:700, fullMin:750, fullMax:1250 },
+        // Painter
+        { id:'pt1', cat:'painter', icon:'🖌️', hi:'वॉल पुट्टी (2 कोट)', en:'Wall Putty (2 Coats)', unit:'sqft', labMin:7, labMax:12, fullMin:18, fullMax:26 },
+        { id:'pt2', cat:'painter', icon:'🎨', hi:'इंटीरियर इमल्शन पेंट (2 कोट)', en:'Interior Emulsion Paint', unit:'sqft', labMin:8, labMax:14, fullMin:22, fullMax:34 },
+        { id:'pt3', cat:'painter', icon:'🏠', hi:'एक्सटीरियर वेदरप्रूफ पेंट', en:'Exterior Weatherproof Paint', unit:'sqft', labMin:10, labMax:16, fullMin:26, fullMax:40 },
+        { id:'pt4', cat:'painter', icon:'🧴', hi:'प्राइमर कोट', en:'Primer Coating', unit:'sqft', labMin:4, labMax:7, fullMin:9, fullMax:15 },
+        { id:'pt5', cat:'painter', icon:'🪣', hi:'डिस्टेंपर / व्हाइटवॉश', en:'Distemper / Whitewash', unit:'sqft', labMin:5, labMax:9, fullMin:10, fullMax:16 },
+        { id:'pt6', cat:'painter', icon:'🚪', hi:'दरवाजा / ग्रिल इनेमल पेंट', en:'Door & Grill Enamel Paint', unit:'sqft', labMin:14, labMax:24, fullMin:30, fullMax:48 },
+        { id:'pt7', cat:'painter', icon:'🪵', hi:'वुड पॉलिश / वार्निश', en:'Wood Polish / Varnish', unit:'sqft', labMin:20, labMax:35, fullMin:42, fullMax:68 },
+        { id:'pt8', cat:'painter', icon:'💧', hi:'वॉटरप्रूफिंग सीलन कोट', en:'Waterproofing Damp-Proof Coat', unit:'sqft', labMin:12, labMax:20, fullMin:32, fullMax:52 },
+        { id:'pt9', cat:'painter', icon:'✨', hi:'टेक्सचर / डिज़ाइन वॉल पेंट', en:'Texture / Accent Wall', unit:'sqft', labMin:28, labMax:50, fullMin:65, fullMax:110 }
+      ];
+
+      // 14 Construction Material Items
+      const DEFAULT_RAW = [
+        { id:'rm1', icon:'🧱', hi:'सीमेंट (OPC / PPC - 50kg)', en:'Cement (OPC / PPC - 50kg)', unit:'bag', price:385 },
+        { id:'rm2', icon:'🔩', hi:'सरिया (TMT Steel Fe-550D)', en:'Sariya (TMT Steel Fe-550D)', unit:'quintal', price:6450 },
+        { id:'rm3', icon:'🏜️', hi:'बालू (River Sand)', en:'Balu (River Sand)', unit:'100 cft', price:4800 },
+        { id:'rm4', icon:'🪨', hi:'गिट्टी 10mm (Aggregate)', en:'Gitti 10mm Aggregate', unit:'100 cft', price:5200 },
+        { id:'rm5', icon:'🪨', hi:'गिट्टी 20mm (Aggregate)', en:'Gitti 20mm Aggregate', unit:'100 cft', price:5000 },
+        { id:'rm6', icon:'🧱', hi:'लाल ईंट (Red Clay Bricks)', en:'Red Clay Bricks', unit:'1000 pcs', price:7600 },
+        { id:'rm7', icon:'⬜', hi:'फ्लाई ऐश ईंट (Fly Ash Bricks)', en:'Fly Ash Bricks', unit:'1000 pcs', price:6200 },
+        { id:'rm8', icon:'〰️', hi:'बाइंडिंग वायर (Binding Wire)', en:'Binding Wire', unit:'kg', price:92 },
+        { id:'rm9', icon:'Plate', hi:'शटरिंग प्लेट किराया', en:'Shuttering Plates (Rent)', unit:'plate/mo', price:110 },
+        { id:'rm10', icon:'💧', hi:'डॉ. फिक्सिट वॉटरप्रूफिंग', en:'Dr. Fixit Waterproofing', unit:'litre', price:245 },
+        { id:'rm11', icon:'📄', hi:'DPC / प्लास्टिक शीट', en:'DPC / Plastic Sheet', unit:'roll', price:680 },
+        { id:'rm12', icon:'📍', hi:'कील (Iron Nails)', en:'Nails (Keel)', unit:'kg', price:105 },
+        { id:'rm13', icon:'🧪', hi:'कंक्रीट मिक्स केमिकल', en:'Concrete Mix Chemical', unit:'litre', price:190 },
+        { id:'rm14', icon:'🪵', hi:'जूट बोरा व बाँस-बल्ली', en:'Jute Bags (Taat) / Scaffolding', unit:'bundle', price:550 }
+      ];
+      // Clean icon for shuttering plate
+      DEFAULT_RAW[8].icon = '🏗️';
+
+      // House Shop Items
+      const DEFAULT_HOUSE = [
+        { id:'hs1', icon:'🎨', hi:'वॉल पुट्टी बैग (20kg)', en:'Wall Putty Bag (20kg)', unit:'bag', price:580 },
+        { id:'hs2', icon:'🪣', hi:'प्रीमियम इंटीरियर पेंट (10L)', en:'Interior Paint Bucket (10L)', unit:'bucket', price:2450 },
+        { id:'hs3', icon:'◼️', hi:'विट्रिफाइड फ्लोर टाइल्स', en:'Vitrified Floor Tiles', unit:'box', price:620 },
+        { id:'hs4', icon:'🚽', hi:'वेस्टर्न कमोड / वॉश बेसिन', en:'Wash Basin / Commode Set', unit:'set', price:3800 },
+        { id:'hs5', icon:'🚪', hi:'वाटरप्रूफ फ्लश डोर', en:'Waterproof Flush Door', unit:'piece', price:3200 },
+        { id:'hs6', icon:'🪵', hi:'कमर्शियल प्लाईवुड (19mm)', en:'Commercial Plywood (19mm)', unit:'sheet', price:2150 },
+        { id:'hs7', icon:'🔒', hi:'डोर लॉक व हार्डवेयर किट', en:'Door Lock & Hardware Kit', unit:'set', price:950 },
+        { id:'hs8', icon:'🛢️', hi:'पानी की टंकी (1000L)', en:'Overhead Water Tank (1000L)', unit:'piece', price:6800 },
+        { id:'hs9', icon:'💡', hi:'LED सीलिंग लाइट पैक (4 pcs)', en:'LED Ceiling Lights Pack', unit:'pack', price:760 }
+      ];
+
+      // 7 Student & Family Rental Listings
+      const DEFAULT_RENTALS = [
+        { id:'rn1', icon:'🛏️', hi:'सिंगल स्टूडेंट रूम (हरनाटांड चौक)', en:'Single Student Room (Harnatand Chowk)', area:'Harnatand', owner:'Ramesh Prasad', phone:'9876542101', price:1800, unit:'month', facs:['Wi-Fi','Water','Electricity'] },
+        { id:'rn2', icon:'👥', hi:'डबल शेयरिंग बॉयज़ रूम', en:'Double Sharing Boys Room', area:'Harnatand', owner:'Suresh Sah', phone:'9876542102', price:1400, unit:'month', facs:['Water','Parking','Quiet'] },
+        { id:'rn3', icon:'🛡️', hi:'सुरक्षित गर्ल्स हॉस्टल रूम', en:'Safe Girls Hostel Room', area:'Harnatand', owner:'Sunita Devi', phone:'9876542103', price:2600, unit:'month', facs:['CCTV','Wi-Fi','Attached Bath'] },
+        { id:'rn4', icon:'🏡', hi:'1BHK फैमिली रूम', en:'1BHK Family Room', area:'Mahuawa Kataharwa', owner:'Dinesh Mahto', phone:'9876542104', price:3500, unit:'month', facs:['Water','Parking','Kitchen'] },
+        { id:'rn5', icon:'🏠', hi:'2BHK ग्राउंड फ्लोर पोर्शन', en:'2BHK Ground Floor Portion', area:'Kataiya', owner:'Vinod Singh', phone:'9876542105', price:5200, unit:'month', facs:['Parking','Inverter','Water'] },
+        { id:'rn6', icon:'📚', hi:'लाइब्रेरी-फ्रेंडली स्टडी रूम', en:'Library-Friendly Study Room', area:'Harnatand', owner:'Manoj Verma', phone:'9876542106', price:2100, unit:'month', facs:['Wi-Fi','Quiet','24x7 Light'] },
+        { id:'rn7', icon:'🏪', hi:'दुकान / कोचिंग स्पेस (मेन रोड)', en:'Shop / Coaching Space (Main Road)', area:'Sidhaw', owner:'Kishore Yadav', phone:'9876542107', price:6000, unit:'month', facs:['Main Road','Parking','Electricity'] }
+      ];
+
+      // 6 Teacher / Staffing Listings
+      const DEFAULT_TEACHERS = [
+        { id:'tc1', icon:'📐', hi:'गणित व विज्ञान शिक्षक (9वीं–12वीं)', en:'Math & Science Tutor (9th–12th)', subject:'Math & Physics', classLevel:'9th–12th', qual:'B.Sc, B.Ed', exp:6, area:'Harnatand', owner:'Sandeep Sir', phone:'9876541001', price:9000, unit:'month' },
+        { id:'tc2', icon:'🗣️', hi:'अंग्रेज़ी व स्पोकन शिक्षक', en:'English & Spoken Teacher', subject:'English Grammar', classLevel:'6th–12th', qual:'M.A. English', exp:5, area:'Harnatand', owner:'Priya Ma’am', phone:'9876541002', price:7500, unit:'month' },
+        { id:'tc3', icon:'📖', hi:'हिंदी व संस्कृत शिक्षक', en:'Hindi & Sanskrit Teacher', subject:'Hindi / Sanskrit', classLevel:'6th–10th', qual:'M.A., D.El.Ed', exp:8, area:'Kataiya', owner:'Ramesh Mishra', phone:'9876541003', price:6500, unit:'month' },
+        { id:'tc4', icon:'🎒', hi:'प्राइमरी ऑल-सब्जेक्ट शिक्षक', en:'Primary All-Subject Teacher', subject:'All Subjects', classLevel:'1st–5th', qual:'B.A., D.El.Ed', exp:4, area:'Mahuawa Kataharwa', owner:'Neha Kumari', phone:'9876541004', price:5000, unit:'month' },
+        { id:'tc5', icon:'🛡️', hi:'हॉस्टल वार्डन / केयरटेकर', en:'Hostel Warden / Caretaker', subject:'Hostel Supervision', classLevel:'Hostel Staff', qual:'Graduate', exp:7, area:'Harnatand', owner:'Arvind Prasad', phone:'9876541005', price:8000, unit:'month' },
+        { id:'tc6', icon:'💻', hi:'कंप्यूटर व टाइपिंग प्रशिक्षक', en:'Computer & Typing Instructor', subject:'DCA / ADCA / Typing', classLevel:'All Ages', qual:'BCA', exp:3, area:'Bagaha', owner:'Vikash Kumar', phone:'9876541006', price:8500, unit:'month' }
+      ];
+
+      // 1 Approved Sample Worker per major trade
+      const DEFAULT_WORKERS = [
+        { id:'w1', name:'राकेश शर्मा (Rakesh)', phone:'9876501111', category:'electrician', area:'Harnatand', exp:7, fee:150, status:'Approved' },
+        { id:'w2', name:'संतोष कुमार (Santosh)', phone:'9876502222', category:'plumber', area:'Mahuawa Kataharwa', exp:6, fee:120, status:'Approved' },
+        { id:'w3', name:'दीपक विश्वकर्मा (Deepak)', phone:'9876503333', category:'carpenter', area:'Kataiya', exp:9, fee:150, status:'Approved' },
+        { id:'w4', name:'मनोज राजमिस्त्री (Manoj)', phone:'9876504444', category:'mason', area:'Harnatand', exp:12, fee:200, status:'Approved' },
+        { id:'w5', name:'पंकज पेंटर (Pankaj)', phone:'9876505555', category:'painter', area:'Sidhaw', exp:5, fee:120, status:'Approved' },
+        { id:'w6', name:'संदीप सर (Sandeep)', phone:'9876541001', category:'teachers', area:'Harnatand', exp:6, fee:100, status:'Approved' }
+      ];
+
+      // 2 Realistic Pre-loaded Sample Orders
+      const DEFAULT_ORDERS = [
+        {
+          id: 'HSM-1001',
+          createdAt: '01 Jan 2027, 10:30 AM',
+          customerName: 'अमित कुमार वर्मा',
+          phone: '9876598001',
+          area: 'Harnatand',
+          address: 'हरनाटांड मुख्य चौक, स्टेट बैंक के पास',
+          payMode: 'Rate Lock OTP',
+          items: [
+            { id:'el2', name:'सीलिंग फैन फिटिंग / रिपेयर', qty:2, price:400, cat:'electrician', isMaterial:false },
+            { id:'el4', name:'MCB / डिस्ट्रीब्यूशन बॉक्स', qty:1, price:475, cat:'electrician', isMaterial:false }
+          ],
+          categories: ['electrician'],
+          total: 875,
+          advance: 0,
+          balance: 875,
+          hasMaterial: false,
+          status: 'Pending',
+          paymentStatus: 'Due',
+          supplier: '',
+          vehicle: '',
+          acceptedBy: null
+        },
+        {
+          id: 'HSM-1002',
+          createdAt: '01 Jan 2027, 11:45 AM',
+          customerName: 'प्रदीप सिंह',
+          phone: '9876598002',
+          area: 'Mahuawa Kataharwa',
+          address: 'महुअवा कटहरवा, स्कूल रोड प्लॉट नं. 4',
+          payMode: 'Cash/UPI on Delivery',
+          items: [
+            { id:'rm1', name:'सीमेंट (OPC / PPC - 50kg)', qty:20, price:7700, cat:'raw', isMaterial:true },
+            { id:'rm6', name:'लाल ईंट (Red Clay Bricks)', qty:1, price:7600, cat:'raw', isMaterial:true }
+          ],
+          categories: ['raw'],
+          total: 15300,
+          advance: 3825,
+          balance: 11475,
+          hasMaterial: true,
+          status: 'Rate Confirmed',
+          paymentStatus: 'Due',
+          supplier: 'हरनाटांड बिल्डिंग सप्लायर',
+          vehicle: 'BR-22-G-4410',
+          acceptedBy: null
+        }
+      ];
+
+      // ============================================================
+      // Bilingual Dictionary (हिंदी Devanagari | English)
+      // ============================================================
+      const I18N = {
+        hi: {
+          brandTitle: 'हरनाटांड सेवा मार्ट',
+          brandSub: 'Harnatand Seva Mart • लोकल सेवा व डायरेक्ट सप्लाई',
+          joinBtn: 'जुड़ें / Register',
+          workerPanelBtn: 'वर्कर पैनल',
+          adminBtn: 'Admin',
+          cats: {
+            electrician: 'इलेक्ट्रीशियन', plumber: 'प्लंबर', carpenter: 'बढ़ई',
+            mason: 'राजमिस्त्री', painter: 'पेंटर', raw: 'निर्माण सामग्री',
+            houseshop: 'हाउस शॉप', rental: 'रूम व किराया', teachers: 'शिक्षक प्रबंधन'
+          },
+          labourOnly: 'सिर्फ मजदूरी',
+          fullMode: 'लेबर + सामग्री',
+          add: '+ जोड़ें',
+          bookVisit: '+ बुक / विज़िट',
+          serviceNotice: '💡 <strong>रेट-लॉक सुरक्षा:</strong> यह अनुमानित डिजिटल एस्टीमेट है। काम शुरू होने से पहले वर्कर और ग्राहक OTP से फाइनल रेट लॉक करेंगे।',
+          rawNotice: '⚠️ <strong>दैनिक बाज़ार दर सूचना:</strong> रेट दैनिक बाज़ार दर के अधीन हैं। बुकिंग पर ~25% टोकन एडवांस व बाकी डिलीवरी पर लिया जाता है।',
+          houseNotice: '🚚 <strong>डायरेक्ट-टू-साइट:</strong> लोकल अधिकृत डीलर से सीधे आपकी साइट पर डिलीवरी। रेट कन्फर्मेशन कॉल के बाद डिस्पैच।',
+          rentalNotice: '🛏️ हरनाटांड व आस-पास के छात्रों व परिवारों के लिए सत्यापित रूम। मकान मालिक ऊपर बटन दबाकर अपना रूम खुद जोड़ सकते हैं।',
+          teachersNotice: '👨‍🏫 स्कूल, कोचिंग या अभिभावक सीधे शिक्षक रिक्वेस्ट करें। रजिस्टर्ड शिक्षक को वर्कर पैनल में तुरंत अलर्ट मिलेगा।',
+          verifiedTitle: '✅ सत्यापित स्थानीय वर्कर',
+          verifiedSub: 'इस श्रेणी में अप्रूव्ड मिस्त्री — कॉल या सीधे बुक करें',
+          totalLabel: 'कुल अनुमानित खर्च (Total Estimate)',
+          proceedBtn: 'डिजिटल पर्ची / ऑर्डर',
+          itemsWord: 'आइटम चुने गए',
+          marketBadge: 'Daily Market Rate'
+        },
+        en: {
+          brandTitle: 'Harnatand Seva Mart',
+          brandSub: 'हरनाटांड सेवा मार्ट • Local Services & Direct Supply',
+          joinBtn: 'Join / Register',
+          workerPanelBtn: 'Worker Panel',
+          adminBtn: 'Admin',
+          cats: {
+            electrician: 'Electrician', plumber: 'Plumber', carpenter: 'Carpenter',
+            mason: 'Rajmistri', painter: 'Painter', raw: 'Construction',
+            houseshop: 'House Shop', rental: 'Room / Rental', teachers: 'Teachers'
+          },
+          labourOnly: 'Labour Only',
+          fullMode: 'Labour + Material',
+          add: '+ Add',
+          bookVisit: '+ Request / Book',
+          serviceNotice: '💡 <strong>Rate-Lock Safe:</strong> Approximate digital estimate. Final bill is locked with OTP before work starts.',
+          rawNotice: '⚠️ <strong>Rate Subject to Daily Market Confirmation:</strong> ~25% Token Advance on material orders, balance on delivery.',
+          houseNotice: '🚚 <strong>Direct-to-Site:</strong> Dispatched via verified local partner dealers after live rate confirmation.',
+          rentalNotice: '🛏️ Verified student & family rentals in Harnatand. Landlords can list rooms directly using the button above.',
+          teachersNotice: '👨‍🏫 Schools, coaching centers & parents can request verified tutors. Matching teachers get alerts in the Worker Panel.',
+          verifiedTitle: '✅ Verified Local Workers',
+          verifiedSub: 'Approved workers in this category — Call or Book directly',
+          totalLabel: 'Total Estimated Cost',
+          proceedBtn: 'Digital Parchi / Order',
+          itemsWord: 'items selected',
+          marketBadge: 'Daily Market Rate'
+        }
+      };
+
+      // ============================================================
+      // App State
+      // ============================================================
+      let lang = load(KEYS.lang, 'hi');
+      let services = load(KEYS.services, DEFAULT_SERVICES);
+      let rawMaterials = load(KEYS.raw, DEFAULT_RAW);
+      let houseShop = load(KEYS.house, DEFAULT_HOUSE);
+      let rentals = load(KEYS.rentals, DEFAULT_RENTALS);
+      let teachers = load(KEYS.teachers, DEFAULT_TEACHERS);
+      let workers = load(KEYS.workers, DEFAULT_WORKERS);
+      let orders = load(KEYS.orders, DEFAULT_ORDERS);
+
+      let activeTab = 'electrician';
+      let priceMode = 'labour'; // 'labour' | 'full'
+      let cart = {}; // { itemId: qty }
+      let adminUnlocked = false;
+      let activeAdmTab = 'orders';
+
+      const t = () => I18N[lang] || I18N.hi;
+      const itemTitle = item => lang === 'hi' ? (item.hi || item.en) : (item.en || item.hi);
+
+      function showToast(msg, isErr = false) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.className = 'toast' + (isErr ? ' error' : '');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.add('hidden'), 2600);
+      }
+
+      // ============================================================
+      // Find Item Helper & Pricing
+      // ============================================================
+      function findItem(id) {
+        let f = services.find(x => x.id === id); if (f) return { kind:'service', cat:f.cat, data:f };
+        f = rawMaterials.find(x => x.id === id); if (f) return { kind:'raw', cat:'raw', data:f };
+        f = houseShop.find(x => x.id === id); if (f) return { kind:'houseshop', cat:'houseshop', data:f };
+        f = rentals.find(x => x.id === id); if (f) return { kind:'rental', cat:'rental', data:f };
+        f = teachers.find(x => x.id === id); if (f) return { kind:'teachers', cat:'teachers', data:f };
+        return null;
+      }
+
+      function getServiceRange(s) {
+        return priceMode === 'full'
+          ? { min: Number(s.fullMin || s.labMin || 0), max: Number(s.fullMax || s.labMax || 0) }
+          : { min: Number(s.labMin || 0), max: Number(s.labMax || 0) };
+      }
+
+      function qtyControlHTML(id, addLabel) {
+        const q = cart[id] || 0;
+        if (q <= 0) {
+          return `<button type="button" class="btn btn-primary" data-add="${id}">${addLabel}</button>`;
+        }
+        return `<div class="qty-box">
+          <button type="button" class="qty-btn" data-dec="${id}">−</button>
+          <span class="qty-val">${q}</span>
+          <button type="button" class="qty-btn" data-inc="${id}">+</button>
+        </div>`;
+      }
+
+      // ============================================================
+      // Render Functions
+      // ============================================================
+      function applyLanguage() {
+        const L = t();
+        document.getElementById('brandTitle').textContent = L.brandTitle;
+        document.getElementById('brandSub').textContent = L.brandSub;
+        document.getElementById('lblJoinBtn').textContent = L.joinBtn;
+        document.getElementById('lblWorkerPanelBtn').textContent = L.workerPanelBtn;
+        document.getElementById('lblAdminBtn').textContent = L.adminBtn;
+        document.getElementById('langToggleBtn').textContent = lang === 'hi' ? 'हिंदी ✓ | EN' : 'हिंदी | EN ✓';
+
+        document.querySelectorAll('[data-cat]').forEach(el => {
+          const c = el.getAttribute('data-cat');
+          if (L.cats[c]) el.textContent = L.cats[c];
+        });
+
+        document.getElementById('modeLabourBtn').textContent = L.labourOnly;
+        document.getElementById('modeFullBtn').textContent = L.fullMode;
+        document.getElementById('serviceNotice').innerHTML = L.serviceNotice;
+        document.getElementById('rawNotice').innerHTML = L.rawNotice;
+        document.getElementById('houseNotice').innerHTML = L.houseNotice;
+        document.getElementById('rentalNotice').innerHTML = L.rentalNotice;
+        document.getElementById('teachersNotice').innerHTML = L.teachersNotice;
+        document.getElementById('verifiedWorkersTitle').textContent = L.verifiedTitle;
+        document.getElementById('verifiedWorkersSub').textContent = L.verifiedSub;
+        document.getElementById('lblTotalLabel').textContent = L.totalLabel;
+        document.getElementById('lblProceedBtn').textContent = L.proceedBtn;
+      }
+
+      function renderServices() {
+        const L = t();
+        const catNames = {
+          electrician: '⚡ ' + L.cats.electrician,
+          plumber: '🔧 ' + L.cats.plumber,
+          carpenter: '🪚 ' + L.cats.carpenter,
+          mason: '🧱 ' + L.cats.mason,
+          painter: '🎨 ' + L.cats.painter
+        };
+        document.getElementById('serviceSectionTitle').textContent = catNames[activeTab] || L.cats[activeTab];
+        const list = services.filter(s => s.cat === activeTab);
+
+        document.getElementById('servicesGrid').innerHTML = list.map(s => {
+          const q = cart[s.id] || 0;
+          const r = getServiceRange(s);
+          return `<article class="item-card ${q > 0 ? 'selected' : ''}">
+            <div class="card-top">
+              <div class="card-icon">${s.icon || '🛠️'}</div>
+              <div>
+                <h3 class="card-title">${itemTitle(s)}</h3>
+                <div class="tags">
+                  <span class="tag emerald">${priceMode === 'full' ? L.fullMode : L.labourOnly}</span>
+                  <span class="tag">/ ${s.unit}</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-bottom">
+              <div>
+                <span class="price-main">${inr(r.min)}–${inr(r.max)}</span>
+                <span class="price-unit">/${s.unit}</span>
+              </div>
+              ${qtyControlHTML(s.id, L.add)}
+            </div>
+          </article>`;
+        }).join('');
+
+        // Approved workers for this category
+        const catWorkers = workers.filter(w => w.category === activeTab && w.status === 'Approved');
+        const wGrid = document.getElementById('verifiedWorkersGrid');
+        if (!catWorkers.length) {
+          wGrid.innerHTML = `<div class="list-card" style="color:var(--muted);font-size:12.5px;">${lang==='hi' ? 'इस श्रेणी में अभी कोई अप्रूव्ड वर्कर नहीं है।' : 'No approved workers in this category yet.'}</div>`;
+        } else {
+          wGrid.innerHTML = catWorkers.map(w => `
+            <div class="worker-card">
+              <div class="worker-head">
+                <div class="worker-name">✅ ${w.name}</div>
+                <span class="tag emerald">₹${w.fee || 150} visit</span>
+              </div>
+              <div class="worker-meta">📍 ${w.area} • ${w.exp || 1} ${lang==='hi'?'साल अनुभव':'yrs exp'} • 📞 ${w.phone}</div>
+              <div style="display:flex;gap:7px;margin-top:2px;">
+                <a href="tel:${w.phone}" class="btn" style="flex:1;justify-content:center;">📞 Call</a>
+                <button type="button" class="btn btn-primary" style="flex:1;justify-content:center;" data-quick-book="${w.category}">🧾 ${lang==='hi'?'बुक करें':'Book'}</button>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      function renderProductGrid(targetId, list, badgeText) {
+        const L = t();
+        document.getElementById(targetId).innerHTML = list.map(item => {
+          const q = cart[item.id] || 0;
+          return `<article class="item-card ${q > 0 ? 'selected' : ''}">
+            <div class="card-top">
+              <div class="card-icon">${item.icon || '📦'}</div>
+              <div>
+                <h3 class="card-title">${itemTitle(item)}</h3>
+                <div class="tags">
+                  <span class="tag amber">⚠️ ${badgeText}</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-bottom">
+              <div>
+                <span class="price-main">${inr(item.price)}</span>
+                <span class="price-unit">/ ${item.unit}</span>
+              </div>
+              ${qtyControlHTML(item.id, L.add)}
+            </div>
+          </article>`;
+        }).join('');
+      }
+
+      function renderRentals() {
+        const L = t();
+        document.getElementById('rentalGrid').innerHTML = rentals.map(r => {
+          const q = cart[r.id] || 0;
+          return `<article class="item-card ${q > 0 ? 'selected' : ''}">
+            <div class="card-top">
+              <div class="card-icon">${r.icon || '🛏️'}</div>
+              <div>
+                <h3 class="card-title">${itemTitle(r)}</h3>
+                <div class="tags">${(r.facs || []).map(f => `<span class="tag sky">${f}</span>`).join('')}</div>
+                <p class="card-note">📍 ${r.area} • ${r.owner} (${r.phone})</p>
+              </div>
+            </div>
+            <div class="card-bottom">
+              <div>
+                <span class="price-main">${inr(r.price)}</span>
+                <span class="price-unit">/ ${lang==='hi'?'माह':'month'}</span>
+              </div>
+              ${qtyControlHTML(r.id, L.bookVisit)}
+            </div>
+          </article>`;
+        }).join('');
+      }
+
+      function renderTeachers() {
+        const L = t();
+        document.getElementById('teachersGrid').innerHTML = teachers.map(tc => {
+          const q = cart[tc.id] || 0;
+          return `<article class="item-card ${q > 0 ? 'selected' : ''}">
+            <div class="card-top">
+              <div class="card-icon">${tc.icon || '👨‍🏫'}</div>
+              <div>
+                <h3 class="card-title">${itemTitle(tc)}</h3>
+                <div class="tags">
+                  <span class="tag emerald">${tc.subject || 'General'}</span>
+                  <span class="tag sky">${tc.classLevel || 'All'}</span>
+                </div>
+                <p class="card-note">🎓 ${tc.qual || 'Graduate'} • ${tc.exp || 1} yrs<br/>📍 ${tc.area} • ${tc.owner} (${tc.phone})</p>
+              </div>
+            </div>
+            <div class="card-bottom">
+              <div>
+                <span class="price-main">${inr(tc.price)}</span>
+                <span class="price-unit">/ ${lang==='hi'?'माह':'month'}</span>
+              </div>
+              ${qtyControlHTML(tc.id, L.bookVisit)}
+            </div>
+          </article>`;
+        }).join('');
+      }
+
+      function updateBadgesAndTotals() {
+        const counts = { electrician:0, plumber:0, carpenter:0, mason:0, painter:0, raw:0, houseshop:0, rental:0, teachers:0 };
+        let totalItems = 0;
+        let minTotal = 0;
+        let maxTotal = 0;
+        let hasMat = false;
+
+        Object.entries(cart).forEach(([id, qty]) => {
+          if (qty <= 0) return;
+          const found = findItem(id);
+          if (!found) return;
+          counts[found.cat] = (counts[found.cat] || 0) + qty;
+          totalItems += qty;
+          if (found.kind === 'service') {
+            const r = getServiceRange(found.data);
+            minTotal += r.min * qty;
+            maxTotal += r.max * qty;
+          } else {
+            const p = Number(found.data.price || 0) * qty;
+            minTotal += p;
+            maxTotal += p;
+            if (found.kind === 'raw' || found.kind === 'houseshop') hasMat = true;
+          }
+        });
+
+        Object.keys(counts).forEach(cat => {
+          const b = document.getElementById('badge-' + cat);
+          if (!b) return;
+          b.textContent = counts[cat];
+          b.classList.toggle('show', counts[cat] > 0);
+        });
+
+        const avg = Math.round((minTotal + maxTotal) / 2);
+        document.getElementById('bottomTotal').textContent = minTotal === maxTotal
+          ? inr(minTotal)
+          : `${inr(minTotal)} – ${inr(maxTotal)}`;
+        document.getElementById('bottomSub').textContent = `${totalItems} ${t().itemsWord}` + (hasMat ? ` • ~25% Adv: ${inr(avg * 0.25)}` : '');
+        document.getElementById('clearCartBtn').classList.toggle('hidden', totalItems === 0);
+
+        // Live worker panel alert badge (unaccepted service/teacher orders)
+        const pendingAlerts = orders.filter(o =>
+          !o.acceptedBy &&
+          o.status !== 'Delivered' &&
+          (o.categories || []).some(c => [...SERVICE_CATS, 'teachers'].includes(c))
+        ).length;
+        const wb = document.getElementById('workerAlertBadge');
+        wb.textContent = pendingAlerts;
+        wb.classList.toggle('hidden', pendingAlerts === 0);
+      }
+
+      function renderAll() {
+        applyLanguage();
+        renderServices();
+        renderProductGrid('rawGrid', rawMaterials, t().marketBadge);
+        renderProductGrid('houseGrid', houseShop, t().marketBadge);
+        renderRentals();
+        renderTeachers();
+        updateBadgesAndTotals();
+      }
+
+      // ============================================================
+      // Cart & Tab Interactions
+      // ============================================================
+      document.getElementById('categoryTabs').addEventListener('click', (e) => {
+        const card = e.target.closest('.cat-card');
+        if (!card) return;
+        activeTab = card.getAttribute('data-tab');
+        document.querySelectorAll('.cat-card').forEach(c => c.classList.toggle('active', c === card));
+        ['sectionServices', 'sectionRaw', 'sectionHouseShop', 'sectionRental', 'sectionTeachers'].forEach(id =>
+          document.getElementById(id).classList.add('hidden')
+        );
+        if (activeTab === 'raw') document.getElementById('sectionRaw').classList.remove('hidden');
+        else if (activeTab === 'houseshop') document.getElementById('sectionHouseShop').classList.remove('hidden');
+        else if (activeTab === 'rental') document.getElementById('sectionRental').classList.remove('hidden');
+        else if (activeTab === 'teachers') document.getElementById('sectionTeachers').classList.remove('hidden');
+        else {
+          document.getElementById('sectionServices').classList.remove('hidden');
+          renderServices();
+        }
+      });
+
+      document.body.addEventListener('click', (e) => {
+        const add = e.target.closest('[data-add]');
+        const inc = e.target.closest('[data-inc]');
+        const dec = e.target.closest('[data-dec]');
+        const qb = e.target.closest('[data-quick-book]');
+        const closeBtn = e.target.closest('[data-close]');
+
+        if (add) {
+          const id = add.getAttribute('data-add');
+          cart[id] = (cart[id] || 0) + 1;
+          renderAll();
+        } else if (inc) {
+          const id = inc.getAttribute('data-inc');
+          cart[id] = (cart[id] || 0) + 1;
+          renderAll();
+        } else if (dec) {
+          const id = dec.getAttribute('data-dec');
+          cart[id] = Math.max(0, (cart[id] || 0) - 1);
+          if (cart[id] === 0) delete cart[id];
+          renderAll();
+        } else if (qb) {
+          openCheckoutModal();
+        } else if (closeBtn) {
+          document.getElementById(closeBtn.getAttribute('data-close')).classList.add('hidden');
+        }
+      });
+
+      document.getElementById('modeLabourBtn').addEventListener('click', () => {
+        priceMode = 'labour';
+        document.getElementById('modeLabourBtn').classList.add('active');
+        document.getElementById('modeFullBtn').classList.remove('active');
+        renderAll();
+      });
+      document.getElementById('modeFullBtn').addEventListener('click', () => {
+        priceMode = 'full';
+        document.getElementById('modeFullBtn').classList.add('active');
+        document.getElementById('modeLabourBtn').classList.remove('active');
+        renderAll();
+      });
+
+      document.getElementById('langToggleBtn').addEventListener('click', () => {
+        lang = lang === 'hi' ? 'en' : 'hi';
+        save(KEYS.lang, lang);
+        renderAll();
+      });
+
+      document.getElementById('clearCartBtn').addEventListener('click', () => {
+        cart = {};
+        renderAll();
+      });
+
+      // ============================================================
+      // Checkout / Digital Parchi Modal
+      // ============================================================
+      function getCartSummary() {
+        const items = [];
+        const catSet = new Set();
+        let minTotal = 0, maxTotal = 0, hasMaterial = false;
+        Object.entries(cart).forEach(([id, qty]) => {
+          if (qty <= 0) return;
+          const found = findItem(id);
+          if (!found) return;
+          catSet.add(found.cat);
+          let linePrice = 0;
+          if (found.kind === 'service') {
+            const r = getServiceRange(found.data);
+            minTotal += r.min * qty;
+            maxTotal += r.max * qty;
+            linePrice = Math.round(((r.min + r.max) / 2) * qty);
+          } else {
+            linePrice = Number(found.data.price || 0) * qty;
+            minTotal += linePrice;
+            maxTotal += linePrice;
+            if (found.kind === 'raw' || found.kind === 'houseshop') hasMaterial = true;
+          }
+          items.push({ id, name: itemTitle(found.data), qty, price: linePrice, cat: found.cat, isMaterial: hasMaterial });
+        });
+        const total = Math.round((minTotal + maxTotal) / 2);
+        const advance = hasMaterial ? Math.round(total * 0.25) : 0;
+        const balance = total - advance;
+        return { items, categories: Array.from(catSet), minTotal, maxTotal, total, advance, balance, hasMaterial };
+      }
+
+      function openCheckoutModal() {
+        const s = getCartSummary();
+        if (!s.items.length) return showToast(lang==='hi' ? 'कृपया पहले कोई सेवा या सामान चुनें।' : 'Please select at least one item.', true);
+        document.getElementById('checkoutItemsList').innerHTML = s.items.map(it =>
+          `<div class="summary-line"><span>${it.name} × ${it.qty}</span><strong>${inr(it.price)}</strong></div>`
+        ).join('');
+        document.getElementById('checkoutBreakdown').innerHTML = `
+          <div class="summary-line"><span>${lang==='hi'?'अनुमानित रेंज':'Approx Range'}</span><span>${inr(s.minTotal)} – ${inr(s.maxTotal)}</span></div>
+          ${s.hasMaterial ? `<div class="summary-line" style="color:var(--emerald-light);"><span>~25% Token Advance</span><strong>${inr(s.advance)}</strong></div>` : ''}
+          <div class="summary-line"><span>${lang==='hi'?'बाकी पेमेंट (On Delivery/Work)':'Balance Payment'}</span><strong>${inr(s.balance)}</strong></div>
+          <div class="summary-line strong"><span>${lang==='hi'?'कुल (Total Estimate)':'Grand Total'}</span><span>${inr(s.total)}</span></div>
+        `;
+        document.getElementById('checkoutModal').classList.remove('hidden');
+      }
+
+      document.getElementById('openCheckoutBtn').addEventListener('click', openCheckoutModal);
+
+      document.getElementById('confirmOrderBtn').addEventListener('click', () => {
+        const s = getCartSummary();
+        const name = document.getElementById('custName').value.trim();
+        const phone = document.getElementById('custPhone').value.trim();
+        const area = document.getElementById('custArea').value;
+        const address = document.getElementById('custAddr').value.trim();
+        const payMode = document.getElementById('payMode').value;
+        if (!name || phone.length < 10) return showToast(lang==='hi'?'नाम व 10-अंकों का मोबाइल नंबर डालें।':'Enter name & 10-digit mobile.', true);
+
+        const order = {
+          id: 'HSM-' + Math.floor(1000 + Math.random() * 9000),
+          createdAt: new Date().toLocaleString('en-IN', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' }),
+          customerName: name,
+          phone,
+          area,
+          address: address || area,
+          payMode,
+          items: s.items,
+          categories: s.categories,
+          total: s.total,
+          advance: s.advance,
+          balance: s.balance,
+          hasMaterial: s.hasMaterial,
+          status: 'Pending',
+          paymentStatus: 'Due',
+          supplier: '',
+          vehicle: '',
+          acceptedBy: null
+        };
+        orders.unshift(order);
+        save(KEYS.orders, orders);
+        cart = {};
+        document.getElementById('checkoutModal').classList.add('hidden');
+        renderAll();
+        playAlertBeep();
+        showToast(lang==='hi' ? `✅ ऑर्डर ${order.id} कन्फर्म! संबंधित वर्कर को अलर्ट भेजा गया।` : `✅ Order ${order.id} confirmed! Matching workers notified.`);
+      });
+
+      document.getElementById('whatsappShareBtn').addEventListener('click', () => {
+        const s = getCartSummary();
+        const name = document.getElementById('custName').value.trim() || 'Customer';
+        const phone = document.getElementById('custPhone').value.trim() || '-';
+        const area = document.getElementById('custArea').value;
+        const addr = document.getElementById('custAddr').value.trim() || '-';
+        const lines = [
+          `*Harnatand Seva Mart | डिजिटल पर्ची*`,
+          `Customer: ${name} (${phone})`,
+          `Area: ${area}`,
+          `Address: ${addr}`,
+          `-------------------`,
+          ...s.items.map(i => `• ${i.name} x${i.qty} = ${inr(i.price)}`),
+          `-------------------`,
+          `*Total Estimate:* ${inr(s.total)}`,
+          s.hasMaterial ? `*~25% Token Advance:* ${inr(s.advance)}` : '',
+          `*Balance:* ${inr(s.balance)}`
+        ].filter(Boolean).join('\n');
+        window.open(`https://wa.me/?text=${encodeURIComponent(lines)}`, '_blank');
+      });
+
+      // ============================================================
+      // Landlord & Teacher Self-Registration Forms
+      // ============================================================
+      document.getElementById('toggleLandlordBtn').addEventListener('click', () => document.getElementById('landlordFormBox').classList.toggle('hidden'));
+      document.getElementById('closeLandlordBtn').addEventListener('click', () => document.getElementById('landlordFormBox').classList.add('hidden'));
+      document.getElementById('submitLandlordBtn').addEventListener('click', () => {
+        const owner = document.getElementById('llOwner').value.trim();
+        const phone = document.getElementById('llPhone').value.trim();
+        const area = document.getElementById('llArea').value;
+        const type = document.getElementById('llType').value.trim();
+        const price = Number(document.getElementById('llRent').value);
+        const facs = document.getElementById('llFacs').value.split(',').map(x => x.trim()).filter(Boolean);
+        if (!owner || phone.length < 10 || !type || price < 500) return showToast('सभी ज़रूरी जानकारी भरें।', true);
+        rentals.unshift({ id:'rn_'+Date.now(), icon:'🏠', hi:type, en:type, area, owner, phone, price, unit:'month', facs:facs.length?facs:['Water','Electricity'] });
+        save(KEYS.rentals, rentals);
+        document.getElementById('landlordFormBox').classList.add('hidden');
+        renderRentals();
+        showToast('✅ नया रूम सफलतापूर्वक जुड़ गया!');
+      });
+
+      document.getElementById('toggleTeacherBtn').addEventListener('click', () => document.getElementById('teacherFormBox').classList.toggle('hidden'));
+      document.getElementById('closeTeacherBtn').addEventListener('click', () => document.getElementById('teacherFormBox').classList.add('hidden'));
+      document.getElementById('submitTeacherBtn').addEventListener('click', () => {
+        const owner = document.getElementById('tcName').value.trim();
+        const phone = document.getElementById('tcPhone').value.trim();
+        const subject = document.getElementById('tcSubject').value.trim();
+        const classLevel = document.getElementById('tcClass').value;
+        const qual = document.getElementById('tcQual').value.trim() || 'Graduate';
+        const area = document.getElementById('tcArea').value;
+        const price = Number(document.getElementById('tcSalary').value);
+        if (!owner || phone.length < 10 || !subject || price < 1000) return showToast('सभी ज़रूरी जानकारी भरें।', true);
+        teachers.unshift({ id:'tc_'+Date.now(), icon:'👨‍🏫', hi:`${subject} (${classLevel})`, en:`${subject} (${classLevel})`, subject, classLevel, qual, exp:2, area, owner, phone, price, unit:'month' });
+        save(KEYS.teachers, teachers);
+        document.getElementById('teacherFormBox').classList.add('hidden');
+        renderTeachers();
+        showToast('✅ शिक्षक प्रोफाइल पब्लिश हो गया!');
+      });
+
+      // ============================================================
+      // Worker Registration Modal
+      // ============================================================
+      const openReg = () => document.getElementById('registerModal').classList.remove('hidden');
+      document.getElementById('openRegisterBtn').addEventListener('click', openReg);
+      document.getElementById('quickJoinWorkerBtn').addEventListener('click', openReg);
+
+      document.getElementById('submitRegBtn').addEventListener('click', () => {
+        const name = document.getElementById('regName').value.trim();
+        const phone = document.getElementById('regPhone').value.trim();
+        const category = document.getElementById('regCategory').value;
+        const area = document.getElementById('regArea').value;
+        const exp = Number(document.getElementById('regExp').value) || 1;
+        const fee = Number(document.getElementById('regFee').value) || 150;
+        if (!name || phone.length < 10) return showToast('नाम व 10-अंकों का मोबाइल नंबर डालें।', true);
+        workers.unshift({ id:'w_'+Date.now(), name, phone, category, area, exp, fee, status:'Pending' });
+        save(KEYS.workers, workers);
+        document.getElementById('registerModal').classList.add('hidden');
+        showToast('✅ रजिस्ट्रेशन सबमिट! Admin (PIN: 1234) अप्रूव करते ही कैटेगरी में दिखेगा।');
+      });
+
+      // ============================================================
+      // Worker Panel (Notifications, Distance Map & Accept Lock)
+      // ============================================================
+      function renderWorkerPanel() {
+        const approved = workers.filter(w => w.status === 'Approved');
+        const sel = document.getElementById('wpWorkerSelect');
+        const prevVal = sel.value;
+        sel.innerHTML = approved.map(w => `<option value="${w.id}">${w.name} (${w.category} • ${w.area})</option>`).join('');
+        if (prevVal && approved.some(w => w.id === prevVal)) sel.value = prevVal;
+
+        const currentWorker = approved.find(w => w.id === sel.value) || approved[0];
+        const filterCat = document.getElementById('wpCatFilter').value;
+        const matchCat = filterCat === 'auto' && currentWorker ? currentWorker.category : filterCat;
+
+        const list = orders.filter(o => {
+          if (matchCat === 'all') return true;
+          return (o.categories || []).includes(matchCat);
+        });
+
+        const container = document.getElementById('wpBookingsList');
+        if (!list.length) {
+          container.innerHTML = `<div class="list-card" style="color:var(--muted);text-align:center;">इस श्रेणी के लिए अभी कोई बुकिंग नहीं है।</div>`;
+          return;
+        }
+
+        container.innerHTML = list.map(o => {
+          const workerArea = currentWorker ? currentWorker.area : 'Harnatand';
+          const distKm = calcDistanceKm(workerArea, o.area);
+          const mapUrl = `https://www.google.com/maps/dir/${encodeURIComponent(workerArea + ', Bihar')}/${encodeURIComponent(o.area + ', Bihar')}`;
+          const isAccepted = Boolean(o.acceptedBy);
+
+          return `<div class="list-card" style="border-color:${isAccepted ? 'rgba(52,211,153,0.45)' : 'rgba(245,158,11,0.45)'};">
+            <div class="row-between">
+              <div>
+                <strong>${o.id}</strong> • <span class="tag sky">${(o.categories||[]).join(', ')}</span>
+                <span class="tag ${isAccepted ? 'emerald' : 'amber'}">${isAccepted ? 'Accepted' : o.status}</span>
+              </div>
+              <span style="font-size:11.5px;color:var(--muted);">${o.createdAt}</span>
+            </div>
+            <div style="margin:7px 0;font-size:12.5px;">
+              👤 <strong>${o.customerName}</strong> (📞 ${o.phone})<br/>
+              📍 ${o.area} — ${o.address} <span class="tag amber">~${distKm} km away</span><br/>
+              🧾 ${(o.items||[]).map(i => `${i.name} ×${i.qty}`).join(', ')} • <strong>${inr(o.total)}</strong>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">
+              <a href="${mapUrl}" target="_blank" class="btn">🗺️ Map / रास्ता देखें</a>
+              ${isAccepted
+                ? `<span class="tag emerald" style="padding:6px 10px;font-size:11.5px;">✅ Already Accepted by ${o.acceptedBy.name} (${o.acceptedBy.phone})</span>`
+                : `<button type="button" class="btn btn-primary" data-accept-order="${o.id}">✅ Accept Order (ऑर्डर स्वीकार करें)</button>`
+              }
+            </div>
+          </div>`;
+        }).join('');
+      }
+
+      document.getElementById('openWorkerPanelBtn').addEventListener('click', () => {
+        renderWorkerPanel();
+        document.getElementById('workerPanelModal').classList.remove('hidden');
+      });
+      document.getElementById('wpWorkerSelect').addEventListener('change', renderWorkerPanel);
+      document.getElementById('wpCatFilter').addEventListener('change', renderWorkerPanel);
+
+      document.getElementById('wpBookingsList').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-accept-order]');
+        if (!btn) return;
+        const orderId = btn.getAttribute('data-accept-order');
+        const approved = workers.filter(w => w.status === 'Approved');
+        const worker = approved.find(w => w.id === document.getElementById('wpWorkerSelect').value) || approved[0];
+        if (!worker) return showToast('पहले कोई Approved Worker चुनें।', true);
+        const ord = orders.find(o => o.id === orderId);
+        if (!ord || ord.acceptedBy) return;
+        ord.acceptedBy = { id: worker.id, name: worker.name, phone: worker.phone };
+        ord.status = 'Accepted';
+        ord.supplier = worker.name;
+        save(KEYS.orders, orders);
+        renderWorkerPanel();
+        updateBadgesAndTotals();
+        showToast(`✅ Order ${ord.id} accepted by ${worker.name}`);
+      });
+
+      // ============================================================
+      // Admin Panel (PIN: 1234)
+      // ============================================================
+      document.getElementById('openAdminBtn').addEventListener('click', () => {
+        document.getElementById('adminModal').classList.remove('hidden');
+        document.getElementById('adminPinView').classList.toggle('hidden', adminUnlocked);
+        document.getElementById('adminContentView').classList.toggle('hidden', !adminUnlocked);
+        if (adminUnlocked) renderAdmin();
+      });
+
+      document.getElementById('adminLoginBtn').addEventListener('click', () => {
+        const pin = document.getElementById('adminPinInput').value.trim();
+        if (pin !== '1234') return showToast('गलत PIN! Default PIN: 1234', true);
+        adminUnlocked = true;
+        document.getElementById('adminPinView').classList.add('hidden');
+        document.getElementById('adminContentView').classList.remove('hidden');
+        renderAdmin();
+      });
+
+      document.querySelectorAll('[data-adm-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeAdmTab = btn.getAttribute('data-adm-tab');
+          document.querySelectorAll('[data-adm-tab]').forEach(b => b.classList.toggle('active', b === btn));
+          document.getElementById('admTabOrders').classList.toggle('hidden', activeAdmTab !== 'orders');
+          document.getElementById('admTabWorkers').classList.toggle('hidden', activeAdmTab !== 'workers');
+          document.getElementById('admTabRates').classList.toggle('hidden', activeAdmTab !== 'rates');
+          renderAdmin();
+        });
+      });
+
+      function renderAdminOrders() {
+        const el = document.getElementById('admTabOrders');
+        if (!orders.length) { el.innerHTML = '<div class="list-card">कोई ऑर्डर नहीं है।</div>'; return; }
+        el.innerHTML = orders.map((o, i) => `
+          <div class="list-card">
+            <div class="row-between">
+              <strong>${o.id} — ${o.customerName} (${o.phone})</strong>
+              <span class="tag ${o.paymentStatus==='Paid'?'emerald':'rose'}">${o.paymentStatus}</span>
+            </div>
+            <div style="font-size:12px;color:var(--muted);margin:4px 0 8px;">
+              📍 ${o.area} • ${(o.items||[]).map(x=>`${x.name}×${x.qty}`).join(', ')} • <strong>${inr(o.total)}</strong>
+              ${o.acceptedBy ? `<br/><span style="color:var(--emerald-light);">✅ Accepted by: ${o.acceptedBy.name} (${o.acceptedBy.phone})</span>` : ''}
+            </div>
+            <div class="form-grid-3">
+              <input class="input" data-ord-sup="${i}" value="${o.supplier||''}" placeholder="Supplier / Mistri Name" />
+              <input class="input" data-ord-veh="${i}" value="${o.vehicle||''}" placeholder="Vehicle No." />
+              <select class="select" data-ord-st="${i}">
+                ${['Pending','Rate Confirmed','Accepted','Dispatched','Delivered'].map(st => `<option value="${st}" ${o.status===st?'selected':''}>${st}</option>`).join('')}
+              </select>
+            </div>
+            <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:6px;">
+              <button type="button" class="btn" data-ord-pay="${i}">${o.paymentStatus==='Paid'?'Mark Due':'Mark Paid'}</button>
+              <button type="button" class="btn btn-primary" data-ord-save="${i}">Save</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('admTabOrders').addEventListener('click', (e) => {
+        const pay = e.target.closest('[data-ord-pay]');
+        const sv = e.target.closest('[data-ord-save]');
+        if (pay) {
+          const i = +pay.getAttribute('data-ord-pay');
+          orders[i].paymentStatus = orders[i].paymentStatus === 'Paid' ? 'Due' : 'Paid';
+          save(KEYS.orders, orders);
+          renderAdminOrders();
+          showToast('Payment status updated!');
+        } else if (sv) {
+          const i = +sv.getAttribute('data-ord-save');
+          orders[i].supplier = document.querySelector(`[data-ord-sup="${i}"]`).value.trim();
+          orders[i].vehicle = document.querySelector(`[data-ord-veh="${i}"]`).value.trim();
+          orders[i].status = document.querySelector(`[data-ord-st="${i}"]`).value;
+          save(KEYS.orders, orders);
+          updateBadgesAndTotals();
+          showToast(`Order ${orders[i].id} saved!`);
+        }
+      });
+
+      function renderAdminWorkers() {
+        const el = document.getElementById('admTabWorkers');
+        el.innerHTML = workers.map((w, i) => `
+          <div class="list-card row-between">
+            <div>
+              <strong>${w.name}</strong> <span class="tag sky">${w.category}</span>
+              <span class="tag ${w.status==='Approved'?'emerald':'amber'}">${w.status}</span>
+              <div style="font-size:11.5px;color:var(--muted);">📍 ${w.area} • 📞 ${w.phone} • ${w.exp} yrs • ₹${w.fee} visit</div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              ${w.status!=='Approved' ? `<button type="button" class="btn btn-primary" data-wk-approve="${i}">Approve</button>` : ''}
+              <button type="button" class="btn btn-danger" data-wk-del="${i}">Remove</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('admTabWorkers').addEventListener('click', (e) => {
+        const ap = e.target.closest('[data-wk-approve]');
+        const dl = e.target.closest('[data-wk-del]');
+        if (ap) {
+          workers[+ap.getAttribute('data-wk-approve')].status = 'Approved';
+          save(KEYS.workers, workers);
+          renderAdminWorkers();
+          renderServices();
+          showToast('✅ Worker approved & added to category!');
+        } else if (dl) {
+          workers.splice(+dl.getAttribute('data-wk-del'), 1);
+          save(KEYS.workers, workers);
+          renderAdminWorkers();
+          renderServices();
+          showToast('Worker removed.');
+        }
+      });
+
+      function renderAdminRates() {
+        const filter = document.getElementById('admCatFilter').value;
+        const rows = [];
+        services.forEach((s, idx) => {
+          if (filter === 'all' || filter === s.cat) {
+            rows.push(`<div class="rate-row">
+              <div><strong>${s.icon} ${s.hi}</strong> <span class="tag">${s.cat}</span></div>
+              <div class="rate-inputs">
+                <label style="font-size:10px;color:var(--muted);">LabMin</label><input class="mini-input" type="number" id="sr_lmin_${idx}" value="${s.labMin}" />
+                <label style="font-size:10px;color:var(--muted);">LabMax</label><input class="mini-input" type="number" id="sr_lmax_${idx}" value="${s.labMax}" />
+                <label style="font-size:10px;color:var(--muted);">FullMin</label><input class="mini-input" type="number" id="sr_fmin_${idx}" value="${s.fullMin}" />
+                <label style="font-size:10px;color:var(--muted);">FullMax</label><input class="mini-input" type="number" id="sr_fmax_${idx}" value="${s.fullMax}" />
+                <button type="button" class="btn btn-primary" data-save-srv="${idx}">Save</button>
+                <button type="button" class="btn btn-danger" data-del-srv="${idx}">✕</button>
+              </div>
+            </div>`);
+          }
+        });
+        const pushSimple = (arr, kind, label) => {
+          if (filter !== 'all' && filter !== kind) return;
+          arr.forEach((it, idx) => {
+            rows.push(`<div class="rate-row">
+              <div><strong>${it.icon} ${it.hi}</strong> <span class="tag amber">${label}</span></div>
+              <div class="rate-inputs">
+                <input class="mini-input" type="number" id="sp_${kind}_${idx}" value="${it.price}" />
+                <input class="mini-input" type="text" id="su_${kind}_${idx}" value="${it.unit}" />
+                <button type="button" class="btn btn-primary" data-save-sim="${kind}:${idx}">Save</button>
+                <button type="button" class="btn btn-danger" data-del-sim="${kind}:${idx}">✕</button>
+              </div>
+            </div>`);
+          });
+        };
+        pushSimple(rawMaterials, 'raw', 'Construction');
+        pushSimple(houseShop, 'houseshop', 'House Shop');
+        pushSimple(rentals, 'rental', 'Rental');
+        pushSimple(teachers, 'teachers', 'Teachers');
+        document.getElementById('admRatesList').innerHTML = rows.join('');
+      }
+
+      document.getElementById('admCatFilter').addEventListener('change', renderAdminRates);
+
+      document.getElementById('admRatesList').addEventListener('click', (e) => {
+        const ss = e.target.closest('[data-save-srv]');
+        const ds = e.target.closest('[data-del-srv]');
+        const sm = e.target.closest('[data-save-sim]');
+        const dm = e.target.closest('[data-del-sim]');
+        if (ss) {
+          const i = +ss.getAttribute('data-save-srv');
+          services[i].labMin = +document.getElementById('sr_lmin_'+i).value;
+          services[i].labMax = +document.getElementById('sr_lmax_'+i).value;
+          services[i].fullMin = +document.getElementById('sr_fmin_'+i).value;
+          services[i].fullMax = +document.getElementById('sr_fmax_'+i).value;
+          save(KEYS.services, services); renderAll(); showToast('Rate updated!');
+        } else if (ds) {
+          services.splice(+ds.getAttribute('data-del-srv'), 1);
+          save(KEYS.services, services); renderAdminRates(); renderAll();
+        } else if (sm) {
+          const [kind, idxStr] = sm.getAttribute('data-save-sim').split(':');
+          const i = +idxStr;
+          const map = { raw:[rawMaterials,KEYS.raw], houseshop:[houseShop,KEYS.house], rental:[rentals,KEYS.rentals], teachers:[teachers,KEYS.teachers] };
+          map[kind][0][i].price = +document.getElementById(`sp_${kind}_${i}`).value;
+          map[kind][0][i].unit = document.getElementById(`su_${kind}_${i}`).value.trim() || 'unit';
+          save(map[kind][1], map[kind][0]); renderAll(); showToast('Price updated!');
+        } else if (dm) {
+          const [kind, idxStr] = dm.getAttribute('data-del-sim').split(':');
+          const i = +idxStr;
+          const map = { raw:[rawMaterials,KEYS.raw], houseshop:[houseShop,KEYS.house], rental:[rentals,KEYS.rentals], teachers:[teachers,KEYS.teachers] };
+          map[kind][0].splice(i, 1);
+          save(map[kind][1], map[kind][0]); renderAdminRates(); renderAll();
+        }
+      });
+
+      document.getElementById('addProductBtn').addEventListener('click', () => {
+        const cat = document.getElementById('npCat').value;
+        const hi = document.getElementById('npHi').value.trim();
+        const en = document.getElementById('npEn').value.trim();
+        const icon = document.getElementById('npIcon').value.trim() || '📦';
+        const unit = document.getElementById('npUnit').value.trim() || 'unit';
+        const price = Number(document.getElementById('npPrice').value);
+        if (!hi || !en || isNaN(price) || price <= 0) return showToast('Name व सही Price भरें।', true);
+        if (SERVICE_CATS.includes(cat)) {
+          services.unshift({ id:'s_'+Date.now(), cat, icon, hi, en, unit, labMin:price, labMax:Math.round(price*1.3), fullMin:Math.round(price*1.6), fullMax:Math.round(price*2.1) });
+          save(KEYS.services, services);
+        } else if (cat === 'raw') {
+          rawMaterials.unshift({ id:'rm_'+Date.now(), icon, hi, en, unit, price }); save(KEYS.raw, rawMaterials);
+        } else if (cat === 'houseshop') {
+          houseShop.unshift({ id:'hs_'+Date.now(), icon, hi, en, unit, price }); save(KEYS.house, houseShop);
+        } else if (cat === 'rental') {
+          rentals.unshift({ id:'rn_'+Date.now(), icon, hi, en, area:'Harnatand', owner:'Verified Owner', phone:'9876500000', price, unit:'month', facs:['Water','Electricity'] }); save(KEYS.rentals, rentals);
+        } else if (cat === 'teachers') {
+          teachers.unshift({ id:'tc_'+Date.now(), icon, hi, en, subject:en, classLevel:'All', qual:'Graduate', exp:2, area:'Harnatand', owner:'Verified Teacher', phone:'9876500000', price, unit:'month' }); save(KEYS.teachers, teachers);
+        }
+        renderAdminRates(); renderAll(); showToast('✅ नया आइटम जुड़ गया!');
+      });
+
+      document.getElementById('resetRatesBtn').addEventListener('click', () => {
+        services = JSON.parse(JSON.stringify(DEFAULT_SERVICES));
+        rawMaterials = JSON.parse(JSON.stringify(DEFAULT_RAW));
+        houseShop = JSON.parse(JSON.stringify(DEFAULT_HOUSE));
+        rentals = JSON.parse(JSON.stringify(DEFAULT_RENTALS));
+        teachers = JSON.parse(JSON.stringify(DEFAULT_TEACHERS));
+        save(KEYS.services, services); save(KEYS.raw, rawMaterials); save(KEYS.house, houseShop); save(KEYS.rentals, rentals); save(KEYS.teachers, teachers);
+        cart = {}; renderAdminRates(); renderAll(); showToast('↺ Default rates restored!');
+      });
+
+      function renderAdmin() {
+        if (activeAdmTab === 'orders') renderAdminOrders();
+        else if (activeAdmTab === 'workers') renderAdminWorkers();
+        else renderAdminRates();
+      }
+
+      // Initial render
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
