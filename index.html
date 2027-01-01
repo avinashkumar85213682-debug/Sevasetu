@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SevaSetu | सेवासेतु — Har Kaam, Har Saaman, Ek Jagah</title>
+<title>SevaSetu | सेवासेतु — A-to-Z Complete Marketplace</title>
 <style>
   :root {
     --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0; --text: #0f172a;
@@ -13,15 +13,32 @@
     --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-  body { background: var(--bg); color: var(--text); padding-bottom: 100px; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 105px; }
+
+  .support-bar {
+    background: linear-gradient(90deg, #065f46, #047857);
+    color: #fff; padding: 7px 14px; font-size: 12px;
+    position: sticky; top: 0; z-index: 50;
+  }
+  .support-inner {
+    max-width: 1160px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+  .support-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .support-btn {
+    padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 700;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+  }
+  .support-call { background: #fff; color: #065f46; }
+  .support-wa { background: #22c55e; color: #052e16; }
 
   header {
     background: var(--card); border-bottom: 1px solid var(--border);
-    position: sticky; top: 0; z-index: 40; padding: 12px 16px;
+    position: sticky; top: 36px; z-index: 40; padding: 11px 16px;
     box-shadow: 0 1px 4px rgba(0,0,0,0.04);
   }
   .header-inner {
-    max-width: 1120px; margin: 0 auto;
+    max-width: 1160px; margin: 0 auto;
     display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
   }
   .brand { display: flex; align-items: center; gap: 10px; }
@@ -33,61 +50,64 @@
   }
   .brand h1 { font-size: 18px; font-weight: 800; line-height: 1.1; }
   .brand p { font-size: 11px; color: var(--muted); }
-  .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .header-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
   button, select, input, textarea { font-family: inherit; }
   .btn {
-    padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border);
-    background: var(--card); color: var(--text); font-size: 12px; font-weight: 600;
-    cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: 0.15s;
+    padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); font-size: 11.5px; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: 0.15s;
+    text-decoration: none; position: relative;
   }
   .btn:hover { background: #f1f5f9; }
   .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
-  .btn-primary:hover { background: var(--primary-dark); }
   .btn-amber { background: var(--amber); color: #fff; border-color: var(--amber); }
   .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
   .btn-blue { background: var(--blue); color: #fff; border-color: var(--blue); }
   .btn-purple { background: var(--purple); color: #fff; border-color: var(--purple); }
-  .btn-sm { padding: 5px 9px; font-size: 11px; }
+  .btn-sm { padding: 5px 8px; font-size: 11px; }
+  .badge-dot { background: var(--danger); color: #fff; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px; }
 
-  .badge-dot { background: var(--danger); color: #fff; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px; margin-left: 2px; }
-  .sync-pill { font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 99px; background: #e2e8f0; color: #334155; }
-  .sync-pill.live { background: #d1fae5; color: #065f46; }
+  .role-bar {
+    background: #eff6ff; border-bottom: 1px solid #bfdbfe; padding: 8px 16px;
+    display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; font-size: 12px;
+  }
 
-  main { max-width: 1120px; margin: 16px auto; padding: 0 14px; }
-  .tabs-wrap { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; margin-bottom: 16px; }
+  main { max-width: 1160px; margin: 16px auto; padding: 0 14px; }
+  .tabs-wrap { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 7px; margin-bottom: 14px; }
   .tab-card {
     background: var(--card); border: 1.5px solid var(--border); border-radius: 12px;
-    padding: 10px 6px; text-align: center; cursor: pointer; position: relative; transition: 0.15s;
+    padding: 9px 5px; text-align: center; cursor: pointer; transition: 0.15s;
   }
   .tab-card:hover { border-color: var(--primary); }
   .tab-card.active { border-color: var(--primary); background: var(--primary-light); box-shadow: 0 2px 8px rgba(5,150,105,0.12); }
-  .tab-card .icon { font-size: 22px; display: block; margin-bottom: 3px; }
-  .tab-card .label { font-size: 11px; font-weight: 700; color: var(--text); }
-  .tab-count { position: absolute; top: 5px; right: 5px; background: var(--amber); color: #fff; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 99px; }
+  .tab-card .icon { font-size: 20px; display: block; margin-bottom: 2px; }
+  .tab-card .label { font-size: 10.5px; font-weight: 700; line-height: 1.2; }
 
   .toolbar {
     display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     margin-bottom: 14px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px;
   }
   .toggle-group { display: inline-flex; background: #f1f5f9; border-radius: 8px; padding: 3px; }
-  .toggle-btn { padding: 6px 12px; border: none; background: transparent; font-size: 12px; font-weight: 700; color: var(--muted); border-radius: 6px; cursor: pointer; }
+  .toggle-btn { padding: 5px 11px; border: none; background: transparent; font-size: 12px; font-weight: 700; color: var(--muted); border-radius: 6px; cursor: pointer; }
   .toggle-btn.active { background: var(--card); color: var(--primary); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
-  .notice { background: var(--amber-light); border: 1px solid #fde68a; color: #92400e; font-size: 12px; padding: 8px 12px; border-radius: 8px; margin-bottom: 14px; }
 
   .section-title { font-size: 15px; font-weight: 800; margin: 16px 0 10px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
   .card {
     background: var(--card); border: 1px solid var(--border); border-radius: 12px;
     padding: 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
   }
-  .card-media { width: 100%; height: 145px; object-fit: cover; border-radius: 8px; margin-bottom: 8px; border: 1px solid var(--border); background: #f1f5f9; }
+  .card-media { width: 100%; height: 165px; object-fit: cover; border-radius: 8px; margin-bottom: 8px; border: 1px solid var(--border); background: #f1f5f9; cursor: pointer; }
   .work-strip { display: flex; gap: 5px; overflow-x: auto; margin: 6px 0; }
-  .work-thumb { width: 52px; height: 42px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); cursor: pointer; flex-shrink: 0; }
-  .card-top { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
-  .item-icon { width: 38px; height: 38px; border-radius: 10px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .work-thumb { width: 56px; height: 44px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); cursor: pointer; flex-shrink: 0; }
+  .avatar { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary); background: #e2e8f0; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+  .card-top { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
   .card h3 { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
-  .card .sub { font-size: 11px; color: var(--muted); }
+  .sub { font-size: 11px; color: var(--muted); }
+  .rate-list { margin: 7px 0; border-top: 1px dashed var(--border); padding-top: 5px; }
+  .rate-chip { display: flex; justify-content: space-between; font-size: 11px; padding: 2px 0; border-bottom: 1px solid #f1f5f9; gap: 6px; }
+  .rate-chip strong { color: var(--primary-dark); white-space: nowrap; }
   .price-row { display: flex; align-items: baseline; justify-content: space-between; margin: 8px 0; }
   .price { font-size: 15px; font-weight: 800; color: var(--primary-dark); }
   .unit { font-size: 11px; color: var(--muted); }
@@ -103,145 +123,125 @@
   .pill-purple { background: #ede9fe; color: #5b21b6; }
   .pill-red { background: #fee2e2; color: #991b1b; }
 
+  .check-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 6px; margin-top: 4px; }
+  .check-item { display: flex; align-items: center; gap: 6px; font-size: 12px; background: #f8fafc; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--border); }
+  .check-item input { width: auto; }
+
   .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 45; background: var(--card); border-top: 1px solid var(--border); box-shadow: 0 -4px 16px rgba(15,23,42,0.08); padding: 10px 16px; }
-  .bottom-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .total-label { font-size: 11px; color: var(--muted); }
+  .bottom-inner { max-width: 1160px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .total-amt { font-size: 18px; font-weight: 800; color: var(--primary-dark); }
 
   .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.55); display: none; align-items: center; justify-content: center; z-index: 60; padding: 14px; }
   .modal-bg.open { display: flex; }
-  .modal { background: var(--card); border-radius: 16px; width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto; padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.2); }
-  .modal-lg { max-width: 920px; }
+  .modal { background: var(--card); border-radius: 16px; width: 100%; max-width: 680px; max-height: 90vh; overflow-y: auto; padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.2); }
+  .modal-lg { max-width: 940px; }
   .modal-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px; }
   .modal-head h2 { font-size: 16px; font-weight: 800; }
   .form-group { margin-bottom: 10px; }
   .form-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #334155; }
   .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; background: #fff; color: var(--text); }
   .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .summary-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin: 12px 0; font-size: 13px; }
+  .form-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .summary-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin: 10px 0; font-size: 13px; }
   .summary-line { display: flex; justify-content: space-between; margin: 4px 0; }
-  .inline-form { background: var(--card); border: 1.5px dashed var(--primary); border-radius: 12px; padding: 14px; margin-bottom: 14px; display: none; }
-  .inline-form.open { display: block; }
-
+  .service-rate-row { display: grid; grid-template-columns: 1.4fr 0.7fr 0.8fr auto; gap: 6px; align-items: center; margin-bottom: 6px; font-size: 12px; }
+  .toast { position: fixed; right: 16px; bottom: 76px; z-index: 80; background: #065f46; color: #fff; padding: 10px 14px; border-radius: 10px; font-size: 12px; font-weight: 600; display: none; box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
+  .toast.show { display: block; }
   table { width: 100%; border-collapse: collapse; font-size: 12px; }
-  th, td { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; vertical-align: middle; }
-  th { background: #f8fafc; font-weight: 700; color: #334155; }
-  .admin-tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+  th, td { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; }
+  th { background: #f8fafc; font-weight: 700; }
   .table-wrap { overflow-x: auto; }
-  .thumb-mini { width: 42px; height: 32px; object-fit: cover; border-radius: 5px; border: 1px solid var(--border); }
 
-  @media (max-width: 600px) {
-    .form-row { grid-template-columns: 1fr; }
+  @media (max-width: 900px) {
     .tabs-wrap { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .form-row, .form-row-3, .service-rate-row { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
+
+<!-- Top Customer Care Bar -->
+<div class="support-bar">
+  <div class="support-inner">
+    <span id="supportText">🎧 कस्टमर केयर / सहायता: सुबह 8:00 – रात 9:00</span>
+    <div class="support-actions">
+      <a class="support-btn support-call" id="supportCallBtn" href="tel:+919876543210">📞 कॉल करें</a>
+      <a class="support-btn support-wa" id="supportWaBtn" href="https://wa.me/919876543210" target="_blank">💬 WhatsApp चैट</a>
+    </div>
+  </div>
+</div>
 
 <header>
   <div class="header-inner">
     <div class="brand">
       <div class="logo">SS</div>
       <div>
-        <h1 id="brandTitle">SevaSetu | सेवासेतु</h1>
-        <p id="brandSub">Har Kaam, Har Saaman, Ek Jagah</p>
+        <h1>SevaSetu | सेवासेतु</h1>
+        <p>Har Kaam, Har Saaman, Ek Jagah</p>
       </div>
     </div>
-    <div class="header-actions">
-      <span class="sync-pill" id="syncStatus">Offline Cache</span>
-      <button class="btn" id="langToggle" onclick="toggleLang()">Switch to EN</button>
-      <button class="btn btn-primary" onclick="openPartnerRegModal()">🤝 Add a New Service Partner</button>
-      <button class="btn btn-purple" onclick="openTeacherRegModal()">👨‍🏫 Add a New Teacher</button>
-      <button class="btn btn-amber" onclick="openMyOrdersModal()">💳 My Orders / Payment</button>
-      <button class="btn btn-blue" onclick="openWorkerPanel()">🔔 Partner Alerts <span class="badge-dot" id="workerAlertBadge" style="display:none;">0</span></button>
-      <button class="btn" onclick="openAdminModal()">🔒 Admin</button>
-    </div>
+    <div class="header-actions" id="headerActions"></div>
   </div>
 </header>
 
-<main>
-  <div class="tabs-wrap" id="tabsContainer"></div>
-  <div id="tabToolbar"></div>
-  <div id="tabNotice"></div>
-  <div id="specialSection"></div>
-  <div class="section-title" id="catalogHeading"></div>
-  <div class="grid" id="catalogGrid"></div>
-</main>
+<div class="role-bar" id="roleBar"></div>
+<main id="mainContent"></main>
+<div class="toast" id="toastBox"></div>
 
-<div class="bottom-bar" id="bottomBar">
+<div class="bottom-bar" id="bottomBar" style="display:none;">
   <div class="bottom-inner">
     <div>
-      <div class="total-label">कुल अनुमानित बिल (Approx. Estimate)</div>
+      <div class="sub">कुल अनुमानित बिल (Approx. Estimate)</div>
       <div class="total-amt" id="bottomTotal">₹0</div>
     </div>
-    <div style="display:flex; gap:8px;">
-      <button class="btn" onclick="clearCart()">✕ Clear</button>
-      <button class="btn btn-primary" onclick="openCheckout()">📋 ऑर्डर / बुक करें (<span id="cartCount">0</span>)</button>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn" onclick="cart={};renderApp();">✕ Clear</button>
+      <button class="btn btn-primary" onclick="openCheckout()">📋 बुक करें (<span id="cartCount">0</span>)</button>
     </div>
   </div>
 </div>
 
-<!-- Image Preview Modal -->
-<div class="modal-bg" id="imgModal" onclick="closeModal('imgModal')">
-  <div class="modal" style="max-width:520px; text-align:center;" onclick="event.stopPropagation()">
-    <div class="modal-head"><h2>📷 Work Photo</h2><button class="btn btn-sm" onclick="closeModal('imgModal')">✕</button></div>
-    <img id="imgModalPic" src="" style="max-width:100%; max-height:70vh; border-radius:10px;">
-  </div>
-</div>
-
-<!-- Video Modal -->
-<div class="modal-bg" id="videoModal">
-  <div class="modal">
-    <div class="modal-head"><h2 id="videoModalTitle">▶️ Video</h2><button class="btn btn-sm" onclick="closeVideoModal()">✕</button></div>
-    <div id="videoModalBody"></div>
-  </div>
-</div>
-
-<!-- Checkout Modal -->
-<div class="modal-bg" id="checkoutModal">
-  <div class="modal">
-    <div class="modal-head"><h2>डिजिटल पर्ची व बुकिंग / Digital Parchi</h2><button class="btn btn-sm" onclick="closeModal('checkoutModal')">✕</button></div>
-    <div id="checkoutItems" class="summary-box"></div>
+<!-- Dynamic Trade-Wise Estimate Calculator Modal -->
+<div class="modal-bg" id="estimateModal">
+  <div class="modal" style="max-width:560px;">
+    <div class="modal-head"><h2>🧮 कुल अनुमानित खर्च कैलकुलेटर</h2><button class="btn btn-sm" onclick="closeModal('estimateModal')">✕</button></div>
     <div class="form-row">
-      <div class="form-group"><label>आपका नाम / Name *</label><input id="cName" placeholder="e.g. Ramesh Kumar"></div>
-      <div class="form-group"><label>मोबाइल नंबर / Mobile *</label><input id="cPhone" type="tel" placeholder="10 digit number"></div>
-    </div>
-    <div class="form-row">
-      <div class="form-group"><label>गाँव / क्षेत्र / Area *</label>
-        <select id="cArea">
-          <option value="Harnatand">Harnatand (हरनाटांड)</option>
-          <option value="Mahuawa Kataharwa">Mahuawa Kataharwa (महुअवा कटहरवा)</option>
-          <option value="Kataiya">Kataiya (कटैया)</option>
-          <option value="Sidhaw">Sidhaw (सिधाव)</option>
-          <option value="Bagaha">Bagaha (बगहा)</option>
-          <option value="Other">Other / अन्य</option>
+      <div class="form-group">
+        <label>काम की कैटेगरी चुनें *</label>
+        <select id="estCategory" onchange="renderEstimateFields()">
+          <option value="electrician">⚡ Electrician</option>
+          <option value="plumber">🔧 Plumber</option>
+          <option value="carpenter">🪚 Carpenter</option>
+          <option value="mason">🧱 Rajmistri</option>
+          <option value="painter">🎨 Painter</option>
         </select>
       </div>
-      <div class="form-group"><label>पेमेंट तरीका / Payment Mode</label>
-        <select id="cPay">
-          <option value="Rate Lock OTP + COD/UPI">Rate Lock OTP + Cash/UPI</option>
-          <option value="Daily">Daily Payment</option>
-          <option value="Weekly">Weekly Payment</option>
-          <option value="Monthly">Monthly Payment</option>
+      <div class="form-group">
+        <label>काम का प्रकार</label>
+        <select id="estMode" onchange="calcDynamicEstimate()">
+          <option value="labour">सिर्फ मजदूरी (Labour Only)</option>
+          <option value="full">मजदूरी + सामान (Labour + Material)</option>
         </select>
       </div>
     </div>
-    <div class="form-group"><label>पूरा पता / Address or Note</label><textarea id="cAddr" rows="2"></textarea></div>
-    <div class="summary-box" id="payBreakdown"></div>
-    <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;">
-      <button class="btn" onclick="shareWhatsApp()">💬 WhatsApp पर्ची भेजें</button>
-      <button class="btn btn-primary" onclick="submitOrder()">✅ Confirm Order</button>
+    <div id="estFieldsWrap" class="form-row"></div>
+    <div class="summary-box" id="estBreakdown"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button class="btn" onclick="closeModal('estimateModal')">बंद करें</button>
+      <button class="btn btn-primary" onclick="sendDynamicEstimateWA()">💬 WhatsApp पर Estimate भेजें</button>
     </div>
   </div>
 </div>
 
-<!-- Service Partner Registration Modal (with Rate, Unit, Pay Cycle & Work Photos) -->
+<!-- Partner Registration Modal -->
 <div class="modal-bg" id="partnerRegModal">
   <div class="modal">
-    <div class="modal-head"><h2>🤝 Add a New Service Partner</h2><button class="btn btn-sm" onclick="closeModal('partnerRegModal')">✕</button></div>
+    <div class="modal-head"><h2>🤝 Join Service Partner</h2><button class="btn btn-sm" onclick="closeModal('partnerRegModal')">✕</button></div>
     <div class="form-row">
-      <div class="form-group"><label>नाम / Full Name *</label><input id="wName" placeholder="e.g. Suresh Mistri"></div>
-      <div class="form-group"><label>मोबाइल नंबर / Mobile *</label><input id="wPhone" type="tel" placeholder="10 digit number"></div>
+      <div class="form-group"><label>नाम / Full Name *</label><input id="wName"></div>
+      <div class="form-group"><label>मोबाइल नंबर / Mobile *</label><input id="wPhone" type="tel"></div>
     </div>
     <div class="form-row">
       <div class="form-group"><label>Trade Category *</label>
@@ -253,93 +253,128 @@
           <option value="painter">🎨 Painter</option>
         </select>
       </div>
-      <div class="form-group"><label>Area *</label>
-        <select id="wArea">
-          <option value="Harnatand">Harnatand</option>
-          <option value="Mahuawa Kataharwa">Mahuawa Kataharwa</option>
-          <option value="Kataiya">Kataiya</option>
-          <option value="Sidhaw">Sidhaw</option>
-          <option value="Bagaha">Bagaha</option>
-        </select>
-      </div>
+      <div class="form-group"><label>Login PIN *</label><input id="wPin" type="password" value="1234"></div>
+    </div>
+    <div class="form-row-3">
+      <div class="form-group"><label>State</label><input id="wState" value="Bihar"></div>
+      <div class="form-group"><label>District</label><input id="wDistrict" value="West Champaran"></div>
+      <div class="form-group"><label>PIN Code</label><input id="wPincode" value="845105"></div>
     </div>
     <div class="form-row">
-      <div class="form-group"><label>आपका काम का रेट (₹) *</label><input id="wRate" type="number" min="0" value="180"></div>
-      <div class="form-group"><label>रेट यूनिट / Rate Unit *</label>
-        <select id="wUnit">
-          <option value="point">Per Point (वायरिंग / फिटिंग)</option>
-          <option value="sq ft">Per sq ft (पेंटिंग / प्लास्टर / टाइल्स)</option>
-          <option value="day">Per Day (राजमिस्त्री / दिहाड़ी)</option>
-          <option value="job">Per Job (रिपेयर / छोटा काम)</option>
-          <option value="room">Per Room</option>
-        </select>
-      </div>
+      <div class="form-group"><label>Village / City *</label><input id="wArea" value="Harnatand"></div>
+      <div class="form-group"><label>Visiting Expense (₹)</label><input id="wExpense" type="number" value="100"></div>
     </div>
-    <div class="form-row">
-      <div class="form-group"><label>पैसा कब चाहिए? / Payment Cycle</label>
-        <select id="wPayCycle">
-          <option value="Daily">Daily (रोज़ाना)</option>
-          <option value="Weekly">Weekly (हफ़्ते में एक बार)</option>
-          <option value="Monthly">Monthly (महीने में एक बार)</option>
-        </select>
-      </div>
-      <div class="form-group"><label>Experience (yrs)</label><input id="wExp" type="number" value="4"></div>
-    </div>
-    <div class="form-group">
-      <label>📷 अपने किए हुए काम की फोटो (URLs comma-separated या Upload)</label>
-      <input id="wPhotoUrls" placeholder="https://.../work1.jpg, https://.../work2.jpg" style="margin-bottom:5px;">
-      <input type="file" accept="image/*" multiple onchange="handlePartnerPhotos(this)">
-      <div id="wPhotoPreview" class="work-strip"></div>
-    </div>
-    <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="registerPartner()">✅ Submit Partner Registration</button>
-    <p style="font-size:11px; color:var(--muted); margin-top:8px;">* Admin अनुमोदन (Approve) के बाद आपका रेट और काम की फोटो ग्राहकों को दिखेगी।</p>
+    <div class="form-group"><label>Profile Photo URL</label><input id="wAvatarUrl" placeholder="https://..."></div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="registerPartner()">✅ Submit Partner Registration</button>
   </div>
 </div>
 
-<!-- Separate Teacher Registration Modal (with Photo) -->
+<!-- Teacher Registration Modal -->
 <div class="modal-bg" id="teacherRegModal">
   <div class="modal">
-    <div class="modal-head"><h2>👨‍🏫 नया शिक्षक रजिस्ट्रेशन / Add a New Teacher</h2><button class="btn btn-sm" onclick="closeModal('teacherRegModal')">✕</button></div>
+    <div class="modal-head"><h2>👨‍🏫 Join Teacher</h2><button class="btn btn-sm" onclick="closeModal('teacherRegModal')">✕</button></div>
     <div class="form-row">
-      <div class="form-group"><label>शिक्षक का नाम / Teacher Name *</label><input id="trName" placeholder="e.g. Arvind Kumar"></div>
-      <div class="form-group"><label>मोबाइल नंबर / Mobile *</label><input id="trPhone" type="tel" placeholder="10 digit number"></div>
-    </div>
-    <div class="form-row">
-      <div class="form-group"><label>विषय व कक्षा *</label><input id="trSub" placeholder="e.g. Math & Science (6th-10th)"></div>
-      <div class="form-group"><label>योग्यता *</label><input id="trQual" placeholder="e.g. B.Sc / B.Ed"></div>
+      <div class="form-group"><label>नाम *</label><input id="trName"></div>
+      <div class="form-group"><label>मोबाइल *</label><input id="trPhone" type="tel"></div>
     </div>
     <div class="form-row">
-      <div class="form-group"><label>Area *</label>
-        <select id="trArea"><option value="Harnatand">Harnatand</option><option value="Mahuawa Kataharwa">Mahuawa Kataharwa</option><option value="Kataiya">Kataiya</option><option value="Sidhaw">Sidhaw</option><option value="Bagaha">Bagaha</option></select>
-      </div>
-      <div class="form-group"><label>Expected Salary (₹/mo)</label><input id="trSal" type="number" value="7000"></div>
+      <div class="form-group"><label>विषय / Subject *</label><input id="trSub" placeholder="Math & Science"></div>
+      <div class="form-group"><label>योग्यता</label><input id="trQual" placeholder="B.Sc / B.Ed"></div>
     </div>
-    <div class="form-group">
-      <label>📷 शिक्षक की फोटो (URL या Upload)</label>
-      <input id="trImgUrl" placeholder="https://..." style="margin-bottom:5px;">
-      <input type="file" accept="image/*" onchange="handleTeacherImgFile(this)">
-      <div id="trImgPreview" style="margin-top:6px;"></div>
+    <div class="form-row-3">
+      <div class="form-group"><label>Area</label><input id="trArea" value="Harnatand"></div>
+      <div class="form-group"><label>Salary (₹/mo)</label><input id="trSal" type="number" value="7500"></div>
+      <div class="form-group"><label>PIN</label><input id="trPin" type="password" value="1234"></div>
     </div>
-    <button class="btn btn-purple" style="width:100%; justify-content:center;" onclick="registerTeacher()">✅ Submit Teacher Registration</button>
+    <button class="btn btn-purple" style="width:100%;justify-content:center;" onclick="registerTeacher()">✅ Submit Teacher Registration</button>
   </div>
 </div>
 
-<!-- Customer My Orders / Payment Submit Modal -->
+<!-- Seller Registration Modal -->
+<div class="modal-bg" id="sellerRegModal">
+  <div class="modal">
+    <div class="modal-head"><h2>🏪 Become a Seller</h2><button class="btn btn-sm" onclick="closeModal('sellerRegModal')">✕</button></div>
+    <div class="form-row">
+      <div class="form-group"><label>Shop Name *</label><input id="srName"></div>
+      <div class="form-group"><label>Mobile *</label><input id="srPhone" type="tel"></div>
+    </div>
+    <div class="form-row-3">
+      <div class="form-group"><label>Category</label>
+        <select id="srCat"><option value="houseshop">House Shop</option><option value="construction">Construction</option></select>
+      </div>
+      <div class="form-group"><label>Area</label><input id="srArea" value="Harnatand"></div>
+      <div class="form-group"><label>PIN</label><input id="srPin" type="password" value="1234"></div>
+    </div>
+    <button class="btn btn-amber" style="width:100%;justify-content:center;" onclick="registerSeller()">✅ Submit Seller Registration</button>
+  </div>
+</div>
+
+<!-- Room Owner Registration Modal (Name, Mobile, Optional ID, PIN) -->
+<div class="modal-bg" id="ownerRegModal">
+  <div class="modal" style="max-width:460px;">
+    <div class="modal-head"><h2>🏠 Join Room Owner</h2><button class="btn btn-sm" onclick="closeModal('ownerRegModal')">✕</button></div>
+    <div class="form-group"><label>नाम / Full Name *</label><input id="orName" placeholder="e.g. Ram Prakash"></div>
+    <div class="form-group"><label>मोबाइल नंबर / Mobile *</label><input id="orPhone" type="tel" placeholder="10 digit number"></div>
+    <div class="form-row">
+      <div class="form-group"><label>ID (Optional)</label><input id="orId" placeholder="e.g. ROOM-101"></div>
+      <div class="form-group"><label>Login PIN (4-digit) *</label><input id="orPin" type="password" value="1234"></div>
+    </div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="registerOwner()">✅ Register Room Owner</button>
+  </div>
+</div>
+
+<!-- Role Login Modal -->
+<div class="modal-bg" id="roleLoginModal">
+  <div class="modal" style="max-width:420px;">
+    <div class="modal-head"><h2 id="roleLoginTitle">🔐 Login</h2><button class="btn btn-sm" onclick="closeModal('roleLoginModal')">✕</button></div>
+    <div class="form-group"><label>Mobile या Optional ID *</label><input id="loginPhone" placeholder="e.g. 9876543210"></div>
+    <div class="form-group"><label>4-Digit PIN * (Demo: 1234)</label><input id="loginPin" type="password" placeholder="1234"></div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="doRoleLogin()">✅ Login</button>
+    <p id="roleLoginHint" class="sub" style="margin-top:8px;"></p>
+  </div>
+</div>
+
+<!-- Media Preview Modal -->
+<div class="modal-bg" id="mediaModal" onclick="closeModal('mediaModal')">
+  <div class="modal" style="max-width:620px;text-align:center;" onclick="event.stopPropagation()">
+    <div class="modal-head"><h2 id="mediaModalTitle">📷 Preview</h2><button class="btn btn-sm" onclick="closeModal('mediaModal')">✕</button></div>
+    <div id="mediaModalBody"></div>
+  </div>
+</div>
+
+<!-- Checkout & Payment Modal -->
+<div class="modal-bg" id="checkoutModal">
+  <div class="modal" style="max-width:520px;">
+    <div class="modal-head"><h2>डिजिटल पर्ची व बुकिंग</h2><button class="btn btn-sm" onclick="closeModal('checkoutModal')">✕</button></div>
+    <div id="checkoutItems" class="summary-box"></div>
+    <div class="form-row">
+      <div class="form-group"><label>आपका नाम *</label><input id="cName"></div>
+      <div class="form-group"><label>मोबाइल नंबर *</label><input id="cPhone" type="tel"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Area / Address</label><input id="cArea" value="Harnatand"></div>
+      <div class="form-group"><label>PIN Code</label><input id="cPin" placeholder="845105"></div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button class="btn" onclick="shareWhatsApp()">💬 WhatsApp पर्ची</button>
+      <button class="btn btn-primary" onclick="submitOrder()">✅ Confirm Order</button>
+    </div>
+  </div>
+</div>
+
+<!-- My Orders / Payment Tracker Modal -->
 <div class="modal-bg" id="myOrdersModal">
   <div class="modal modal-lg">
-    <div class="modal-head"><h2>💳 My Orders & Payment Status (Full / Due)</h2><button class="btn btn-sm" onclick="closeModal('myOrdersModal')">✕</button></div>
+    <div class="modal-head"><h2>💳 My Orders & Payment (Full Paid / Due)</h2><button class="btn btn-sm" onclick="closeModal('myOrdersModal')">✕</button></div>
     <div id="myOrdersList"></div>
   </div>
 </div>
 
-<!-- Partner Alerts & Profile Update Modal -->
-<div class="modal-bg" id="workerPanelModal">
-  <div class="modal modal-lg">
-    <div class="modal-head"><h2>🔔 Partner Alerts & My Rate / Work Photos</h2><button class="btn btn-sm" onclick="closeModal('workerPanelModal')">✕</button></div>
-    <div class="form-group"><label>अपना प्रोफ़ाइल चुनें / Select Partner</label><select id="activeWorkerSelect" onchange="renderWorkerPanel()"></select></div>
-    <div id="partnerProfileEditor" class="summary-box"></div>
-    <h3 style="font-size:14px; margin:10px 0 8px;">📦 Category Booking Alerts</h3>
-    <div id="workerOrdersList"></div>
+<!-- Notifications Modal -->
+<div class="modal-bg" id="notifModal">
+  <div class="modal" style="max-width:520px;">
+    <div class="modal-head"><h2>🔔 Alerts & Notifications</h2><button class="btn btn-sm" onclick="closeModal('notifModal')">✕</button></div>
+    <div id="notifList"></div>
   </div>
 </div>
 
@@ -348,15 +383,17 @@
   <div class="modal modal-lg">
     <div class="modal-head"><h2>🔒 Admin Panel (PIN: 1234)</h2><button class="btn btn-sm" onclick="closeModal('adminModal')">✕</button></div>
     <div id="adminLoginBox">
-      <div class="form-group"><label>Enter Admin PIN</label><input id="adminPinInput" type="password" placeholder="1234"></div>
+      <div class="form-group"><label>Admin PIN</label><input id="adminPinInput" type="password" placeholder="1234"></div>
       <button class="btn btn-primary" onclick="loginAdmin()">Unlock</button>
     </div>
     <div id="adminContent" style="display:none;">
-      <div class="admin-tabs">
-        <button class="btn btn-primary" id="adTabOrders" onclick="switchAdminTab('orders')">📦 Orders & Payments</button>
-        <button class="btn" id="adTabWorkers" onclick="switchAdminTab('workers')">🤝 Service Partners</button>
-        <button class="btn" id="adTabTeachers" onclick="switchAdminTab('teachers')">👨‍🏫 Teachers</button>
-        <button class="btn" id="adTabRates" onclick="switchAdminTab('rates')">💰 Rates / Products & Media</button>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+        <button class="btn btn-primary" id="adT_orders" onclick="switchAdminTab('orders')">📦 Orders</button>
+        <button class="btn" id="adT_partners" onclick="switchAdminTab('partners')">🤝 Partners</button>
+        <button class="btn" id="adT_teachers" onclick="switchAdminTab('teachers')">👨‍🏫 Teachers</button>
+        <button class="btn" id="adT_sellers" onclick="switchAdminTab('sellers')">🏪 Sellers</button>
+        <button class="btn" id="adT_owners" onclick="switchAdminTab('owners')">🏠 Room Owners</button>
+        <button class="btn" id="adT_support" onclick="switchAdminTab('support')">🎧 Customer Care</button>
       </div>
       <div id="adminBody"></div>
     </div>
@@ -364,8 +401,6 @@
 </div>
 
 <script>
-const FIREBASE_CONFIG = { apiKey: "", databaseURL: "" };
-
 const TABS = [
   { id: 'electrician', icon: '⚡', hi: 'इलेक्ट्रीशियन', en: 'Electrician', type: 'service' },
   { id: 'plumber', icon: '🔧', hi: 'प्लंबर', en: 'Plumber', type: 'service' },
@@ -378,316 +413,415 @@ const TABS = [
   { id: 'teachers', icon: '👨‍🏫', hi: 'शिक्षक प्रबंधन', en: 'Teachers', type: 'teacher' }
 ];
 
+const TRADE_WORK_TEMPLATES = {
+  electrician: [
+    { work: 'Full House Wiring', unit: 'point', defaultRate: 180 },
+    { work: 'Ceiling Fan Fitting', unit: 'job', defaultRate: 200 },
+    { work: 'Pole / Main Line Repair', unit: 'job', defaultRate: 350 }
+  ],
+  plumber: [
+    { work: 'Tap / Leakage Fix', unit: 'job', defaultRate: 150 },
+    { work: 'Bathroom Full Fitting', unit: 'point', defaultRate: 450 },
+    { work: 'Water Tank Fitting', unit: 'job', defaultRate: 600 }
+  ],
+  carpenter: [{ work: 'Door Lock / Hinge', unit: 'job', defaultRate: 200 }, { work: 'Furniture Making', unit: 'sq ft', defaultRate: 350 }],
+  mason: [{ work: 'Brick Masonry', unit: 'day', defaultRate: 650 }, { work: 'Tiles Fitting', unit: 'sq ft', defaultRate: 28 }],
+  painter: [{ work: 'Wall Putty (2 Coats)', unit: 'sq ft', defaultRate: 8 }, { work: 'Interior Paint', unit: 'sq ft', defaultRate: 12 }]
+};
+
+const EST_CONFIG = {
+  electrician: [
+    { key: 'wiring', label: '🔌 वायरिंग पॉइंट्स', unit: 'point', defQty: 8, minDef: 150, maxDef: 250, matAdd: 280 },
+    { key: 'lights', label: '💡 लाइट फिटिंग', unit: 'job', defQty: 6, minDef: 100, maxDef: 180, matAdd: 200 },
+    { key: 'fans', label: '🌀 पंखे लगाना', unit: 'job', defQty: 3, minDef: 180, maxDef: 300, matAdd: 1400 },
+    { key: 'pole', label: '⚡ पोल लाइन रिपेयर', unit: 'job', defQty: 0, minDef: 300, maxDef: 500, matAdd: 150 }
+  ],
+  plumber: [
+    { key: 'tap', label: '🚰 नल / लीकेज', unit: 'job', defQty: 2, minDef: 120, maxDef: 250, matAdd: 200 },
+    { key: 'bath', label: '🚿 बाथरूम फिटिंग', unit: 'point', defQty: 4, minDef: 350, maxDef: 650, matAdd: 450 },
+    { key: 'tank', label: '🛢️ पानी टंकी', unit: 'job', defQty: 1, minDef: 450, maxDef: 800, matAdd: 350 }
+  ],
+  carpenter: [{ key: 'lock', label: '🚪 लॉक / कब्ज़ा', unit: 'job', defQty: 2, minDef: 150, maxDef: 350, matAdd: 250 }],
+  mason: [{ key: 'day', label: '🧱 दिहाड़ी (Days)', unit: 'day', defQty: 2, minDef: 550, maxDef: 800, matAdd: 0 }],
+  painter: [{ key: 'int', label: '🎨 पेंट (sq ft)', unit: 'sq ft', defQty: 500, minDef: 7, maxDef: 12, matAdd: 12 }]
+};
+
 const DEFAULT_CATALOG = [
-  { id: 'e1', cat: 'electrician', icon: '💡', hi: 'स्विच / सॉकेट / फैन रिपेयर', en: 'Switch / Socket / Fan Repair', unit: 'job', minL: 100, maxL: 250, minF: 200, maxF: 450, img: '', video: '' },
-  { id: 'e2', cat: 'electrician', icon: '🔌', hi: 'रूम वायरिंग (प्रति पॉइंट)', en: 'Room Wiring (per point)', unit: 'point', minL: 150, maxL: 300, minF: 450, maxF: 850, img: '', video: '' },
-  { id: 'p1', cat: 'plumber', icon: '🚰', hi: 'नल / लीकेज रिपेयर', en: 'Tap / Leakage Fix', unit: 'job', minL: 120, maxL: 300, minF: 350, maxF: 750, img: '', video: '' },
-  { id: 'm1', cat: 'mason', icon: '🧱', hi: 'दीवार चुनाई (प्रति दिन / sq ft)', en: 'Brick Wall Work', unit: 'sq ft', minL: 22, maxL: 35, minF: 95, maxF: 145, img: '', video: '' },
-  { id: 'pt1', cat: 'painter', icon: '🎨', hi: 'इंटीरियर इमल्शन पेंट', en: 'Interior Emulsion Paint', unit: 'sq ft', minL: 7, maxL: 12, minF: 18, maxF: 30, img: '', video: '' },
-  { id: 'cm2', cat: 'construction', icon: '🛍️', hi: 'सीमेंट (50kg Bag)', en: 'Cement (50kg Bag)', unit: 'bag', price: 390, img: '', video: '' },
-  { id: 'hs1', cat: 'houseshop', icon: '🪣', hi: 'इंटीरियर पेंट बाल्टी (20L)', en: 'Interior Paint Bucket (20L)', unit: 'bucket', price: 3400, img: '', video: '' },
-  { id: 'hs4', cat: 'houseshop', icon: '🛢️', hi: 'वॉटर टैंक (1000L)', en: 'Water Tank 1000L', unit: 'tank', price: 5800, img: '', video: '' }
+  { id: 'e1', cat: 'electrician', icon: '💡', name: 'Switch / Fan Repair', price: 200, unit: 'job' },
+  { id: 'p1', cat: 'plumber', icon: '🚰', name: 'Tap / Pipe Leakage Fix', price: 180, unit: 'job' },
+  { id: 'c1', cat: 'carpenter', icon: '🪚', name: 'Door Lock / Hinge', price: 250, unit: 'job' },
+  { id: 'm1', cat: 'mason', icon: '🧱', name: 'Brick Masonry', price: 650, unit: 'day' },
+  { id: 'pt1', cat: 'painter', icon: '🎨', name: 'Interior Paint', price: 12, unit: 'sq ft' },
+  { id: 'cm1', cat: 'construction', icon: '🛍️', name: 'Cement (50kg Bag)', price: 390, unit: 'bag' },
+  { id: 'hs1', cat: 'houseshop', icon: '🪣', name: 'Paint Bucket 20L', price: 3400, unit: 'bucket' }
 ];
 
 const DEFAULT_WORKERS = [
-  { id: 'w1', name: 'Raju Sharma', phone: '9876543210', cat: 'electrician', area: 'Harnatand', exp: 6, rate: 180, unit: 'point', payCycle: 'Weekly', workPhotos: [], approved: true },
-  { id: 'w2', name: 'Sunil Mason', phone: '9876543214', cat: 'mason', area: 'Kataiya', exp: 10, rate: 650, unit: 'day', payCycle: 'Daily', workPhotos: [], approved: true },
-  { id: 'w3', name: 'Dinesh Painter', phone: '9876543213', cat: 'painter', area: 'Sidhaw', exp: 5, rate: 12, unit: 'sq ft', payCycle: 'Monthly', workPhotos: [], approved: true }
-];
-
-const DEFAULT_RENTALS = [
-  { id: 'r1', title: 'Single Student Room (Near Chowk)', owner: 'Ram Prakash', phone: '9800011122', area: 'Harnatand', spec: '160 sq ft', rent: 1800, meterRule: 'Sub-meter', meterRate: 8, tenants: ['Students','Boys'], tags: ['Wi-Fi','Water'], photos: [], img: '', video: '' }
+  { id: 'w1', name: 'Raju Sharma', phone: '9876543210', pin: '1234', cat: 'electrician', state: 'Bihar', district: 'West Champaran', area: 'Harnatand', pincode: '845105', expense: 100, payCycle: 'Weekly', avatar: '', workPhotos: [], approved: true, serviceRates: [{ work: 'Full House Wiring', rate: 180, unit: 'point' }, { work: 'Ceiling Fan Fitting', rate: 200, unit: 'job' }] },
+  { id: 'w2', name: 'Mohan Plumber', phone: '9876543215', pin: '1234', cat: 'plumber', state: 'Bihar', district: 'West Champaran', area: 'Harnatand', pincode: '845105', expense: 120, payCycle: 'Daily', avatar: '', workPhotos: [], approved: true, serviceRates: [{ work: 'Tap / Leakage Fix', rate: 150, unit: 'job' }] }
 ];
 
 const DEFAULT_TEACHERS = [
-  { id: 't1', name: 'Amit Sir', subject: 'Math & Science (9th-12th)', qual: 'B.Sc / B.Ed', area: 'Harnatand', phone: '9700011122', salary: 8000, img: '', approved: true }
+  { id: 't1', name: 'Amit Sir', phone: '9700011122', pin: '1234', subject: 'Math & Science (9th-12th)', qual: 'B.Sc / B.Ed', area: 'Harnatand', salary: 8000, approved: true }
 ];
 
-let lang = localStorage.getItem('ss_lang') || 'hi';
-let activeTab = 'electrician';
-let serviceMode = 'labour';
-let cart = {};
+const DEFAULT_SELLERS = [
+  { id: 's1', name: 'Harnatand Hardware & Paint', phone: '9811122233', pin: '1234', shopCat: 'houseshop', area: 'Harnatand', approved: true }
+];
+
+const DEFAULT_OWNERS = [
+  { id: 'o1', name: 'Ram Prakash', phone: '9800011122', customId: 'ROOM-101', pin: '1234', approved: true }
+];
+
+const DEFAULT_ROOMS = [
+  {
+    id: 'r1', ownerId: 'o1', ownerName: 'Ram Prakash', phone: '9800011122',
+    title: 'Single Student Room Near Chowk', rent: 2200,
+    tenantType: 'Boys Only', floor: '1st Floor', roofType: 'Pakka Chhat',
+    roomSize: '14 × 12 ft', windows: '2 Windows', waterSource: 'Tap Water',
+    bathroomType: 'Combined / Attached', electricCharge: 'Sub-meter (₹8/unit)',
+    facilities: ['Bed', 'Fan/Light', 'Wi-Fi'], gateRule: 'रात 10:30 बजे गेट बंद।',
+    locationText: 'Harnatand Main Chowk', lat: '27.1050', lng: '84.3310', photos: [], video: ''
+  }
+];
+
+let supportInfo = JSON.parse(localStorage.getItem('ss_support') || '{"phone":"9876543210","whatsapp":"919876543210","timing":"सुबह 8:00 – रात 9:00"}');
 let catalog = JSON.parse(localStorage.getItem('ss_catalog') || 'null') || DEFAULT_CATALOG;
 let workers = JSON.parse(localStorage.getItem('ss_workers') || 'null') || DEFAULT_WORKERS;
-let rentals = JSON.parse(localStorage.getItem('ss_rentals') || 'null') || DEFAULT_RENTALS;
 let teachers = JSON.parse(localStorage.getItem('ss_teachers') || 'null') || DEFAULT_TEACHERS;
+let sellers = JSON.parse(localStorage.getItem('ss_sellers') || 'null') || DEFAULT_SELLERS;
+let owners = JSON.parse(localStorage.getItem('ss_owners') || 'null') || DEFAULT_OWNERS;
+let rooms = JSON.parse(localStorage.getItem('ss_rooms') || 'null') || DEFAULT_ROOMS;
 let orders = JSON.parse(localStorage.getItem('ss_orders') || '[]');
+let notifs = JSON.parse(localStorage.getItem('ss_notifs') || '[]');
+let session = JSON.parse(sessionStorage.getItem('ss_session') || '{"role":"customer","userId":null}');
+let activeTab = 'electrician';
+let serviceMode = 'labour';
+let tenantFilter = 'All';
+let nearSearch = '';
+let cart = {};
 let adminTab = 'orders';
-let tempNewImgBase64 = '';
-let tempTeacherImgBase64 = '';
-let tempPartnerPhotos = [];
+let loginTargetRole = 'partner';
+let draftPhotos = [];
+let draftCoords = { lat: '', lng: '' };
 
-function safeSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { alert('Local storage full! Use URLs for photos.'); } }
-function saveAll(skipCloud = false) {
-  safeSet('ss_catalog', catalog); safeSet('ss_workers', workers);
-  safeSet('ss_rentals', rentals); safeSet('ss_teachers', teachers); safeSet('ss_orders', orders);
-  if (!skipCloud && FIREBASE_CONFIG.databaseURL) {
-    const base = FIREBASE_CONFIG.databaseURL.replace(/\/$/, '');
-    fetch(`${base}/sevasetu.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ catalog, workers, rentals, teachers, orders, updatedAt: Date.now() }) }).catch(() => {});
+function saveAll() {
+  localStorage.setItem('ss_support', JSON.stringify(supportInfo));
+  localStorage.setItem('ss_catalog', JSON.stringify(catalog));
+  localStorage.setItem('ss_workers', JSON.stringify(workers));
+  localStorage.setItem('ss_teachers', JSON.stringify(teachers));
+  localStorage.setItem('ss_sellers', JSON.stringify(sellers));
+  localStorage.setItem('ss_owners', JSON.stringify(owners));
+  localStorage.setItem('ss_rooms', JSON.stringify(rooms));
+  localStorage.setItem('ss_orders', JSON.stringify(orders));
+  localStorage.setItem('ss_notifs', JSON.stringify(notifs));
+}
+function saveSession() { sessionStorage.setItem('ss_session', JSON.stringify(session)); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function showToast(msg) { const el = document.getElementById('toastBox'); el.textContent = msg; el.classList.add('show'); clearTimeout(window._t); window._t = setTimeout(() => el.classList.remove('show'), 2500); }
+function pushNotif(target, title, msg) { notifs.unshift({ id: 'n'+Date.now(), target, title, msg, time: new Date().toLocaleTimeString('en-IN'), read: false }); saveAll(); }
+
+function renderSupportBar() {
+  document.getElementById('supportText').textContent = `🎧 कस्टमर केयर / सहायता: ${supportInfo.timing}`;
+  document.getElementById('supportCallBtn').href = `tel:+91${supportInfo.phone}`;
+  document.getElementById('supportWaBtn').href = `https://wa.me/${supportInfo.whatsapp}?text=${encodeURIComponent('Namaste SevaSetu Customer Care')}`;
+}
+
+function openMediaModal(title, html) { document.getElementById('mediaModalTitle').textContent = title; document.getElementById('mediaModalBody').innerHTML = html; document.getElementById('mediaModal').classList.add('open'); }
+function viewPhoto(src, title) { openMediaModal('📷 ' + title, `<img src="${src}" style="max-width:100%;max-height:70vh;border-radius:10px;">`); }
+
+function openRoleLogin(role) {
+  loginTargetRole = role;
+  document.getElementById('roleLoginTitle').textContent = `🔐 ${role.toUpperCase()} Login`;
+  const hints = { partner: 'Demo: 9876543210 / 1234', teacher: 'Demo: 9700011122 / 1234', seller: 'Demo: 9811122233 / 1234', owner: 'Demo: 9800011122 or ROOM-101 / 1234' };
+  document.getElementById('roleLoginHint').textContent = hints[role] || '';
+  document.getElementById('roleLoginModal').classList.add('open');
+}
+
+function doRoleLogin() {
+  const key = document.getElementById('loginPhone').value.trim();
+  const pin = document.getElementById('loginPin').value.trim();
+  let user = null;
+  if (loginTargetRole === 'partner') user = workers.find(x => x.phone === key && x.pin === pin);
+  if (loginTargetRole === 'teacher') user = teachers.find(x => x.phone === key && x.pin === pin);
+  if (loginTargetRole === 'seller') user = sellers.find(x => x.phone === key && x.pin === pin);
+  if (loginTargetRole === 'owner') user = owners.find(x => (x.phone === key || (x.customId && x.customId.toLowerCase() === key.toLowerCase())) && x.pin === pin);
+  if (!user) return alert('Mobile / ID ya PIN galat hai!');
+  if (!user.approved) return alert('Admin approval pending hai.');
+  session = { role: loginTargetRole, userId: user.id };
+  saveSession(); closeModal('roleLoginModal'); renderApp();
+}
+function logoutToCustomer() { session = { role: 'customer', userId: null }; saveSession(); renderApp(); }
+
+function openNotifs() {
+  const target = session.role === 'customer' ? 'admin' : session.userId;
+  const list = notifs.filter(n => n.target === target || n.target === 'admin');
+  document.getElementById('notifList').innerHTML = list.length ? list.map(n => `<div class="summary-box"><strong>${n.title}</strong><p class="sub">${n.msg}</p><span class="sub">${n.time}</span></div>`).join('') : '<p class="sub">कोई अलर्ट नहीं है।</p>';
+  notifs.forEach(n => { if (n.target === target) n.read = true; });
+  saveAll(); document.getElementById('notifModal').classList.add('open'); renderHeader();
+}
+
+function renderHeader() {
+  const target = session.role === 'customer' ? 'admin' : session.userId;
+  const unread = notifs.filter(n => n.target === target && !n.read).length;
+  const ha = document.getElementById('headerActions');
+  const rb = document.getElementById('roleBar');
+  if (session.role === 'customer') {
+    ha.innerHTML = `
+      <button class="btn btn-amber" onclick="openEstimateModal()">🧮 अनुमानित खर्च</button>
+      <button class="btn btn-primary" onclick="document.getElementById('partnerRegModal').classList.add('open')">🤝 Join Partner</button>
+      <button class="btn btn-blue" onclick="openRoleLogin('partner')">🔐 Partner</button>
+      <button class="btn btn-purple" onclick="document.getElementById('teacherRegModal').classList.add('open')">👨‍🏫 Join Teacher</button>
+      <button class="btn" onclick="openRoleLogin('teacher')">🔐 Teacher</button>
+      <button class="btn btn-amber" onclick="openRoleLogin('seller')">🏪 Seller Hub</button>
+      <button class="btn btn-primary" onclick="document.getElementById('ownerRegModal').classList.add('open')">🏠 Join Room Owner</button>
+      <button class="btn btn-blue" onclick="openRoleLogin('owner')">🔐 Owner</button>
+      <button class="btn" onclick="openMyOrdersModal()">💳 Orders</button>
+      <button class="btn" onclick="openNotifs()">🔔 ${unread ? `<span class="badge-dot">${unread}</span>` : ''}</button>
+      <button class="btn" onclick="document.getElementById('adminModal').classList.add('open')">🔒 Admin</button>`;
+    rb.innerHTML = `<span>👤 <strong>Customer Preview</strong> — सभी 9 कैटेगरी, Nearby Search, WhatsApp मोल-भाव, Estimate Calculator और Room Rentals उपलब्ध हैं।</span>`;
+  } else {
+    ha.innerHTML = `<button class="btn" onclick="openNotifs()">🔔 ${unread ? `<span class="badge-dot">${unread}</span>` : ''}</button><button class="btn btn-danger" onclick="logoutToCustomer()">↩ Logout</button>`;
+    rb.innerHTML = `<span>🔐 <strong>${session.role.toUpperCase()} Private Dashboard</strong> — केवल आपका डेटा व ऑर्डर दिख रहे हैं।</span>`;
   }
 }
 
-async function pullCloudOnce() {
-  if (!FIREBASE_CONFIG.databaseURL) return;
-  try {
-    const res = await fetch(`${FIREBASE_CONFIG.databaseURL.replace(/\/$/, '')}/sevasetu.json`);
-    const data = await res.json(); if (!data) return;
-    if (Array.isArray(data.catalog)) catalog = data.catalog;
-    if (Array.isArray(data.workers)) workers = data.workers;
-    if (Array.isArray(data.rentals)) rentals = data.rentals;
-    if (Array.isArray(data.teachers)) teachers = data.teachers;
-    if (Array.isArray(data.orders)) orders = data.orders;
-    saveAll(true);
-    const pill = document.getElementById('syncStatus'); pill.textContent = 'Firebase Live'; pill.classList.add('live');
-    renderAll();
-  } catch (_) {}
+function renderApp() {
+  renderSupportBar();
+  renderHeader();
+  const main = document.getElementById('mainContent');
+  const bb = document.getElementById('bottomBar');
+  if (session.role === 'owner') { bb.style.display = 'none'; renderOwnerDashboard(main); return; }
+  if (session.role === 'seller') { bb.style.display = 'none'; renderSellerDashboard(main); return; }
+  if (session.role === 'partner') { bb.style.display = 'none'; renderPartnerDashboard(main); return; }
+  if (session.role === 'teacher') { bb.style.display = 'none'; renderTeacherDashboard(main); return; }
+  bb.style.display = 'block';
+  renderCustomerView(main);
 }
 
-function toggleLang() { lang = lang === 'hi' ? 'en' : 'hi'; localStorage.setItem('ss_lang', lang); document.getElementById('langToggle').textContent = lang === 'hi' ? 'Switch to EN' : 'हिंदी में देखें'; renderAll(); }
-function switchTab(id) { activeTab = id; renderAll(); }
-function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-function openImgModal(src) { document.getElementById('imgModalPic').src = src; document.getElementById('imgModal').classList.add('open'); }
-function openVideoModal(title, url) {
-  document.getElementById('videoModalTitle').textContent = '▶️ ' + title;
-  const m = (url || '').match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/);
-  document.getElementById('videoModalBody').innerHTML = m
-    ? `<iframe src="https://www.youtube.com/embed/${m[1]}" style="width:100%;height:320px;border:0;border-radius:10px;" allowfullscreen></iframe>`
-    : `<video src="${url}" controls autoplay style="width:100%;max-height:360px;border-radius:10px;background:#000;"></video>`;
-  document.getElementById('videoModal').classList.add('open');
-}
-function closeVideoModal() { document.getElementById('videoModalBody').innerHTML = ''; closeModal('videoModal'); }
-
-function handlePartnerPhotos(inp) {
-  Array.from(inp.files || []).forEach(file => {
-    const r = new FileReader();
-    r.onload = e => { tempPartnerPhotos.push(e.target.result); document.getElementById('wPhotoPreview').innerHTML = tempPartnerPhotos.map(s => `<img src="${s}" class="work-thumb">`).join(''); };
-    r.readAsDataURL(file);
-  });
-}
-function openPartnerRegModal() { tempPartnerPhotos = []; document.getElementById('wPhotoPreview').innerHTML = ''; document.getElementById('partnerRegModal').classList.add('open'); }
-function registerPartner() {
-  const name = document.getElementById('wName').value.trim(), phone = document.getElementById('wPhone').value.trim();
-  if (!name || !phone) return alert('Naam aur Mobile zaroori hai!');
-  const urlPhotos = (document.getElementById('wPhotoUrls').value || '').split(',').map(x => x.trim()).filter(Boolean);
-  workers.unshift({
-    id: 'w' + Date.now(), name, phone,
-    cat: document.getElementById('wCat').value, area: document.getElementById('wArea').value,
-    rate: Number(document.getElementById('wRate').value) || 0, unit: document.getElementById('wUnit').value,
-    payCycle: document.getElementById('wPayCycle').value, exp: Number(document.getElementById('wExp').value) || 1,
-    workPhotos: Array.from(new Set([...tempPartnerPhotos, ...urlPhotos])), approved: false
-  });
-  saveAll(); closeModal('partnerRegModal'); alert('✅ Service Partner registration submit ho gaya!');
-}
-
-function handleTeacherImgFile(inp) { const f = inp.files[0]; if (!f) return; const r = new FileReader(); r.onload = e => { tempTeacherImgBase64 = e.target.result; document.getElementById('trImgPreview').innerHTML = `<img src="${tempTeacherImgBase64}" class="thumb-mini">`; }; r.readAsDataURL(f); }
-function openTeacherRegModal() { tempTeacherImgBase64 = ''; document.getElementById('trImgPreview').innerHTML = ''; document.getElementById('teacherRegModal').classList.add('open'); }
-function registerTeacher() {
-  const name = document.getElementById('trName').value.trim(), phone = document.getElementById('trPhone').value.trim(), subject = document.getElementById('trSub').value.trim();
-  if (!name || !phone || !subject) return alert('Name, Mobile aur Subject zaroori hai!');
-  teachers.unshift({ id: 't' + Date.now(), name, phone, subject, qual: document.getElementById('trQual').value.trim() || 'Graduate', area: document.getElementById('trArea').value, salary: Number(document.getElementById('trSal').value) || 5000, img: tempTeacherImgBase64 || document.getElementById('trImgUrl').value.trim(), approved: false });
-  saveAll(); closeModal('teacherRegModal'); alert('✅ Teacher registration submit ho gaya!');
-}
-
-function renderTabs() { document.getElementById('tabsContainer').innerHTML = TABS.map(t => `<div class="tab-card ${activeTab===t.id?'active':''}" onclick="switchTab('${t.id}')"><span class="icon">${t.icon}</span><span class="label">${lang==='hi'?t.hi:t.en}</span></div>`).join(''); }
-
-function renderAll() {
-  renderTabs();
-  const tab = TABS.find(t => t.id === activeTab);
-  const tb = document.getElementById('tabToolbar'), nt = document.getElementById('tabNotice'), sp = document.getElementById('specialSection'), hd = document.getElementById('catalogHeading'), gr = document.getElementById('catalogGrid');
-  tb.innerHTML = ''; nt.innerHTML = ''; sp.innerHTML = ''; hd.innerHTML = ''; gr.innerHTML = '';
+function renderCustomerView(container) {
+  const tab = TABS.find(x => x.id === activeTab);
+  let html = `<div class="tabs-wrap">${TABS.map(x => `<div class="tab-card ${activeTab===x.id?'active':''}" onclick="activeTab='${x.id}';renderApp();"><span class="icon">${x.icon}</span><span class="label">${x.hi}</span></div>`).join('')}</div>`;
 
   if (tab.type === 'service') {
-    tb.innerHTML = `<div class="toolbar"><strong>${tab.icon} ${lang==='hi'?'अनुमान का प्रकार:':'Estimate Mode:'}</strong><div class="toggle-group"><button class="toggle-btn ${serviceMode==='labour'?'active':''}" onclick="serviceMode='labour';renderAll();">Labour Only</button><button class="toggle-btn ${serviceMode==='full'?'active':''}" onclick="serviceMode='full';renderAll();">Labour + Material</button></div></div>`;
-    const verified = workers.filter(w => w.cat === activeTab && w.approved);
-    if (verified.length) {
-      sp.innerHTML = `<div class="section-title"><span>✅ Verified Service Partners & Their Work Rates (${verified.length})</span></div>
-      <div class="grid" style="margin-bottom:14px;">
-        ${verified.map(w => `<div class="card">
-          <div>
-            <h3>${w.name} <span class="pill pill-green">Verified</span></h3>
-            <p class="sub">📍 ${w.area} • ${w.exp || 1} yrs exp</p>
-            <div style="margin:6px 0;">
-              <span class="pill pill-amber">₹${w.rate || 0} / ${w.unit || 'job'}</span>
-              <span class="pill pill-blue">Pay: ${w.payCycle || 'Daily'}</span>
-            </div>
-            ${(w.workPhotos && w.workPhotos.length) ? `<div class="work-strip">${w.workPhotos.map(p => `<img src="${p}" class="work-thumb" onclick="openImgModal('${p}')">`).join('')}</div>` : '<p class="sub">📷 No work photos uploaded yet</p>'}
-          </div>
-          <div style="margin-top:8px; display:flex; gap:6px;"><a class="btn btn-sm" href="tel:${w.phone}" style="text-decoration:none;">📞 Call</a></div>
-        </div>`).join('')}
-      </div>`;
-    }
-    hd.innerHTML = `<span>${lang==='hi'?tab.hi:tab.en}</span>`;
-    gr.innerHTML = catalog.filter(i => i.cat === activeTab).map(item => {
-      const lo = serviceMode==='labour'?item.minL:item.minF, hi = serviceMode==='labour'?item.maxL:item.maxF, qty = cart[item.id]||0;
-      return `<div class="card"><div>${item.img?`<img class="card-media" src="${item.img}">`:''}<div class="card-top"><div class="item-icon">${item.icon}</div><div><h3>${lang==='hi'?item.hi:item.en}</h3></div></div><div class="price-row"><span class="price">₹${lo} – ₹${hi}</span><span class="unit">/ ${item.unit}</span></div></div><div class="qty-bar">${item.video?`<button class="btn btn-sm btn-blue" onclick="openVideoModal('${item.en}','${item.video}')">▶️ Video</button>`:'<span></span>'}<div class="qty-ctrl"><button onclick="changeQty('${item.id}',-1)">−</button><span>${qty}</span><button onclick="changeQty('${item.id}',1)">+</button></div></div></div>`;
-    }).join('');
-  } else if (tab.type === 'material') {
-    nt.innerHTML = `<div class="notice">${activeTab==='houseshop' ? '🏠 House Shop: Admin / shop partners manage items, rates & photos.' : '🚚 Direct-to-Site Delivery.'}</div>`;
-    hd.innerHTML = `<span>${tab.icon} ${lang==='hi'?tab.hi:tab.en}</span>`;
-    gr.innerHTML = catalog.filter(i => i.cat === activeTab).map(item => {
-      const qty = cart[item.id]||0;
-      return `<div class="card"><div>${item.img?`<img class="card-media" src="${item.img}">`:''}<div class="card-top"><div class="item-icon">${item.icon}</div><div><h3>${lang==='hi'?item.hi:item.en}</h3></div></div><div class="price-row"><span class="price">₹${item.price}</span><span class="unit">/ ${item.unit}</span></div></div><div class="qty-bar">${item.video?`<button class="btn btn-sm btn-blue" onclick="openVideoModal('${item.en}','${item.video}')">▶️ Video</button>`:'<span></span>'}<div class="qty-ctrl"><button onclick="changeQty('${item.id}',-1)">−</button><span>${qty}</span><button onclick="changeQty('${item.id}',1)">+</button></div></div></div>`;
-    }).join('');
-  } else if (tab.type === 'teacher') {
-    hd.innerHTML = `<span>👨‍🏫 Teachers (Shiksha Setu)</span><button class="btn btn-sm btn-purple" onclick="openTeacherRegModal()">+ Add a New Teacher</button>`;
-    gr.innerHTML = teachers.filter(t => t.approved).map(t => {
-      const key = 'tch_' + t.id, qty = cart[key]||0;
-      return `<div class="card"><div>${t.img?`<img class="card-media" src="${t.img}">`:''}<h3>${t.name} <span class="pill pill-green">${t.qual}</span></h3><p class="sub">📚 ${t.subject} • 📍 ${t.area}</p><div class="price-row"><span class="price">₹${t.salary}</span><span class="unit">/ month</span></div></div><div style="display:flex;justify-content:space-between;margin-top:8px;"><a class="btn btn-sm" href="tel:${t.phone}" style="text-decoration:none;">📞 Call</a><button class="btn btn-sm ${qty?'btn-amber':'btn-primary'}" onclick="toggleOne('${key}')">${qty?'✓ Selected':'+ Request'}</button></div></div>`;
-    }).join('');
-  } else if (tab.type === 'rental') {
-    hd.innerHTML = `<span>🛏️ Rooms & Hostels</span>`;
-    gr.innerHTML = rentals.map(r => {
-      const key = 'rent_' + r.id, qty = cart[key]||0;
-      return `<div class="card"><div><h3>${r.title}</h3><p class="sub">👤 ${r.owner} • 📍 ${r.area} • ⚡ ${r.meterRule}</p><div style="margin:6px 0;">${(r.tags||[]).map(x=>`<span class="pill pill-blue">${x}</span>`).join('')}</div><div class="price-row"><span class="price">₹${r.rent}</span><span class="unit">/ month</span></div></div><div style="display:flex;justify-content:space-between;margin-top:8px;"><a class="btn btn-sm" href="tel:${r.phone}" style="text-decoration:none;">📞 Call</a><button class="btn btn-sm ${qty?'btn-amber':'btn-primary'}" onclick="toggleOne('${key}')">${qty?'✓ Selected':'+ Visit'}</button></div></div>`;
-    }).join('');
+    const q = nearSearch.trim().toLowerCase();
+    const list = workers.filter(w => w.cat === activeTab && w.approved).filter(w => !q || `${w.area} ${w.district} ${w.state} ${w.pincode}`.toLowerCase().includes(q));
+    html += `<div class="toolbar">
+      <div class="toggle-group">
+        <button class="toggle-btn ${serviceMode==='labour'?'active':''}" onclick="serviceMode='labour';renderApp();">Labour Only</button>
+        <button class="toggle-btn ${serviceMode==='full'?'active':''}" onclick="serviceMode='full';renderApp();">Labour + Material</button>
+      </div>
+      <input value="${nearSearch}" oninput="nearSearch=this.value;renderApp();" placeholder="🔍 PIN / City / District" style="max-width:240px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;">
+    </div>`;
+    html += `<div class="section-title"><span>✅ Verified ${tab.en} Partners (${list.length})</span></div><div class="grid" style="margin-bottom:14px;">${list.map(w => {
+      const wa = `https://wa.me/91${w.phone}?text=${encodeURIComponent(`Namaste ${w.name} ji, SevaSetu par ${w.cat} kaam ke rate aur bargaining ke baare mein baat karni hai.`)}`;
+      return `<div class="card"><div>
+        <div class="card-top"><div class="avatar">${w.name[0]}</div><div><h3>${w.name} <span class="pill pill-green">Verified</span></h3><p class="sub">📍 ${w.area}, ${w.district || ''} (${w.pincode || ''})</p><span class="pill pill-blue">Pay: ${w.payCycle||'Daily'}</span></div></div>
+        ${(w.serviceRates||[]).length ? `<div class="rate-list">${w.serviceRates.map(sr=>`<div class="rate-chip"><span>${sr.work}</span><strong>₹${sr.rate}/${sr.unit}</strong></div>`).join('')}</div>` : ''}
+      </div><div style="display:flex;gap:6px;margin-top:8px;"><a class="btn btn-sm" href="tel:${w.phone}">📞 Call</a><a class="btn btn-sm btn-primary" target="_blank" href="${wa}">💬 WhatsApp मोल-भाव</a></div></div>`;
+    }).join('') || '<div class="summary-box">No partner matches.</div>'}</div>`;
   }
-  updateTotals(); updateWorkerBadge();
+
+  if (tab.type === 'rental') {
+    const filtered = rooms.filter(r => tenantFilter === 'All' || r.tenantType === tenantFilter);
+    html += `<div class="toolbar"><strong>🛏️ Tenant Filter:</strong><div style="display:flex;gap:6px;flex-wrap:wrap;">${['All','Girls Only','Boys Only','Family','General'].map(f=>`<button class="btn btn-sm ${tenantFilter===f?'btn-primary':''}" onclick="tenantFilter='${f}';renderApp();">${f}</button>`).join('')}</div></div>`;
+    html += `<div class="grid">${filtered.map(r => {
+      const mapHref = (r.lat && r.lng) ? `https://www.google.com/maps?q=${r.lat},${r.lng}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.locationText||r.title)}`;
+      const key = 'rm_'+r.id;
+      return `<div class="card"><div>
+        ${(r.photos||[])[0] ? `<img src="${r.photos[0]}" class="card-media" onclick="viewPhoto('${r.photos[0]}','${r.title}')">` : ''}
+        <div style="display:flex;justify-content:space-between;gap:6px;"><h3>${r.title}</h3><span class="pill pill-purple">${r.tenantType}</span></div>
+        <div class="price-row"><span class="price">₹${r.rent}/mo</span><span class="unit">${r.roomSize}</span></div>
+        <div><span class="pill pill-blue">${r.floor}</span><span class="pill pill-green">${r.roofType}</span><span class="pill pill-amber">${r.windows}</span><span class="pill">${r.waterSource}</span><span class="pill">${r.bathroomType}</span><span class="pill">${r.electricCharge}</span></div>
+        <p class="sub" style="margin-top:6px;">🚪 ${r.gateRule} • 📍 ${r.locationText}</p>
+      </div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;"><a class="btn btn-sm" href="tel:${r.phone}">📞 Call</a><a class="btn btn-sm btn-blue" target="_blank" href="${mapHref}">📍 Map</a><button class="btn btn-sm ${cart[key]?'btn-amber':'btn-primary'}" onclick="if(cart['${key}'])delete cart['${key}'];else cart['${key}']=1;renderApp();">${cart[key]?'✓ Selected':'+ Visit'}</button></div></div>`;
+    }).join('')}</div>`;
+  } else if (tab.type === 'teacher') {
+    html += `<div class="grid">${teachers.filter(x=>x.approved).map(t => `<div class="card"><div><h3>${t.name} <span class="pill pill-purple">${t.qual}</span></h3><p class="sub">📚 ${t.subject} • 📍 ${t.area}</p><div class="price-row"><span class="price">₹${t.salary}/mo</span></div></div><div style="display:flex;gap:6px;"><a class="btn btn-sm" href="tel:${t.phone}">📞 Call</a><button class="btn btn-sm btn-primary" onclick="cart['tc_'+${JSON.stringify(t.id)}]=1;renderApp();">+ Request</button></div></div>`).join('')}</div>`;
+  } else {
+    html += `<div class="grid">${catalog.filter(i => i.cat === activeTab).map(i => `<div class="card"><div><h3>${i.icon} ${i.name}</h3><div class="price-row"><span class="price">₹${i.price}</span><span class="unit">/ ${i.unit}</span></div></div><div class="qty-bar"><span></span><div class="qty-ctrl"><button onclick="cart['${i.id}']=Math.max(0,(cart['${i.id}']||0)-1);renderApp();">−</button><span>${cart[i.id]||0}</span><button onclick="cart['${i.id}']=(cart['${i.id}']||0)+1;renderApp();">+</button></div></div></div>`).join('')}</div>`;
+  }
+
+  container.innerHTML = html;
+  updateTotals();
 }
 
-function changeQty(id, d) { cart[id] = Math.max(0, (cart[id]||0)+d); if (!cart[id]) delete cart[id]; renderAll(); }
-function toggleOne(k) { if (cart[k]) delete cart[k]; else cart[k]=1; renderAll(); }
-function clearCart() { cart = {}; renderAll(); }
+function renderPartnerDashboard(container) {
+  const w = workers.find(x => x.id === session.userId); if (!w) return logoutToCustomer();
+  w.serviceRates = w.serviceRates || [];
+  const tpl = TRADE_WORK_TEMPLATES[w.cat] || [];
+  container.innerHTML = `<div class="card"><h3>🤝 ${w.name} (${w.cat})</h3><p class="sub">📍 ${w.area}, ${w.district||''} - ${w.pincode||''}</p>
+    <div class="service-rate-row" style="margin-top:10px;"><select id="pdPreset">${tpl.map(t=>`<option value="${t.work}|${t.unit}|${t.defaultRate}">${t.work}</option>`).join('')}</select><input id="pdRate" type="number" value="200"><select id="pdUnit"><option value="point">point</option><option value="job">job</option><option value="sq ft">sq ft</option><option value="day">day</option></select><button class="btn btn-sm btn-primary" onclick="addPartnerOwnRate()">+ Add Rate</button></div>
+    <div class="rate-list">${w.serviceRates.map((sr,i)=>`<div class="rate-chip"><span>${sr.work}</span><strong>₹${sr.rate}/${sr.unit} <button class="btn btn-sm btn-danger" onclick="workers.find(x=>x.id==='${w.id}').serviceRates.splice(${i},1);saveAll();renderApp();">✕</button></strong></div>`).join('')}</div></div>`;
+}
 
-function getCartSummary() {
-  let min=0, max=0, count=0, lines=[], cats=new Set();
-  Object.entries(cart).forEach(([id, qty]) => {
-    if (!qty) return; count += qty;
-    if (id.startsWith('tch_')) { const t = teachers.find(x=>'tch_'+x.id===id); if(t){min+=t.salary*qty;max+=t.salary*qty;cats.add('teachers');lines.push({name:t.name,qty,lo:t.salary*qty,hi:t.salary*qty});} return; }
-    if (id.startsWith('rent_')) { const r = rentals.find(x=>'rent_'+x.id===id); if(r){min+=r.rent*qty;max+=r.rent*qty;cats.add('rental');lines.push({name:r.title,qty,lo:r.rent*qty,hi:r.rent*qty});} return; }
-    const item = catalog.find(x=>x.id===id); if(!item) return; cats.add(item.cat);
-    const lo = (item.price!==undefined?item.price:(serviceMode==='labour'?item.minL:item.minF))*qty;
-    const hi = (item.price!==undefined?item.price:(serviceMode==='labour'?item.maxL:item.maxF))*qty;
-    min+=lo; max+=hi; lines.push({name:lang==='hi'?item.hi:item.en,qty,lo,hi});
+function addPartnerOwnRate() {
+  const w = workers.find(x => x.id === session.userId); if (!w) return;
+  const [work] = document.getElementById('pdPreset').value.split('|');
+  w.serviceRates = w.serviceRates || [];
+  w.serviceRates.push({ work, rate: +document.getElementById('pdRate').value || 0, unit: document.getElementById('pdUnit').value });
+  saveAll(); renderApp();
+}
+
+function renderTeacherDashboard(container) {
+  const t = teachers.find(x => x.id === session.userId); if (!t) return logoutToCustomer();
+  container.innerHTML = `<div class="card"><h3>👨‍🏫 ${t.name}</h3><p class="sub">${t.subject} • ₹${t.salary}/mo</p></div>`;
+}
+
+function renderSellerDashboard(container) {
+  const s = sellers.find(x => x.id === session.userId); if (!s) return logoutToCustomer();
+  container.innerHTML = `<div class="card"><h3>🏪 ${s.name}</h3><div class="form-row" style="margin-top:8px;"><input id="slName" placeholder="New Product Name"><input id="slPrice" type="number" placeholder="Price ₹"></div><button class="btn btn-primary" onclick="publishSellerProduct()">+ Publish Product</button></div>`;
+}
+
+function publishSellerProduct() {
+  const s = sellers.find(x => x.id === session.userId); if (!s) return;
+  const n = document.getElementById('slName').value.trim();
+  const p = +document.getElementById('slPrice').value;
+  if (n && p) {
+    catalog.unshift({ id: 'sl_' + Date.now(), cat: s.shopCat, icon: '📦', name: n, price: p, unit: 'pcs' });
+    saveAll();
+    showToast('Product added!');
+  }
+}
+
+function renderOwnerDashboard(container) {
+  const owner = owners.find(x => x.id === session.userId); if (!owner) return logoutToCustomer();
+  const myRooms = rooms.filter(r => r.ownerId === owner.id);
+  container.innerHTML = `<div class="card" style="margin-bottom:14px;"><h2 style="font-size:15px;margin-bottom:8px;">+ Add New Room (${owner.name})</h2>
+    <div class="form-row"><div class="form-group"><label>Room Title *</label><input id="rmTitle"></div><div class="form-group"><label>Rent (₹/mo) *</label><input id="rmRent" type="number" value="2500"></div></div>
+    <div class="form-row-3">
+      <div class="form-group"><label>Tenant</label><select id="rmTenant"><option>Girls Only</option><option>Boys Only</option><option>Family</option><option>General</option></select></div>
+      <div class="form-group"><label>Floor</label><select id="rmFloor"><option>Ground Floor</option><option>1st Floor</option><option>2nd Floor</option></select></div>
+      <div class="form-group"><label>Roof</label><select id="rmRoof"><option>Pakka Chhat</option><option>Asbestos / Khaprail</option></select></div>
+    </div>
+    <div class="form-row-3">
+      <div class="form-group"><label>Room Size</label><input id="rmSize" value="12 × 14 ft"></div>
+      <div class="form-group"><label>Windows</label><select id="rmWindows"><option>1 Window</option><option selected>2 Windows</option><option>3+ Windows</option></select></div>
+      <div class="form-group"><label>Water</label><select id="rmWater"><option>Tap Water</option><option>Hand Pump</option><option>Tap + Hand Pump</option></select></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Bathroom</label><select id="rmBath"><option>Common</option><option>Combined / Attached</option></select></div>
+      <div class="form-group"><label>Electric Charge</label><select id="rmElectric"><option>Sub-meter (₹8/unit)</option><option>Included</option><option>Separate Meter</option></select></div>
+    </div>
+    <div class="form-group"><label>Gate Timing / Rules</label><input id="rmGate" placeholder="रात 10:30 बजे गेट बंद।"></div>
+    <div class="form-row">
+      <div class="form-group"><label>Location</label><div style="display:flex;gap:6px;"><input id="rmLocText" value="Harnatand"><button class="btn btn-blue" onclick="navigator.geolocation?.getCurrentPosition(p=>{draftCoords={lat:p.coords.latitude.toFixed(6),lng:p.coords.longitude.toFixed(6)};showToast('GPS captured');})">📍 GPS</button></div></div>
+      <div class="form-group"><label>Photos (Max 5)</label><input type="file" accept="image/*" multiple onchange="Array.from(this.files).slice(0,5-draftPhotos.length).forEach(f=>{const r=new FileReader();r.onload=e=>{draftPhotos.push(e.target.result);};r.readAsDataURL(f);})"></div>
+    </div>
+    <button class="btn btn-primary" onclick="publishOwnerRoom()">✅ Publish Room</button>
+  </div><div class="grid">${myRooms.map(r=>`<div class="card"><h3>${r.title}</h3><p class="sub">₹${r.rent}/mo • ${r.tenantType} • ${r.floor}</p></div>`).join('')}</div>`;
+}
+
+function publishOwnerRoom() {
+  const owner = owners.find(x => x.id === session.userId);
+  if (!owner) return;
+  const title = document.getElementById('rmTitle').value.trim();
+  const rent = +document.getElementById('rmRent').value;
+  if (!title || !rent) return alert('Title & Rent required');
+  rooms.unshift({
+    id: 'r' + Date.now(),
+    ownerId: owner.id,
+    ownerName: owner.name,
+    phone: owner.phone,
+    title,
+    rent,
+    tenantType: document.getElementById('rmTenant').value,
+    floor: document.getElementById('rmFloor').value,
+    roofType: document.getElementById('rmRoof').value,
+    roomSize: document.getElementById('rmSize').value,
+    windows: document.getElementById('rmWindows').value,
+    waterSource: document.getElementById('rmWater').value,
+    bathroomType: document.getElementById('rmBath').value,
+    electricCharge: document.getElementById('rmElectric').value,
+    gateRule: document.getElementById('rmGate').value || '24h Open',
+    locationText: document.getElementById('rmLocText').value,
+    lat: draftCoords.lat,
+    lng: draftCoords.lng,
+    photos: draftPhotos.slice(0, 5)
   });
-  return { min, max, count, lines, cats: Array.from(cats) };
+  draftPhotos = [];
+  saveAll();
+  renderApp();
 }
-function updateTotals() { const s = getCartSummary(); document.getElementById('cartCount').textContent = s.count; document.getElementById('bottomTotal').textContent = s.min===s.max?`₹${s.min}`:`₹${s.min} – ₹${s.max}`; }
+
+function openEstimateModal() { document.getElementById('estimateModal').classList.add('open'); renderEstimateFields(); }
+function renderEstimateFields() {
+  const cat = document.getElementById('estCategory').value;
+  document.getElementById('estFieldsWrap').innerHTML = (EST_CONFIG[cat]||[]).map(f=>`<div class="form-group"><label>${f.label}</label><input id="ef_${f.key}" type="number" min="0" value="${f.defQty}" oninput="calcDynamicEstimate()"></div>`).join('');
+  calcDynamicEstimate();
+}
+function calcDynamicEstimate() {
+  const cat = document.getElementById('estCategory').value, mode = document.getElementById('estMode').value;
+  const catPartners = workers.filter(w => w.cat === cat && w.approved);
+  let minT = 0, maxT = 0, lines = [];
+  (EST_CONFIG[cat]||[]).forEach(f => {
+    const qty = Math.max(0, +document.getElementById('ef_'+f.key)?.value || 0);
+    if (!qty) return;
+    const rates = [];
+    catPartners.forEach(w => (w.serviceRates||[]).forEach(sr => { if (sr.unit === f.unit && sr.rate > 0) rates.push(sr.rate); }));
+    const loU = (rates.length ? Math.min(...rates) : f.minDef) + (mode==='full'?f.matAdd:0);
+    const hiU = (rates.length ? Math.max(...rates) : f.maxDef) + (mode==='full'?f.matAdd:0);
+    minT += loU*qty; maxT += hiU*qty;
+    lines.push(`<div class="summary-line"><span>${f.label} (${qty})</span><strong>₹${(loU*qty).toLocaleString('en-IN')} – ₹${(hiU*qty).toLocaleString('en-IN')}</strong></div>`);
+  });
+  document.getElementById('estBreakdown').innerHTML = `${lines.join('')}<hr style="margin:6px 0;"><div class="summary-line"><b>अनुमानित रेंज</b><b>₹${minT.toLocaleString('en-IN')} – ₹${maxT.toLocaleString('en-IN')}</b></div>`;
+  return { cat, minT, maxT };
+}
+function sendDynamicEstimateWA() { const e = calcDynamicEstimate(); window.open(`https://wa.me/?text=${encodeURIComponent(`*SevaSetu Estimate (${e.cat})*\nRange: ₹${e.minT} - ₹${e.maxT}`)}`, '_blank'); }
+
+function updateTotals() {
+  let total = 0, count = 0;
+  Object.entries(cart).forEach(([k,q]) => {
+    if (!q) return; count += q;
+    if (k.startsWith('rm_')) { const r = rooms.find(x=>'rm_'+x.id===k); if (r) total += r.rent*q; }
+    else { const c = catalog.find(x=>x.id===k); if (c) total += c.price*q; }
+  });
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('bottomTotal').textContent = '₹' + total.toLocaleString('en-IN');
+}
+
 function openCheckout() {
-  const s = getCartSummary(); if (!s.count) return alert('Pehle item chunein!');
-  document.getElementById('checkoutItems').innerHTML = s.lines.map(l=>`<div class="summary-line"><span>${l.name} × ${l.qty}</span><strong>₹${l.lo}</strong></div>`).join('');
-  document.getElementById('payBreakdown').innerHTML = `<div class="summary-line"><span>Total Approx.:</span><strong>₹${s.min}</strong></div>`;
+  const entries = Object.entries(cart).filter(([,q])=>q>0);
+  if (!entries.length) return alert('कृपया पहले आइटम चुनें।');
+  document.getElementById('checkoutItems').innerHTML = entries.map(([k,q]) => `<div class="summary-line"><span>${k} × ${q}</span><strong>Selected</strong></div>`).join('');
   document.getElementById('checkoutModal').classList.add('open');
 }
 function submitOrder() {
   const name = document.getElementById('cName').value.trim(), phone = document.getElementById('cPhone').value.trim();
-  if (!name || !phone) return alert('Naam aur Mobile zaroori hai!');
-  const s = getCartSummary();
-  orders.unshift({
-    id: 'SS-' + Date.now().toString().slice(-5), date: new Date().toLocaleString('en-IN'),
-    name, phone, area: document.getElementById('cArea').value, payMode: document.getElementById('cPay').value,
-    lines: s.lines, cats: s.cats, min: s.min, max: s.max,
-    paidAmount: 0, dueAmount: s.min, paymentStatus: 'Unpaid',
-    status: 'Pending', acceptedBy: null
-  });
-  saveAll(); cart = {}; closeModal('checkoutModal'); renderAll(); alert('✅ Order confirmed! Payment track karne ke liye "My Orders / Payment" kholein.');
+  if (!name || !phone) return alert('नाम और मोबाइल ज़रूरी है!');
+  let total = 0;
+  Object.entries(cart).forEach(([k,q]) => { if(q){ const c = catalog.find(x=>x.id===k); const r = rooms.find(x=>'rm_'+x.id===k); total += (c?c.price:r?r.rent:0)*q; } });
+  orders.unshift({ id:'SS-'+Date.now().toString().slice(-5), name, phone, area:document.getElementById('cArea').value, total, paidAmount:0, dueAmount:total, paymentStatus:'Unpaid' });
+  cart = {}; saveAll(); closeModal('checkoutModal'); showToast('Order confirmed!'); renderApp();
 }
-function shareWhatsApp() {
-  const s = getCartSummary();
-  window.open('https://wa.me/?text=' + encodeURIComponent(`*SevaSetu Digital Parchi*\n` + s.lines.map(l=>`• ${l.name} x${l.qty}: ₹${l.lo}`).join('\n') + `\nTotal: ₹${s.min}`), '_blank');
-}
+function shareWhatsApp() { window.open('https://wa.me/?text=' + encodeURIComponent('*SevaSetu Digital Parchi*'), '_blank'); }
 
 function openMyOrdersModal() {
-  const box = document.getElementById('myOrdersList');
-  if (!orders.length) { box.innerHTML = '<div class="summary-box">Abhi koi order nahi hai.</div>'; }
-  else {
-    box.innerHTML = orders.map(o => {
-      const paid = Number(o.paidAmount) || 0;
-      const due = Math.max(0, o.min - paid);
-      const badge = paid >= o.min ? '<span class="pill pill-green">✅ Full Paid</span>' : `<span class="pill pill-red">⏳ Due: ₹${due}</span>`;
-      return `<div class="card" style="margin-bottom:10px;">
-        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
-          <strong>${o.id} — ${o.name} (${o.area})</strong> ${badge}
-        </div>
-        <p class="sub">Total Bill: ₹${o.min} • Paid: ₹${paid} • Due: ₹${due} • ${o.date}</p>
-        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center;">
-          <input id="payInp_${o.id}" type="number" min="0" value="${paid || o.min}" style="width:120px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;">
-          <button class="btn btn-sm btn-primary" onclick="submitCustomerPayment('${o.id}')">💳 Submit Payment</button>
-        </div>
-      </div>`;
-    }).join('');
-  }
+  document.getElementById('myOrdersList').innerHTML = orders.length ? orders.map(o => {
+    const paid = o.paidAmount||0, due = Math.max(0, (o.total||0)-paid);
+    return `<div class="summary-box"><strong>${o.id} — ${o.name}</strong> <span class="pill ${due===0 && paid>0?'pill-green':'pill-red'}">${due===0?'Full Paid':'Due ₹'+due}</span><div style="display:flex;gap:6px;margin-top:6px;"><input id="pi_${o.id}" type="number" value="${paid||o.total||0}" style="width:120px;"><button class="btn btn-sm btn-primary" onclick="const x=orders.find(a=>a.id==='${o.id}');x.paidAmount=+document.getElementById('pi_${o.id}').value||0;x.dueAmount=Math.max(0,(x.total||0)-x.paidAmount);x.paymentStatus=x.dueAmount===0?'Full Paid':'Due';saveAll();openMyOrdersModal();">💳 Submit Payment</button></div></div>`;
+  }).join('') : '<p class="sub">No orders yet.</p>';
   document.getElementById('myOrdersModal').classList.add('open');
 }
 
-function submitCustomerPayment(oid) {
-  const o = orders.find(x => x.id === oid); if (!o) return;
-  const val = Math.max(0, Number(document.getElementById('payInp_' + oid).value) || 0);
-  o.paidAmount = val;
-  o.dueAmount = Math.max(0, o.min - val);
-  o.paymentStatus = o.dueAmount === 0 ? 'Full Paid' : `Due ₹${o.dueAmount}`;
-  saveAll(); openMyOrdersModal(); alert(o.dueAmount === 0 ? '✅ Full payment recorded!' : `⏳ Partial payment recorded. Due: ₹${o.dueAmount}`);
-}
+function registerPartner() { const name=wName.value.trim(), phone=wPhone.value.trim(); if(!name||!phone)return alert('Required'); workers.unshift({id:'w'+Date.now(),name,phone,pin:wPin.value||'1234',cat:wCat.value,state:wState.value,district:wDistrict.value,pincode:wPincode.value,area:wArea.value,expense:+wExpense.value||0,avatar:wAvatarUrl.value,workPhotos:[],serviceRates:[],approved:false}); pushNotif('admin','🤝 New Partner',`${name} (${phone})`); saveAll(); closeModal('partnerRegModal'); showToast('Submitted!'); }
+function registerTeacher() { const name=trName.value.trim(), phone=trPhone.value.trim(); if(!name||!phone)return alert('Required'); teachers.unshift({id:'t'+Date.now(),name,phone,pin:trPin.value||'1234',subject:trSub.value,qual:trQual.value,area:trArea.value,salary:+trSal.value||5000,approved:false}); pushNotif('admin','👨‍🏫 New Teacher',`${name} (${phone})`); saveAll(); closeModal('teacherRegModal'); showToast('Submitted!'); }
+function registerSeller() { const name=srName.value.trim(), phone=srPhone.value.trim(); if(!name||!phone)return alert('Required'); sellers.unshift({id:'s'+Date.now(),name,phone,pin:srPin.value||'1234',shopCat:srCat.value,area:srArea.value,approved:false}); pushNotif('admin','🏪 New Seller',`${name} (${phone})`); saveAll(); closeModal('sellerRegModal'); showToast('Submitted!'); }
+function registerOwner() { const name=orName.value.trim(), phone=orPhone.value.trim(); if(!name||!phone)return alert('Required'); owners.unshift({id:'o'+Date.now(),name,phone,customId:orId.value.trim(),pin:orPin.value||'1234',approved:false}); pushNotif('admin','🏠 New Owner',`${name} (${phone})`); saveAll(); closeModal('ownerRegModal'); showToast('Submitted!'); }
 
-function updateWorkerBadge() { const p = orders.filter(o=>o.status==='Pending').length; const b = document.getElementById('workerAlertBadge'); b.style.display = p?'inline-block':'none'; b.textContent = p; }
-function openWorkerPanel() {
-  document.getElementById('activeWorkerSelect').innerHTML = workers.filter(w=>w.approved).map(w=>`<option value="${w.id}">${w.name} (${w.cat})</option>`).join('');
-  document.getElementById('workerPanelModal').classList.add('open'); renderWorkerPanel();
-}
-function renderWorkerPanel() {
-  const w = workers.find(x=>x.id===document.getElementById('activeWorkerSelect').value);
-  const ed = document.getElementById('partnerProfileEditor');
-  const box = document.getElementById('workerOrdersList');
-  if (!w) { ed.innerHTML = 'No approved partner.'; box.innerHTML = ''; return; }
-  ed.innerHTML = `<div class="form-row">
-    <div class="form-group"><label>My Rate (₹)</label><input id="epRate" type="number" value="${w.rate||0}"></div>
-    <div class="form-group"><label>Unit</label><select id="epUnit"><option value="point" ${w.unit==='point'?'selected':''}>Per Point</option><option value="sq ft" ${w.unit==='sq ft'?'selected':''}>Per sq ft</option><option value="day" ${w.unit==='day'?'selected':''}>Per Day</option><option value="job" ${w.unit==='job'?'selected':''}>Per Job</option></select></div>
-  </div>
-  <div class="form-row">
-    <div class="form-group"><label>Payment Cycle</label><select id="epCycle"><option value="Daily" ${w.payCycle==='Daily'?'selected':''}>Daily</option><option value="Weekly" ${w.payCycle==='Weekly'?'selected':''}>Weekly</option><option value="Monthly" ${w.payCycle==='Monthly'?'selected':''}>Monthly</option></select></div>
-    <div class="form-group"><label>Add Work Photo (URL / File)</label><input id="epPhotoUrl" placeholder="https://..."><input type="file" accept="image/*" onchange="addWorkPhotoFile('${w.id}', this)"></div>
-  </div>
-  <button class="btn btn-sm btn-primary" onclick="updatePartnerProfile('${w.id}')">💾 Save My Rate & Photo</button>`;
-  const rel = orders.filter(o=>o.cats && o.cats.includes(w.cat));
-  box.innerHTML = rel.length ? rel.map(o => `<div class="card" style="margin-bottom:8px;"><strong>${o.id} — ${o.name} (${o.area})</strong><p class="sub">Bill: ₹${o.min} • <span class="pill ${o.dueAmount===0 && o.paidAmount>0?'pill-green':'pill-amber'}">${o.paymentStatus||'Unpaid'}</span></p><div style="margin-top:6px;"><a class="btn btn-sm" target="_blank" href="https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(w.area)}&destination=${encodeURIComponent(o.area)}">🗺️ Map</a> ${o.status==='Accepted'?`<span class="pill pill-green">Accepted by ${o.acceptedBy}</span>`:`<button class="btn btn-sm btn-primary" onclick="acceptOrder('${o.id}','${w.id}')">✅ Accept</button>`}</div></div>`).join('') : '<div class="summary-box">No orders in this category.</div>';
-}
-function addWorkPhotoFile(wid, inp) {
-  const f = inp.files[0]; if (!f) return;
-  const r = new FileReader();
-  r.onload = e => { const w = workers.find(x=>x.id===wid); if(w){ w.workPhotos = w.workPhotos||[]; w.workPhotos.push(e.target.result); saveAll(); renderAll(); renderWorkerPanel(); } };
-  r.readAsDataURL(f);
-}
-function updatePartnerProfile(wid) {
-  const w = workers.find(x=>x.id===wid); if (!w) return;
-  w.rate = Number(document.getElementById('epRate').value)||0;
-  w.unit = document.getElementById('epUnit').value;
-  w.payCycle = document.getElementById('epCycle').value;
-  const u = document.getElementById('epPhotoUrl').value.trim();
-  if (u) { w.workPhotos = w.workPhotos||[]; w.workPhotos.push(u); }
-  saveAll(); renderAll(); renderWorkerPanel(); alert('✅ Rate & Work Photos updated!');
-}
-function acceptOrder(oid, wid) { const o=orders.find(x=>x.id===oid), w=workers.find(x=>x.id===wid); if(!o||!w||o.status==='Accepted')return; o.status='Accepted'; o.acceptedBy=w.name; saveAll(); renderWorkerPanel(); updateWorkerBadge(); }
-
-function openAdminModal() { document.getElementById('adminModal').classList.add('open'); }
-function loginAdmin() { if(document.getElementById('adminPinInput').value==='1234'){document.getElementById('adminLoginBox').style.display='none';document.getElementById('adminContent').style.display='block';renderAdminBody();} else alert('PIN: 1234'); }
-function switchAdminTab(t) { adminTab=t; ['orders','workers','teachers','rates'].forEach(x=>{const el=document.getElementById('adTab'+x[0].toUpperCase()+x.slice(1));if(el)el.className='btn '+(t===x?'btn-primary':'');}); renderAdminBody(); }
-function handleNewImgFile(inp) { const f=inp.files[0]; if(!f)return; const r=new FileReader(); r.onload=e=>{tempNewImgBase64=e.target.result;}; r.readAsDataURL(f); }
-
+function loginAdmin() { if(adminPinInput.value==='1234'){adminLoginBox.style.display='none';adminContent.style.display='block';switchAdminTab('orders');} else alert('PIN: 1234'); }
+function switchAdminTab(t) { adminTab=t; ['orders','partners','teachers','sellers','owners','support'].forEach(x=>{const el=document.getElementById('adT_'+x);if(el)el.className='btn '+(t===x?'btn-primary':'');}); renderAdminBody(); }
 function renderAdminBody() {
-  const body = document.getElementById('adminBody');
-  if (adminTab === 'orders') {
-    body.innerHTML = `<div class="table-wrap"><table><tr><th>ID</th><th>Customer</th><th>Total</th><th>Paid / Due</th><th>Status</th></tr>${orders.map(o=>`<tr><td>${o.id}</td><td>${o.name}<br><small>${o.area}</small></td><td>₹${o.min}</td><td>${o.paidAmount>=o.min?'<span class="pill pill-green">Full Paid</span>':`<span class="pill pill-red">Paid ₹${o.paidAmount||0} | Due ₹${o.dueAmount??o.min}</span>`}</td><td>${o.status}${o.acceptedBy?' ('+o.acceptedBy+')':''}</td></tr>`).join('')}</table></div>`;
-  } else if (adminTab === 'workers') {
-    body.innerHTML = `<div class="table-wrap"><table><tr><th>Name</th><th>Cat</th><th>Rate & Pay</th><th>Status</th><th>Action</th></tr>${workers.map(w=>`<tr><td>${w.name}</td><td>${w.cat}</td><td>₹${w.rate||0}/${w.unit||'job'} (${w.payCycle||'Daily'})</td><td>${w.approved?'Approved':'Pending'}</td><td>${!w.approved?`<button class="btn btn-sm btn-primary" onclick="approveWorker('${w.id}')">Approve</button>`:''}</td></tr>`).join('')}</table></div>`;
-  } else if (adminTab === 'teachers') {
-    body.innerHTML = `<div class="table-wrap"><table><tr><th>Photo</th><th>Name</th><th>Subject</th><th>Status</th><th>Action</th></tr>${teachers.map(t=>`<tr><td>${t.img?`<img class="thumb-mini" src="${t.img}">`:'—'}</td><td>${t.name}</td><td>${t.subject}</td><td>${t.approved?'Approved':'Pending'}</td><td>${!t.approved?`<button class="btn btn-sm btn-primary" onclick="approveTeacher('${t.id}')">Approve</button>`:''}</td></tr>`).join('')}</table></div>`;
-  } else {
-    body.innerHTML = `<div class="inline-form open"><div class="form-row"><div class="form-group"><label>Category</label><select id="npCat"><option value="houseshop">House Shop</option><option value="construction">Construction</option><option value="electrician">Electrician</option><option value="plumber">Plumber</option><option value="carpenter">Carpenter</option><option value="mason">Rajmistri</option><option value="painter">Painter</option></select></div><div class="form-group"><label>Name</label><input id="npName" placeholder="Product / Service Name"></div></div><div class="form-row"><div class="form-group"><label>Price / Min Rate (₹)</label><input id="npPrice" type="number" value="500"></div><div class="form-group"><label>Photo URL / Upload</label><input id="npImgUrl" placeholder="https://..." style="margin-bottom:4px;"><input type="file" accept="image/*" onchange="handleNewImgFile(this)"></div></div><div class="form-row"><div class="form-group"><label>Video URL</label><input id="npVideoUrl" placeholder="YouTube / MP4"></div><div style="display:flex;align-items:flex-end;padding-bottom:10px;"><button class="btn btn-primary" onclick="addProduct()">+ Add Product</button></div></div></div><div class="table-wrap"><table><tr><th>Cat</th><th>Item</th><th>Price</th><th>Action</th></tr>${catalog.map(i=>`<tr><td>${i.cat}</td><td>${i.img?`<img class="thumb-mini" src="${i.img}"> `:''}${i.en||i.hi}</td><td>₹${i.price??i.minL}</td><td><button class="btn btn-sm btn-danger" onclick="delProduct('${i.id}')">✕</button></td></tr>`).join('')}</table></div>`;
-  }
+  const b = document.getElementById('adminBody');
+  if (adminTab==='orders') b.innerHTML = `<div class="table-wrap"><table><tr><th>ID</th><th>Name</th><th>Total</th><th>Status</th></tr>${orders.map(o=>`<tr><td>${o.id}</td><td>${o.name}</td><td>₹${o.total||0}</td><td>${o.paymentStatus||'Unpaid'}</td></tr>`).join('')}</table></div>`;
+  if (adminTab==='partners') b.innerHTML = `<div class="table-wrap"><table><tr><th>Name</th><th>Cat</th><th>Status</th><th>Action</th></tr>${workers.map(w=>`<tr><td>${w.name}</td><td>${w.cat}</td><td>${w.approved?'Approved':'Pending'}</td><td>${!w.approved?`<button class="btn btn-sm btn-primary" onclick="workers.find(x=>x.id==='${w.id}').approved=true;pushNotif('${w.id}','🎉 Approved','Partner approved');saveAll();renderAdminBody();renderApp();">Approve</button>`:'✓'}</td></tr>`).join('')}</table></div>`;
+  if (adminTab==='teachers') b.innerHTML = `<div class="table-wrap"><table><tr><th>Name</th><th>Subject</th><th>Status</th><th>Action</th></tr>${teachers.map(t=>`<tr><td>${t.name}</td><td>${t.subject}</td><td>${t.approved?'Approved':'Pending'}</td><td>${!t.approved?`<button class="btn btn-sm btn-primary" onclick="teachers.find(x=>x.id==='${t.id}').approved=true;pushNotif('${t.id}','🎉 Approved','Teacher approved');saveAll();renderAdminBody();renderApp();">Approve</button>`:'✓'}</td></tr>`).join('')}</table></div>`;
+  if (adminTab==='sellers') b.innerHTML = `<div class="table-wrap"><table><tr><th>Shop</th><th>Cat</th><th>Status</th><th>Action</th></tr>${sellers.map(s=>`<tr><td>${s.name}</td><td>${s.shopCat}</td><td>${s.approved?'Approved':'Pending'}</td><td>${!s.approved?`<button class="btn btn-sm btn-primary" onclick="sellers.find(x=>x.id==='${s.id}').approved=true;pushNotif('${s.id}','🎉 Approved','Seller approved');saveAll();renderAdminBody();renderApp();">Approve</button>`:'✓'}</td></tr>`).join('')}</table></div>`;
+  if (adminTab==='owners') b.innerHTML = `<div class="table-wrap"><table><tr><th>Owner</th><th>ID</th><th>Status</th><th>Action</th></tr>${owners.map(o=>`<tr><td>${o.name}</td><td>${o.customId||'—'}</td><td>${o.approved?'Approved':'Pending'}</td><td>${!o.approved?`<button class="btn btn-sm btn-primary" onclick="owners.find(x=>x.id==='${o.id}').approved=true;pushNotif('${o.id}','🎉 Approved','Owner approved');saveAll();renderAdminBody();renderApp();">Approve</button>`:'✓'}</td></tr>`).join('')}</table></div>`;
+  if (adminTab==='support') b.innerHTML = `<div class="summary-box"><div class="form-row"><div class="form-group"><label>Call Phone</label><input id="supP" value="${supportInfo.phone}"></div><div class="form-group"><label>WhatsApp (with 91)</label><input id="supW" value="${supportInfo.whatsapp}"></div></div><div class="form-group"><label>Timing</label><input id="supT" value="${supportInfo.timing}"></div><button class="btn btn-primary" onclick="supportInfo={phone:supP.value.trim(),whatsapp:supW.value.trim(),timing:supT.value.trim()};saveAll();renderApp();showToast('Saved');">Save Care Info</button></div>`;
 }
-function approveWorker(id){const w=workers.find(x=>x.id===id);if(w)w.approved=true;saveAll();renderAdminBody();renderAll();}
-function approveTeacher(id){const t=teachers.find(x=>x.id===id);if(t)t.approved=true;saveAll();renderAdminBody();renderAll();}
-function addProduct(){
-  const cat=document.getElementById('npCat').value, name=document.getElementById('npName').value.trim(), price=Number(document.getElementById('npPrice').value)||0;
-  const img=tempNewImgBase64||document.getElementById('npImgUrl').value.trim(), video=document.getElementById('npVideoUrl').value.trim();
-  if(!name)return alert('Naam likhein!');
-  const isMat=['houseshop','construction'].includes(cat);
-  catalog.unshift({id:'c_'+Date.now(),cat,icon:'📦',hi:name,en:name,unit:'pcs',img,video,...(isMat?{price}:{minL:price,maxL:Math.round(price*1.5),minF:price*2,maxF:price*3})});
-  tempNewImgBase64=''; saveAll(); renderAdminBody(); renderAll();
-}
-function delProduct(id){catalog=catalog.filter(x=>x.id!==id);saveAll();renderAdminBody();renderAll();}
 
-renderAll();
-pullCloudOnce();
+renderApp();
 </script>
 </body>
 </html>
