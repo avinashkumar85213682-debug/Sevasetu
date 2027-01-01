@@ -162,6 +162,7 @@
 </head>
 <body>
 
+<!-- Top Customer Care Bar -->
 <div class="support-bar">
   <div class="support-inner">
     <span id="supportText">🎧 कस्टमर केयर / सहायता: सुबह 8:00 – रात 9:00</span>
@@ -204,7 +205,7 @@
   </div>
 </div>
 
-<!-- Estimate Calculator Modal -->
+<!-- Dynamic Trade-Wise Estimate Calculator Modal -->
 <div class="modal-bg" id="estimateModal">
   <div class="modal" style="max-width:560px;">
     <div class="modal-head"><h2>🧮 कुल अनुमानित खर्च कैलकुलेटर</h2><button class="btn btn-sm" onclick="closeModal('estimateModal')">✕</button></div>
@@ -396,7 +397,7 @@
   </div>
 </div>
 
-<!-- Forgot / Change PIN Modal -->
+<!-- Forgot / Change Password (PIN) Modal -->
 <div class="modal-bg" id="forgotPinModal">
   <div class="modal" style="max-width:420px;">
     <div class="modal-head"><h2>🔑 Forgot / Change PIN</h2><button class="btn btn-sm" onclick="closeModal('forgotPinModal')">✕</button></div>
@@ -1253,17 +1254,16 @@ function renderAdminBody() {
 renderApp();
 </script>
 
-<!-- Firebase Real-Time Cloud Sync (Background) -->
+<!-- Firebase Realtime Database Sync (Background) -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
   import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-  import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+  import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
 
-  let db = null, auth = null, cloudUser = null, stateDocRef = null, isApplyingRemote = false;
+  let db = null, auth = null, cloudUser = null, stateRef = null, isApplyingRemote = false;
 
   async function initCloudSync() {
     try {
-      const appId = 'sevasetu-3d03c';
       const firebaseConfig = {
         apiKey: "AIzaSyBV5ttuBkZr1i6rndiA4cOIU0bMIfKVn-I",
         authDomain: "sevasetu-3d03c.firebaseapp.com",
@@ -1277,20 +1277,23 @@ renderApp();
 
       const app = initializeApp(firebaseConfig);
       auth = getAuth(app);
-      db = getFirestore(app);
+      db = getDatabase(app);
 
-      if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-        cloudUser = (await signInWithCustomToken(auth, __initial_auth_token)).user;
-      } else {
-        cloudUser = (await signInAnonymously(auth)).user;
+      try {
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          cloudUser = (await signInWithCustomToken(auth, __initial_auth_token)).user;
+        } else {
+          cloudUser = (await signInAnonymously(auth)).user;
+        }
+      } catch (authErr) {
+        console.warn('Auth skipped or failed (ensure Anonymous is enabled):', authErr);
       }
-      if (!cloudUser) return;
 
-      stateDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'sevasetu_state', 'main');
+      stateRef = ref(db, 'sevasetu_state/main');
 
-      onSnapshot(stateDocRef, (snap) => {
+      onValue(stateRef, (snap) => {
         if (snap.exists()) {
-          const d = snap.data();
+          const d = snap.val();
           isApplyingRemote = true;
           try {
             if (d.TABS) TABS = JSON.parse(d.TABS);
@@ -1305,25 +1308,31 @@ renderApp();
             if (d.orders) orders = JSON.parse(d.orders);
             if (d.notifs) notifs = JSON.parse(d.notifs);
             if (typeof renderApp === 'function') renderApp();
-          } catch (e) { console.error(e); }
+          } catch (e) { console.warn('Sync parse warning:', e); }
           isApplyingRemote = false;
         } else {
           pushCloudState();
         }
-      }, (err) => console.error('Cloud snapshot error:', err));
+      }, (err) => {
+        // Gracefully fall back to localStorage if RTDB rules are not yet published
+        if (err && err.code === 'PERMISSION_DENIED') {
+          console.warn('RTDB rules are locked. Publish read/write rules for /sevasetu_state in Firebase Console.');
+          stateRef = null;
+        }
+      });
 
       const origSaveAll = window.saveAll;
       window.saveAll = function () {
         if (typeof origSaveAll === 'function') origSaveAll();
         if (!isApplyingRemote) pushCloudState();
       };
-    } catch (err) { console.error('Cloud init failed:', err); }
+    } catch (err) { console.warn('RTDB init skipped:', err); }
   }
 
   async function pushCloudState() {
-    if (!cloudUser || !stateDocRef) return;
+    if (!stateRef) return;
     try {
-      await setDoc(stateDocRef, {
+      await set(stateRef, {
         TABS: JSON.stringify(TABS),
         supportInfo: JSON.stringify(supportInfo),
         catalog: JSON.stringify(catalog),
@@ -1336,9 +1345,13 @@ renderApp();
         orders: JSON.stringify(orders),
         notifs: JSON.stringify(notifs),
         updatedAt: Date.now(),
-        updatedBy: cloudUser.uid
+        updatedBy: cloudUser ? cloudUser.uid : 'guest'
       });
-    } catch (err) { console.error('Cloud save error:', err); }
+    } catch (err) {
+      if (err && err.code === 'PERMISSION_DENIED') {
+        stateRef = null;
+      }
+    }
   }
 
   initCloudSync();
