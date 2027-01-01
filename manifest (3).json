@@ -1,0 +1,12 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "SevaSetu",
+  "orientation": "any",
+  "scope": "/SevaSetu",
+  "short_name": "SevaSetu",
+  "start_url": "/SevaSetu",
+  "theme_color": "#059669",
+  "lang": "hi"
+}
