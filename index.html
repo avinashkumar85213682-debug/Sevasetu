@@ -216,8 +216,8 @@
     </div>
     <div class="header-actions">
       <button class="btn" id="langToggle" onclick="toggleLang()">EN / हिंदी</button>
-      <button class="btn btn-primary" onclick="openWorkerRegModal()">👷 <span data-i="joinWorker">मिस्त्री जुड़ें</span></button>
-      <button class="btn btn-blue" onclick="openWorkerPanel()">🔔 <span data-i="workerPanel">वर्कर पैनल</span> <span class="badge-dot" id="workerAlertBadge" style="display:none;">0</span></button>
+      <button class="btn btn-primary" onclick="openWorkerRegModal()">🤝 <span data-i="joinPartner">सेवा पार्टनर</span></button>
+      <button class="btn btn-blue" onclick="openWorkerPanel()">🔔 <span data-i="partnerAlerts">पार्टनर अलर्ट</span> <span class="badge-dot" id="workerAlertBadge" style="display:none;">0</span></button>
       <button class="btn" onclick="openAdminModal()">🔒 <span data-i="adminBtn">Admin</span></button>
     </div>
   </div>
@@ -297,17 +297,17 @@
   </div>
 </div>
 
-<!-- Worker Registration Modal -->
+<!-- Service Partner Registration Modal -->
 <div class="modal-bg" id="workerRegModal">
   <div class="modal">
     <div class="modal-head">
-      <h2 data-i="workerRegTitle">👷 मिस्त्री / पार्टनर रजिस्ट्रेशन</h2>
+      <h2 data-i="partnerRegTitle">🤝 नया सदस्य / सेवा पार्टनर रजिस्ट्रेशन</h2>
       <button class="btn btn-sm" onclick="closeModal('workerRegModal')">✕</button>
     </div>
     <div class="form-row">
       <div class="form-group">
         <label>नाम / Full Name *</label>
-        <input id="wName" placeholder="e.g. Suresh Mistri">
+        <input id="wName" placeholder="e.g. Suresh Sharma">
       </div>
       <div class="form-group">
         <label>मोबाइल नंबर / Mobile *</label>
@@ -352,16 +352,16 @@
   </div>
 </div>
 
-<!-- Worker Notification & Accept Panel -->
+<!-- Service Partner Notification & Accept Panel -->
 <div class="modal-bg" id="workerPanelModal">
   <div class="modal modal-lg">
     <div class="modal-head">
-      <h2>🔔 Worker Panel — अलर्ट व मैप</h2>
+      <h2>🔔 Partner Alerts — अलर्ट व मैप</h2>
       <button class="btn btn-sm" onclick="closeModal('workerPanelModal')">✕</button>
     </div>
     <div class="form-row" style="margin-bottom:12px;">
       <div class="form-group">
-        <label>अपना प्रोफ़ाइल चुनें / Select Worker</label>
+        <label>अपना प्रोफ़ाइल चुनें / Select Partner</label>
         <select id="activeWorkerSelect" onchange="renderWorkerPanel()"></select>
       </div>
       <div style="display:flex; align-items:flex-end; padding-bottom:10px;">
@@ -389,7 +389,7 @@
     <div id="adminContent" style="display:none;">
       <div class="admin-tabs">
         <button class="btn btn-primary" id="adTabOrders" onclick="switchAdminTab('orders')">📦 Orders</button>
-        <button class="btn" id="adTabWorkers" onclick="switchAdminTab('workers')">👷 Workers</button>
+        <button class="btn" id="adTabWorkers" onclick="switchAdminTab('workers')">🤝 Service Partners</button>
         <button class="btn" id="adTabRates" onclick="switchAdminTab('rates')">💰 Rates / Products</button>
       </div>
       <div id="adminBody"></div>
@@ -420,29 +420,23 @@ const TABS = [
 ];
 
 const DEFAULT_CATALOG = [
-  // Electrician
   { id: 'e1', cat: 'electrician', icon: '💡', hi: 'स्विच / सॉकेट / फैन रिपेयर', en: 'Switch / Socket / Fan Repair', unit: 'job', minL: 100, maxL: 250, minF: 200, maxF: 450 },
   { id: 'e2', cat: 'electrician', icon: '🔌', hi: 'रूम वायरिंग (प्रति पॉइंट)', en: 'Room Wiring (per point)', unit: 'point', minL: 150, maxL: 300, minF: 450, maxF: 850 },
   { id: 'e3', cat: 'electrician', icon: '⚙️', hi: 'MCB / मेन बोर्ड फिटिंग', en: 'MCB / Main Board Fitting', unit: 'board', minL: 250, maxL: 500, minF: 900, maxF: 1800 },
   { id: 'e4', cat: 'electrician', icon: '🔋', hi: 'इनवर्टर / स्टेबलाइज़र कनेक्शन', en: 'Inverter / Stabilizer Setup', unit: 'job', minL: 300, maxL: 600, minF: 500, maxF: 900 },
-  // Plumber
   { id: 'p1', cat: 'plumber', icon: '🚰', hi: 'नल / मिक्सर / लीकेज रिपेयर', en: 'Tap / Mixer / Leakage Fix', unit: 'job', minL: 120, maxL: 300, minF: 350, maxF: 750 },
   { id: 'p2', cat: 'plumber', icon: '🚿', hi: 'बाथरूम फिटिंग (प्रति पॉइंट)', en: 'Bathroom Fitting (per point)', unit: 'point', minL: 350, maxL: 700, minF: 850, maxF: 1600 },
   { id: 'p3', cat: 'plumber', icon: '🛢️', hi: 'पानी टंकी फिटिंग (500-1000L)', en: 'Water Tank Fitting', unit: 'tank', minL: 400, maxL: 800, minF: 900, maxF: 1500 },
-  // Carpenter
   { id: 'c1', cat: 'carpenter', icon: '🚪', hi: 'दरवाज़ा लॉक / कब्ज़ा रिपेयर', en: 'Door Lock / Hinge Repair', unit: 'door', minL: 150, maxL: 350, minF: 400, maxF: 900 },
   { id: 'c2', cat: 'carpenter', icon: '🪟', hi: 'खिड़की / प्लाईवुड फिटिंग', en: 'Window / Plywood Fitting', unit: 'sq ft', minL: 80, maxL: 160, minF: 250, maxF: 450 },
   { id: 'c3', cat: 'carpenter', icon: '🛏️', hi: 'अलमारी / बेड / टेबल मेकिंग', en: 'Almirah / Bed / Table Making', unit: 'sq ft', minL: 250, maxL: 500, minF: 900, maxF: 1800 },
-  // Mason
   { id: 'm1', cat: 'mason', icon: '🧱', hi: 'दीवार चुनाई (प्रति sq ft)', en: 'Brick Wall Work', unit: 'sq ft', minL: 22, maxL: 35, minF: 95, maxF: 145 },
   { id: 'm2', cat: 'mason', icon: '🪣', hi: 'प्लास्टर कार्य (प्रति sq ft)', en: 'Plaster Work', unit: 'sq ft', minL: 14, maxL: 24, minF: 35, maxF: 55 },
   { id: 'm3', cat: 'mason', icon: '🧰', hi: 'टाइल्स / मार्बल फिटिंग', en: 'Tiles / Marble Fitting', unit: 'sq ft', minL: 20, maxL: 38, minF: 75, maxF: 135 },
-  // Painter
   { id: 'pt1', cat: 'painter', icon: '🖌️', hi: 'वॉल पुट्टी (2 कोट)', en: 'Wall Putty (2 Coats)', unit: 'sq ft', minL: 6, maxL: 10, minF: 14, maxF: 22 },
   { id: 'pt2', cat: 'painter', icon: '🎨', hi: 'इंटीरियर इमल्शन पेंट (2 कोट)', en: 'Interior Emulsion Paint', unit: 'sq ft', minL: 7, maxL: 12, minF: 18, maxF: 30 },
   { id: 'pt3', cat: 'painter', icon: '🏡', hi: 'एक्सटीरियर वेदरप्रूफ पेंट', en: 'Exterior Weatherproof Paint', unit: 'sq ft', minL: 8, maxL: 14, minF: 22, maxF: 36 },
   { id: 'pt4', cat: 'painter', icon: '🚪', hi: 'दरवाज़ा / ग्रिल इनेमल पेंट', en: 'Door / Grill Enamel Paint', unit: 'sq ft', minL: 10, maxL: 16, minF: 25, maxF: 40 },
-  // Construction Material
   { id: 'cm1', cat: 'construction', icon: '🧱', hi: 'लाल ईंट (1st Class)', en: 'Red Clay Bricks', unit: '1000 pcs', price: 8500 },
   { id: 'cm2', cat: 'construction', icon: '🛍️', hi: 'सीमेंट (OPC / PPC 50kg)', en: 'Cement (50kg Bag)', unit: 'bag', price: 390 },
   { id: 'cm3', cat: 'construction', icon: '🔩', hi: 'सरिया TMT (8mm-16mm)', en: 'TMT Sariya Steel', unit: 'quintal', price: 6400 },
@@ -450,7 +444,6 @@ const DEFAULT_CATALOG = [
   { id: 'cm5', cat: 'construction', icon: '🪨', hi: 'गिट्टी (10mm / 20mm)', en: 'Aggregate (Gitti)', unit: '100 cft', price: 6800 },
   { id: 'cm6', cat: 'construction', icon: '🧵', hi: 'बाइंडिंग वायर (Binding Wire)', en: 'Binding Wire', unit: 'kg', price: 85 },
   { id: 'cm7', cat: 'construction', icon: '💧', hi: 'Dr. Fixit वॉटरप्रूफिंग (5L)', en: 'Waterproofing Chemical', unit: 'jar', price: 1150 },
-  // House Shop
   { id: 'hs1', cat: 'houseshop', icon: '🪣', hi: 'इंटीरियर पेंट बाल्टी (20L)', en: 'Interior Paint Bucket (20L)', unit: 'bucket', price: 3400 },
   { id: 'hs2', cat: 'houseshop', icon: '⬜', hi: 'फ्लोर टाइल्स (2×2 ft Box)', en: 'Floor Tiles Box', unit: 'box', price: 620 },
   { id: 'hs3', cat: 'houseshop', icon: '🚪', hi: 'फ्लश डोर (Flush Door)', en: 'Flush Door', unit: 'door', price: 2400 },
@@ -478,10 +471,9 @@ const DEFAULT_TEACHERS = [
   { id: 't3', name: 'Gautam Sir', subject: 'All Subjects (Class 1-8)', qual: 'Graduate / D.El.Ed', area: 'Mahuawa Kataharwa', phone: '9700011124', salary: 5500 }
 ];
 
-// State
 let lang = localStorage.getItem('ss_lang') || 'hi';
 let activeTab = 'electrician';
-let serviceMode = 'labour'; // 'labour' | 'full'
+let serviceMode = 'labour';
 let cart = {};
 let catalog = JSON.parse(localStorage.getItem('ss_catalog') || 'null') || DEFAULT_CATALOG;
 let workers = JSON.parse(localStorage.getItem('ss_workers') || 'null') || DEFAULT_WORKERS;
@@ -507,8 +499,9 @@ function toggleLang() {
 
 function applyLang() {
   const dict = {
-    joinWorker: lang === 'hi' ? 'मिस्त्री जुड़ें' : 'Join Worker',
-    workerPanel: lang === 'hi' ? 'वर्कर पैनल' : 'Worker Panel',
+    joinPartner: lang === 'hi' ? 'सेवा पार्टनर' : 'Service Partner',
+    partnerAlerts: lang === 'hi' ? 'पार्टनर अलर्ट' : 'Partner Alerts',
+    partnerRegTitle: lang === 'hi' ? '🤝 नया सदस्य / सेवा पार्टनर रजिस्ट्रेशन' : '🤝 Join New Member / Service Partner',
     adminBtn: 'Admin',
     bookNow: lang === 'hi' ? 'ऑर्डर / बुक करें' : 'Order / Book',
     checkoutTitle: lang === 'hi' ? 'डिजिटल पर्ची व बुकिंग' : 'Digital Parchi & Booking'
@@ -567,12 +560,12 @@ function renderAll() {
       </div>
     </div>`;
     nt.innerHTML = `<div class="notice">${lang==='hi'
-      ?'⚠️ यह अनुमानित डिजिटल रेट है। काम शुरू होने से पहले मिस्त्री के साथ OTP/रेट लॉक करें।'
-      :'⚠️ Approximate digital estimate. Final bill is locked with the worker before starting work.'}</div>`;
+      ?'⚠️ यह अनुमानित डिजिटल रेट है। काम शुरू होने से पहले सेवा पार्टनर के साथ OTP/रेट लॉक करें।'
+      :'⚠️ Approximate digital estimate. Final bill is locked with the service partner before starting work.'}</div>`;
 
     const verified = workers.filter(w => w.cat === activeTab && w.approved);
     if (verified.length) {
-      sp.innerHTML = `<div class="section-title"><span>✅ ${lang==='hi'?'वेरिफाइड लोकल वर्कर':'Verified Local Workers'} (${verified.length})</span></div>
+      sp.innerHTML = `<div class="section-title"><span>✅ ${lang==='hi'?'वेरिफाइड सेवा पार्टनर':'Verified Service Partners'} (${verified.length})</span></div>
       <div class="grid" style="margin-bottom:14px;">
         ${verified.map(w => `<div class="card">
           <div>
@@ -800,7 +793,7 @@ function submitOrder() {
   cart = {};
   closeModal('checkoutModal');
   renderAll();
-  alert(`✅ Order ${order.id} confirm ho gaya! Category ke workers ko notification bhej diya gaya hai.`);
+  alert(`✅ Order ${order.id} confirm ho gaya! Category ke service partners ko notification bhej diya gaya hai.`);
 }
 
 function shareWhatsApp() {
@@ -883,7 +876,7 @@ function renderWorkerPanel() {
   const wId = document.getElementById('activeWorkerSelect').value;
   const w = workers.find(x => x.id === wId);
   const box = document.getElementById('workerOrdersList');
-  if (!w) { box.innerHTML = '<p>No approved worker selected.</p>'; return; }
+  if (!w) { box.innerHTML = '<p>No approved service partner selected.</p>'; return; }
   const relevant = orders.filter(o => o.cats && o.cats.includes(w.cat));
   if (!relevant.length) {
     box.innerHTML = `<div class="summary-box">Abhi <strong>${w.cat}</strong> category mein koi naya order nahi hai.</div>`;
