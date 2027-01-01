@@ -162,7 +162,6 @@
 </head>
 <body>
 
-<!-- Top Customer Care Bar -->
 <div class="support-bar">
   <div class="support-inner">
     <span id="supportText">🎧 कस्टमर केयर / सहायता: सुबह 8:00 – रात 9:00</span>
@@ -185,8 +184,10 @@
     <div class="header-actions" id="headerActions"></div>
   </div>
 </header>
-
 <div class="role-bar" id="roleBar"></div>
+<div style="display:none;text-align:center;padding:4px 10px;background:#f1f5f9;border-bottom:1px solid var(--border);font-size:11px;font-weight:700;" id="cloudSyncBar">
+  <span id="cloudSyncStatus"></span>
+</div>
 <main id="mainContent"></main>
 <div class="toast" id="toastBox"></div>
 
@@ -316,7 +317,7 @@
   </div>
 </div>
 
-<!-- Room Owner Registration Modal (Name, Mobile, Gmail, Optional ID, PIN) -->
+<!-- Room Owner Registration Modal -->
 <div class="modal-bg" id="ownerRegModal">
   <div class="modal" style="max-width:460px;">
     <div class="modal-head"><h2>🏠 Join Room Owner</h2><button class="btn btn-sm" onclick="closeModal('ownerRegModal')">✕</button></div>
@@ -362,7 +363,7 @@
   </div>
 </div>
 
-<!-- Unified Seva Partner Hub Modal (Category Picker -> Login / Register) -->
+<!-- Unified Seva Partner Hub Modal -->
 <div class="modal-bg" id="partnerHubModal">
   <div class="modal" style="max-width:560px;">
     <div class="modal-head">
@@ -653,6 +654,7 @@ function renderSupportBar() {
 
 function openMediaModal(title, html) { document.getElementById('mediaModalTitle').textContent = title; document.getElementById('mediaModalBody').innerHTML = html; document.getElementById('mediaModal').classList.add('open'); }
 function viewPhoto(src, title) { openMediaModal('📷 ' + title, `<img src="${src}" style="max-width:100%;max-height:70vh;border-radius:10px;">`); }
+
 function openPartnerHub() {
   hubSelectedCat = null;
   document.getElementById('hubActionBox').style.display = 'none';
@@ -781,11 +783,11 @@ function renderCustomerView(container) {
       <input value="${nearSearch}" oninput="nearSearch=this.value;renderApp();" placeholder="🔍 PIN / City / District" style="max-width:240px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;">
     </div>`;
     html += `<div class="section-title"><span>✅ Verified ${tab.en} Partners (${list.length})</span></div><div class="grid" style="margin-bottom:14px;">${list.map(w => {
-      const wa = `https://wa.me/91${w.phone}?text=${encodeURIComponent(`Namaste ${w.name} ji, SevaSetu par ${w.cat} kaam ke rate aur bargaining ke baare mein baat karni hai.`)}`;
+      const wa = `https://wa.me/91${w.phone}?text=${encodeURIComponent(`Namaste ${w.name} ji, SevaSetu par ${w.cat} kaam ke baare mein baat karni hai.`)}`;
       return `<div class="card"><div>
         <div class="card-top"><div class="avatar">${w.name[0]}</div><div><h3>${w.name} <span class="pill pill-green">Verified</span></h3><p class="sub">📍 ${w.area}, ${w.district || ''} (${w.pincode || ''})</p><span class="pill pill-blue">Pay: ${w.payCycle||'Daily'}</span></div></div>
         ${(w.serviceRates||[]).length ? `<div class="rate-list">${w.serviceRates.map(sr=>`<div class="rate-chip"><span>${sr.work}</span><strong>₹${sr.rate}/${sr.unit}</strong></div>`).join('')}</div>` : ''}
-      </div><div style="display:flex;gap:6px;margin-top:8px;"><a class="btn btn-sm" href="tel:${w.phone}">📞 Call</a><a class="btn btn-sm btn-primary" target="_blank" href="${wa}">💬 WhatsApp मोल-भाव</a></div></div>`;
+      </div><div style="display:flex;gap:6px;margin-top:8px;"><a class="btn btn-sm" href="tel:${w.phone}">📞 Call</a><a class="btn btn-sm btn-primary" target="_blank" href="${wa}">💬 WhatsApp</a></div></div>`;
     }).join('') || '<div class="summary-box">No partner matches.</div>'}</div>`;
   }
 
@@ -1135,6 +1137,7 @@ function registerCustomer() {
   saveAll(); saveSession(); closeModal('customerRegModal');
   showToast(`✅ Welcome ${name}!`); renderApp();
 }
+
 function registerPartner() { const name=wName.value.trim(), phone=wPhone.value.trim(), email=wEmail.value.trim(); if(!name||!phone)return showToast('Required'); workers.unshift({id:'w'+Date.now(),name,phone,email,pin:wPin.value||'1234',cat:wCat.value,state:wState.value,district:wDistrict.value,pincode:wPincode.value,area:wArea.value,expense:+wExpense.value||0,avatar:wAvatarUrl.value,workPhotos:[],serviceRates:[],approved:false}); pushNotif('admin','🤝 New Partner',`${name} (${phone})`); saveAll(); closeModal('partnerRegModal'); showToast('Submitted!'); }
 
 function registerTeacher() {
@@ -1248,6 +1251,89 @@ function renderAdminBody() {
 }
 
 renderApp();
+</script>
+
+<!-- Firebase Real-Time Cloud Sync (Background) -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+  import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+  import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+  let db = null, auth = null, cloudUser = null, stateDocRef = null, isApplyingRemote = false;
+
+  async function initCloudSync() {
+    try {
+      const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+      const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+      if (!firebaseConfig) return;
+
+      const app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app);
+
+      if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+        cloudUser = (await signInWithCustomToken(auth, __initial_auth_token)).user;
+      } else {
+        cloudUser = (await signInAnonymously(auth)).user;
+      }
+      if (!cloudUser) return;
+
+      stateDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'sevasetu_state', 'main');
+
+      onSnapshot(stateDocRef, (snap) => {
+        if (snap.exists()) {
+          const d = snap.data();
+          isApplyingRemote = true;
+          try {
+            if (d.TABS) TABS = JSON.parse(d.TABS);
+            if (d.supportInfo) supportInfo = JSON.parse(d.supportInfo);
+            if (d.catalog) catalog = JSON.parse(d.catalog);
+            if (d.workers) workers = JSON.parse(d.workers);
+            if (d.teachers) teachers = JSON.parse(d.teachers);
+            if (d.sellers) sellers = JSON.parse(d.sellers);
+            if (d.owners) owners = JSON.parse(d.owners);
+            if (d.customers) customers = JSON.parse(d.customers);
+            if (d.rooms) rooms = JSON.parse(d.rooms);
+            if (d.orders) orders = JSON.parse(d.orders);
+            if (d.notifs) notifs = JSON.parse(d.notifs);
+            if (typeof renderApp === 'function') renderApp();
+          } catch (e) { console.error(e); }
+          isApplyingRemote = false;
+        } else {
+          pushCloudState();
+        }
+      }, (err) => console.error('Cloud snapshot error:', err));
+
+      const origSaveAll = window.saveAll;
+      window.saveAll = function () {
+        if (typeof origSaveAll === 'function') origSaveAll();
+        if (!isApplyingRemote) pushCloudState();
+      };
+    } catch (err) { console.error('Cloud init failed:', err); }
+  }
+
+  async function pushCloudState() {
+    if (!cloudUser || !stateDocRef) return;
+    try {
+      await setDoc(stateDocRef, {
+        TABS: JSON.stringify(TABS),
+        supportInfo: JSON.stringify(supportInfo),
+        catalog: JSON.stringify(catalog),
+        workers: JSON.stringify(workers),
+        teachers: JSON.stringify(teachers),
+        sellers: JSON.stringify(sellers),
+        owners: JSON.stringify(owners),
+        customers: JSON.stringify(customers),
+        rooms: JSON.stringify(rooms),
+        orders: JSON.stringify(orders),
+        notifs: JSON.stringify(notifs),
+        updatedAt: Date.now(),
+        updatedBy: cloudUser.uid
+      });
+    } catch (err) { console.error('Cloud save error:', err); }
+  }
+
+  initCloudSync();
 </script>
 </body>
 </html>
