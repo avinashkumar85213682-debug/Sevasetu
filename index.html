@@ -50,14 +50,8 @@
   .btn-purple { background: var(--purple); color: #fff; border-color: var(--purple); }
   .btn-sm { padding: 5px 9px; font-size: 11px; }
 
-  .badge-dot {
-    background: var(--danger); color: #fff; font-size: 10px; font-weight: 700;
-    padding: 1px 6px; border-radius: 99px; margin-left: 2px;
-  }
-  .sync-pill {
-    font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 99px;
-    background: #e2e8f0; color: #334155;
-  }
+  .badge-dot { background: var(--danger); color: #fff; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px; margin-left: 2px; }
+  .sync-pill { font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 99px; background: #e2e8f0; color: #334155; }
   .sync-pill.live { background: #d1fae5; color: #065f46; }
 
   main { max-width: 1120px; margin: 16px auto; padding: 0 14px; }
@@ -70,10 +64,7 @@
   .tab-card.active { border-color: var(--primary); background: var(--primary-light); box-shadow: 0 2px 8px rgba(5,150,105,0.12); }
   .tab-card .icon { font-size: 22px; display: block; margin-bottom: 3px; }
   .tab-card .label { font-size: 11px; font-weight: 700; color: var(--text); }
-  .tab-count {
-    position: absolute; top: 5px; right: 5px; background: var(--amber); color: #fff;
-    font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 99px;
-  }
+  .tab-count { position: absolute; top: 5px; right: 5px; background: var(--amber); color: #fff; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 99px; }
 
   .toolbar {
     display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
@@ -91,6 +82,8 @@
     padding: 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
   }
   .card-media { width: 100%; height: 145px; object-fit: cover; border-radius: 8px; margin-bottom: 8px; border: 1px solid var(--border); background: #f1f5f9; }
+  .work-strip { display: flex; gap: 5px; overflow-x: auto; margin: 6px 0; }
+  .work-thumb { width: 52px; height: 42px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); cursor: pointer; flex-shrink: 0; }
   .card-top { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
   .item-icon { width: 38px; height: 38px; border-radius: 10px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
   .card h3 { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
@@ -108,6 +101,7 @@
   .pill-amber { background: #fef3c7; color: #92400e; }
   .pill-blue { background: #dbeafe; color: #1e40af; }
   .pill-purple { background: #ede9fe; color: #5b21b6; }
+  .pill-red { background: #fee2e2; color: #991b1b; }
 
   .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 45; background: var(--card); border-top: 1px solid var(--border); box-shadow: 0 -4px 16px rgba(15,23,42,0.08); padding: 10px 16px; }
   .bottom-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -124,8 +118,6 @@
   .form-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #334155; }
   .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; background: #fff; color: var(--text); }
   .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .check-row { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; }
-  .check-row label { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; cursor: pointer; }
   .summary-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin: 12px 0; font-size: 13px; }
   .summary-line { display: flex; justify-content: space-between; margin: 4px 0; }
   .inline-form { background: var(--card); border: 1.5px dashed var(--primary); border-radius: 12px; padding: 14px; margin-bottom: 14px; display: none; }
@@ -136,8 +128,6 @@
   th { background: #f8fafc; font-weight: 700; color: #334155; }
   .admin-tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
   .table-wrap { overflow-x: auto; }
-  .rate-input { width: 65px; padding: 4px 6px; border: 1px solid var(--border); border-radius: 6px; font-size: 12px; }
-  .media-input { width: 120px; padding: 4px 6px; border: 1px solid var(--border); border-radius: 6px; font-size: 11px; margin-bottom: 3px; }
   .thumb-mini { width: 42px; height: 32px; object-fit: cover; border-radius: 5px; border: 1px solid var(--border); }
 
   @media (max-width: 600px) {
@@ -160,10 +150,11 @@
     <div class="header-actions">
       <span class="sync-pill" id="syncStatus">Offline Cache</span>
       <button class="btn" id="langToggle" onclick="toggleLang()">Switch to EN</button>
-      <button class="btn btn-primary" onclick="openPartnerRegModal()">🤝 <span>Add a New Service Partner</span></button>
-      <button class="btn btn-purple" onclick="openTeacherRegModal()">👨‍🏫 <span>Add a New Teacher</span></button>
-      <button class="btn btn-blue" onclick="openWorkerPanel()">🔔 <span>Partner Alerts</span> <span class="badge-dot" id="workerAlertBadge" style="display:none;">0</span></button>
-      <button class="btn" onclick="openAdminModal()">🔒 <span>Admin</span></button>
+      <button class="btn btn-primary" onclick="openPartnerRegModal()">🤝 Add a New Service Partner</button>
+      <button class="btn btn-purple" onclick="openTeacherRegModal()">👨‍🏫 Add a New Teacher</button>
+      <button class="btn btn-amber" onclick="openMyOrdersModal()">💳 My Orders / Payment</button>
+      <button class="btn btn-blue" onclick="openWorkerPanel()">🔔 Partner Alerts <span class="badge-dot" id="workerAlertBadge" style="display:none;">0</span></button>
+      <button class="btn" onclick="openAdminModal()">🔒 Admin</button>
     </div>
   </div>
 </header>
@@ -185,18 +176,23 @@
     </div>
     <div style="display:flex; gap:8px;">
       <button class="btn" onclick="clearCart()">✕ Clear</button>
-      <button class="btn btn-primary" onclick="openCheckout()">📋 <span>ऑर्डर / बुक करें</span> (<span id="cartCount">0</span>)</button>
+      <button class="btn btn-primary" onclick="openCheckout()">📋 ऑर्डर / बुक करें (<span id="cartCount">0</span>)</button>
     </div>
+  </div>
+</div>
+
+<!-- Image Preview Modal -->
+<div class="modal-bg" id="imgModal" onclick="closeModal('imgModal')">
+  <div class="modal" style="max-width:520px; text-align:center;" onclick="event.stopPropagation()">
+    <div class="modal-head"><h2>📷 Work Photo</h2><button class="btn btn-sm" onclick="closeModal('imgModal')">✕</button></div>
+    <img id="imgModalPic" src="" style="max-width:100%; max-height:70vh; border-radius:10px;">
   </div>
 </div>
 
 <!-- Video Modal -->
 <div class="modal-bg" id="videoModal">
   <div class="modal">
-    <div class="modal-head">
-      <h2 id="videoModalTitle">▶️ Video</h2>
-      <button class="btn btn-sm" onclick="closeVideoModal()">✕</button>
-    </div>
+    <div class="modal-head"><h2 id="videoModalTitle">▶️ Video</h2><button class="btn btn-sm" onclick="closeVideoModal()">✕</button></div>
     <div id="videoModalBody"></div>
   </div>
 </div>
@@ -204,10 +200,7 @@
 <!-- Checkout Modal -->
 <div class="modal-bg" id="checkoutModal">
   <div class="modal">
-    <div class="modal-head">
-      <h2>डिजिटल पर्ची व बुकिंग / Digital Parchi</h2>
-      <button class="btn btn-sm" onclick="closeModal('checkoutModal')">✕</button>
-    </div>
+    <div class="modal-head"><h2>डिजिटल पर्ची व बुकिंग / Digital Parchi</h2><button class="btn btn-sm" onclick="closeModal('checkoutModal')">✕</button></div>
     <div id="checkoutItems" class="summary-box"></div>
     <div class="form-row">
       <div class="form-group"><label>आपका नाम / Name *</label><input id="cName" placeholder="e.g. Ramesh Kumar"></div>
@@ -227,8 +220,9 @@
       <div class="form-group"><label>पेमेंट तरीका / Payment Mode</label>
         <select id="cPay">
           <option value="Rate Lock OTP + COD/UPI">Rate Lock OTP + Cash/UPI</option>
-          <option value="40-40-20 Milestone">40-40-20 Milestone</option>
-          <option value="25% Token Advance">25% Token Advance</option>
+          <option value="Daily">Daily Payment</option>
+          <option value="Weekly">Weekly Payment</option>
+          <option value="Monthly">Monthly Payment</option>
         </select>
       </div>
     </div>
@@ -241,16 +235,13 @@
   </div>
 </div>
 
-<!-- Service Partner Registration Modal -->
+<!-- Service Partner Registration Modal (with Rate, Unit, Pay Cycle & Work Photos) -->
 <div class="modal-bg" id="partnerRegModal">
   <div class="modal">
-    <div class="modal-head">
-      <h2>🤝 Add a New Service Partner</h2>
-      <button class="btn btn-sm" onclick="closeModal('partnerRegModal')">✕</button>
-    </div>
+    <div class="modal-head"><h2>🤝 Add a New Service Partner</h2><button class="btn btn-sm" onclick="closeModal('partnerRegModal')">✕</button></div>
     <div class="form-row">
-      <div class="form-group"><label>नाम / Full Name *</label><input id="wName"></div>
-      <div class="form-group"><label>मोबाइल नंबर / Mobile *</label><input id="wPhone" type="tel"></div>
+      <div class="form-group"><label>नाम / Full Name *</label><input id="wName" placeholder="e.g. Suresh Mistri"></div>
+      <div class="form-group"><label>मोबाइल नंबर / Mobile *</label><input id="wPhone" type="tel" placeholder="10 digit number"></div>
     </div>
     <div class="form-row">
       <div class="form-group"><label>Trade Category *</label>
@@ -273,66 +264,81 @@
       </div>
     </div>
     <div class="form-row">
-      <div class="form-group"><label>Experience (yrs)</label><input id="wExp" type="number" value="3"></div>
-      <div class="form-group"><label>Visiting Fee (₹)</label><input id="wFee" type="number" value="100"></div>
+      <div class="form-group"><label>आपका काम का रेट (₹) *</label><input id="wRate" type="number" min="0" value="180"></div>
+      <div class="form-group"><label>रेट यूनिट / Rate Unit *</label>
+        <select id="wUnit">
+          <option value="point">Per Point (वायरिंग / फिटिंग)</option>
+          <option value="sq ft">Per sq ft (पेंटिंग / प्लास्टर / टाइल्स)</option>
+          <option value="day">Per Day (राजमिस्त्री / दिहाड़ी)</option>
+          <option value="job">Per Job (रिपेयर / छोटा काम)</option>
+          <option value="room">Per Room</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>पैसा कब चाहिए? / Payment Cycle</label>
+        <select id="wPayCycle">
+          <option value="Daily">Daily (रोज़ाना)</option>
+          <option value="Weekly">Weekly (हफ़्ते में एक बार)</option>
+          <option value="Monthly">Monthly (महीने में एक बार)</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Experience (yrs)</label><input id="wExp" type="number" value="4"></div>
+    </div>
+    <div class="form-group">
+      <label>📷 अपने किए हुए काम की फोटो (URLs comma-separated या Upload)</label>
+      <input id="wPhotoUrls" placeholder="https://.../work1.jpg, https://.../work2.jpg" style="margin-bottom:5px;">
+      <input type="file" accept="image/*" multiple onchange="handlePartnerPhotos(this)">
+      <div id="wPhotoPreview" class="work-strip"></div>
     </div>
     <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="registerPartner()">✅ Submit Partner Registration</button>
+    <p style="font-size:11px; color:var(--muted); margin-top:8px;">* Admin अनुमोदन (Approve) के बाद आपका रेट और काम की फोटो ग्राहकों को दिखेगी।</p>
   </div>
 </div>
 
 <!-- Separate Teacher Registration Modal (with Photo) -->
 <div class="modal-bg" id="teacherRegModal">
   <div class="modal">
-    <div class="modal-head">
-      <h2>👨‍🏫 नया शिक्षक रजिस्ट्रेशन / Add a New Teacher</h2>
-      <button class="btn btn-sm" onclick="closeModal('teacherRegModal')">✕</button>
-    </div>
+    <div class="modal-head"><h2>👨‍🏫 नया शिक्षक रजिस्ट्रेशन / Add a New Teacher</h2><button class="btn btn-sm" onclick="closeModal('teacherRegModal')">✕</button></div>
     <div class="form-row">
       <div class="form-group"><label>शिक्षक का नाम / Teacher Name *</label><input id="trName" placeholder="e.g. Arvind Kumar"></div>
       <div class="form-group"><label>मोबाइल नंबर / Mobile *</label><input id="trPhone" type="tel" placeholder="10 digit number"></div>
     </div>
     <div class="form-row">
-      <div class="form-group"><label>विषय व कक्षा / Subjects & Classes *</label><input id="trSub" placeholder="e.g. Math & Science (6th-10th)"></div>
-      <div class="form-group"><label>योग्यता / Qualification *</label><input id="trQual" placeholder="e.g. B.Sc / B.Ed / M.A."></div>
+      <div class="form-group"><label>विषय व कक्षा *</label><input id="trSub" placeholder="e.g. Math & Science (6th-10th)"></div>
+      <div class="form-group"><label>योग्यता *</label><input id="trQual" placeholder="e.g. B.Sc / B.Ed"></div>
     </div>
     <div class="form-row">
-      <div class="form-group"><label>गाँव / क्षेत्र / Area *</label>
-        <select id="trArea">
-          <option value="Harnatand">Harnatand (हरनाटांड)</option>
-          <option value="Mahuawa Kataharwa">Mahuawa Kataharwa (महुअवा कटहरवा)</option>
-          <option value="Kataiya">Kataiya (कटैया)</option>
-          <option value="Sidhaw">Sidhaw (सिधाव)</option>
-          <option value="Bagaha">Bagaha (बगहा)</option>
-        </select>
+      <div class="form-group"><label>Area *</label>
+        <select id="trArea"><option value="Harnatand">Harnatand</option><option value="Mahuawa Kataharwa">Mahuawa Kataharwa</option><option value="Kataiya">Kataiya</option><option value="Sidhaw">Sidhaw</option><option value="Bagaha">Bagaha</option></select>
       </div>
-      <div class="form-group"><label>अनुभव (साल) / Experience</label><input id="trExp" type="number" value="2"></div>
-    </div>
-    <div class="form-row">
-      <div class="form-group"><label>अपेक्षित वेतन (₹/माह)</label><input id="trSal" type="number" value="7000"></div>
-      <div class="form-group"><label>उपलब्धता / Mode</label>
-        <select id="trMode">
-          <option value="School & Coaching">School & Coaching</option>
-          <option value="Home Tuition">Home Tuition</option>
-          <option value="Hostel Warden / Tutor">Hostel Warden / Tutor</option>
-        </select>
-      </div>
+      <div class="form-group"><label>Expected Salary (₹/mo)</label><input id="trSal" type="number" value="7000"></div>
     </div>
     <div class="form-group">
-      <label>📷 शिक्षक की फोटो / Teacher Photo (URL या Upload)</label>
-      <input id="trImgUrl" placeholder="https://... (recommended for Firebase)" style="margin-bottom:5px;">
-      <input id="trImgFile" type="file" accept="image/*" onchange="handleTeacherImgFile(this)">
+      <label>📷 शिक्षक की फोटो (URL या Upload)</label>
+      <input id="trImgUrl" placeholder="https://..." style="margin-bottom:5px;">
+      <input type="file" accept="image/*" onchange="handleTeacherImgFile(this)">
       <div id="trImgPreview" style="margin-top:6px;"></div>
     </div>
     <button class="btn btn-purple" style="width:100%; justify-content:center;" onclick="registerTeacher()">✅ Submit Teacher Registration</button>
-    <p style="font-size:11px; color:var(--muted); margin-top:8px;">* Admin अनुमोदन (Approve) के बाद प्रोफ़ाइल Teachers टैब में दिखेगी।</p>
   </div>
 </div>
 
-<!-- Partner Alerts Modal -->
+<!-- Customer My Orders / Payment Submit Modal -->
+<div class="modal-bg" id="myOrdersModal">
+  <div class="modal modal-lg">
+    <div class="modal-head"><h2>💳 My Orders & Payment Status (Full / Due)</h2><button class="btn btn-sm" onclick="closeModal('myOrdersModal')">✕</button></div>
+    <div id="myOrdersList"></div>
+  </div>
+</div>
+
+<!-- Partner Alerts & Profile Update Modal -->
 <div class="modal-bg" id="workerPanelModal">
   <div class="modal modal-lg">
-    <div class="modal-head"><h2>🔔 Partner Alerts</h2><button class="btn btn-sm" onclick="closeModal('workerPanelModal')">✕</button></div>
-    <div class="form-group"><label>Select Partner</label><select id="activeWorkerSelect" onchange="renderWorkerPanel()"></select></div>
+    <div class="modal-head"><h2>🔔 Partner Alerts & My Rate / Work Photos</h2><button class="btn btn-sm" onclick="closeModal('workerPanelModal')">✕</button></div>
+    <div class="form-group"><label>अपना प्रोफ़ाइल चुनें / Select Partner</label><select id="activeWorkerSelect" onchange="renderWorkerPanel()"></select></div>
+    <div id="partnerProfileEditor" class="summary-box"></div>
+    <h3 style="font-size:14px; margin:10px 0 8px;">📦 Category Booking Alerts</h3>
     <div id="workerOrdersList"></div>
   </div>
 </div>
@@ -347,7 +353,7 @@
     </div>
     <div id="adminContent" style="display:none;">
       <div class="admin-tabs">
-        <button class="btn btn-primary" id="adTabOrders" onclick="switchAdminTab('orders')">📦 Orders</button>
+        <button class="btn btn-primary" id="adTabOrders" onclick="switchAdminTab('orders')">📦 Orders & Payments</button>
         <button class="btn" id="adTabWorkers" onclick="switchAdminTab('workers')">🤝 Service Partners</button>
         <button class="btn" id="adTabTeachers" onclick="switchAdminTab('teachers')">👨‍🏫 Teachers</button>
         <button class="btn" id="adTabRates" onclick="switchAdminTab('rates')">💰 Rates / Products & Media</button>
@@ -358,17 +364,7 @@
 </div>
 
 <script>
-// Replace with your Firebase Realtime Database project keys to enable live cross-device sync
-const FIREBASE_CONFIG = {
-  apiKey: "",
-  databaseURL: ""
-};
-
-const DEFAULT_COORDS = {
-  "Harnatand": [27.3265, 83.9912], "Mahuawa Kataharwa": [27.3350, 84.0020],
-  "Kataiya": [27.3401, 83.9810], "Sidhaw": [27.3112, 83.9720],
-  "Bagaha": [27.0985, 84.0902], "Other": [27.3300, 83.9950]
-};
+const FIREBASE_CONFIG = { apiKey: "", databaseURL: "" };
 
 const TABS = [
   { id: 'electrician', icon: '⚡', hi: 'इलेक्ट्रीशियन', en: 'Electrician', type: 'service' },
@@ -384,13 +380,19 @@ const TABS = [
 
 const DEFAULT_CATALOG = [
   { id: 'e1', cat: 'electrician', icon: '💡', hi: 'स्विच / सॉकेट / फैन रिपेयर', en: 'Switch / Socket / Fan Repair', unit: 'job', minL: 100, maxL: 250, minF: 200, maxF: 450, img: '', video: '' },
+  { id: 'e2', cat: 'electrician', icon: '🔌', hi: 'रूम वायरिंग (प्रति पॉइंट)', en: 'Room Wiring (per point)', unit: 'point', minL: 150, maxL: 300, minF: 450, maxF: 850, img: '', video: '' },
+  { id: 'p1', cat: 'plumber', icon: '🚰', hi: 'नल / लीकेज रिपेयर', en: 'Tap / Leakage Fix', unit: 'job', minL: 120, maxL: 300, minF: 350, maxF: 750, img: '', video: '' },
+  { id: 'm1', cat: 'mason', icon: '🧱', hi: 'दीवार चुनाई (प्रति दिन / sq ft)', en: 'Brick Wall Work', unit: 'sq ft', minL: 22, maxL: 35, minF: 95, maxF: 145, img: '', video: '' },
+  { id: 'pt1', cat: 'painter', icon: '🎨', hi: 'इंटीरियर इमल्शन पेंट', en: 'Interior Emulsion Paint', unit: 'sq ft', minL: 7, maxL: 12, minF: 18, maxF: 30, img: '', video: '' },
   { id: 'cm2', cat: 'construction', icon: '🛍️', hi: 'सीमेंट (50kg Bag)', en: 'Cement (50kg Bag)', unit: 'bag', price: 390, img: '', video: '' },
   { id: 'hs1', cat: 'houseshop', icon: '🪣', hi: 'इंटीरियर पेंट बाल्टी (20L)', en: 'Interior Paint Bucket (20L)', unit: 'bucket', price: 3400, img: '', video: '' },
   { id: 'hs4', cat: 'houseshop', icon: '🛢️', hi: 'वॉटर टैंक (1000L)', en: 'Water Tank 1000L', unit: 'tank', price: 5800, img: '', video: '' }
 ];
 
 const DEFAULT_WORKERS = [
-  { id: 'w1', name: 'Raju Sharma', phone: '9876543210', cat: 'electrician', area: 'Harnatand', exp: 6, fee: 100, approved: true }
+  { id: 'w1', name: 'Raju Sharma', phone: '9876543210', cat: 'electrician', area: 'Harnatand', exp: 6, rate: 180, unit: 'point', payCycle: 'Weekly', workPhotos: [], approved: true },
+  { id: 'w2', name: 'Sunil Mason', phone: '9876543214', cat: 'mason', area: 'Kataiya', exp: 10, rate: 650, unit: 'day', payCycle: 'Daily', workPhotos: [], approved: true },
+  { id: 'w3', name: 'Dinesh Painter', phone: '9876543213', cat: 'painter', area: 'Sidhaw', exp: 5, rate: 12, unit: 'sq ft', payCycle: 'Monthly', workPhotos: [], approved: true }
 ];
 
 const DEFAULT_RENTALS = [
@@ -398,7 +400,7 @@ const DEFAULT_RENTALS = [
 ];
 
 const DEFAULT_TEACHERS = [
-  { id: 't1', name: 'Amit Sir', subject: 'Math & Science (9th-12th)', qual: 'B.Sc / B.Ed', area: 'Harnatand', exp: 6, mode: 'School & Coaching', phone: '9700011122', salary: 8000, img: '', approved: true }
+  { id: 't1', name: 'Amit Sir', subject: 'Math & Science (9th-12th)', qual: 'B.Sc / B.Ed', area: 'Harnatand', phone: '9700011122', salary: 8000, img: '', approved: true }
 ];
 
 let lang = localStorage.getItem('ss_lang') || 'hi';
@@ -413,40 +415,30 @@ let orders = JSON.parse(localStorage.getItem('ss_orders') || '[]');
 let adminTab = 'orders';
 let tempNewImgBase64 = '';
 let tempTeacherImgBase64 = '';
+let tempPartnerPhotos = [];
 
 function safeSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { alert('Local storage full! Use URLs for photos.'); } }
 function saveAll(skipCloud = false) {
-  safeSet('ss_catalog', catalog);
-  safeSet('ss_workers', workers);
-  safeSet('ss_rentals', rentals);
-  safeSet('ss_teachers', teachers);
-  safeSet('ss_orders', orders);
+  safeSet('ss_catalog', catalog); safeSet('ss_workers', workers);
+  safeSet('ss_rentals', rentals); safeSet('ss_teachers', teachers); safeSet('ss_orders', orders);
   if (!skipCloud && FIREBASE_CONFIG.databaseURL) {
     const base = FIREBASE_CONFIG.databaseURL.replace(/\/$/, '');
-    fetch(`${base}/sevasetu.json`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ catalog, workers, rentals, teachers, orders, updatedAt: Date.now() })
-    }).catch(() => {});
+    fetch(`${base}/sevasetu.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ catalog, workers, rentals, teachers, orders, updatedAt: Date.now() }) }).catch(() => {});
   }
 }
 
 async function pullCloudOnce() {
   if (!FIREBASE_CONFIG.databaseURL) return;
-  const base = FIREBASE_CONFIG.databaseURL.replace(/\/$/, '');
   try {
-    const res = await fetch(`${base}/sevasetu.json`);
-    const data = await res.json();
-    if (!data) return;
+    const res = await fetch(`${FIREBASE_CONFIG.databaseURL.replace(/\/$/, '')}/sevasetu.json`);
+    const data = await res.json(); if (!data) return;
     if (Array.isArray(data.catalog)) catalog = data.catalog;
     if (Array.isArray(data.workers)) workers = data.workers;
     if (Array.isArray(data.rentals)) rentals = data.rentals;
     if (Array.isArray(data.teachers)) teachers = data.teachers;
     if (Array.isArray(data.orders)) orders = data.orders;
     saveAll(true);
-    const pill = document.getElementById('syncStatus');
-    pill.textContent = 'Firebase Live';
-    pill.classList.add('live');
+    const pill = document.getElementById('syncStatus'); pill.textContent = 'Firebase Live'; pill.classList.add('live');
     renderAll();
   } catch (_) {}
 }
@@ -454,6 +446,7 @@ async function pullCloudOnce() {
 function toggleLang() { lang = lang === 'hi' ? 'en' : 'hi'; localStorage.setItem('ss_lang', lang); document.getElementById('langToggle').textContent = lang === 'hi' ? 'Switch to EN' : 'हिंदी में देखें'; renderAll(); }
 function switchTab(id) { activeTab = id; renderAll(); }
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function openImgModal(src) { document.getElementById('imgModalPic').src = src; document.getElementById('imgModal').classList.add('open'); }
 function openVideoModal(title, url) {
   document.getElementById('videoModalTitle').textContent = '▶️ ' + title;
   const m = (url || '').match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/);
@@ -464,41 +457,38 @@ function openVideoModal(title, url) {
 }
 function closeVideoModal() { document.getElementById('videoModalBody').innerHTML = ''; closeModal('videoModal'); }
 
-function handleTeacherImgFile(input) {
-  const f = input.files[0]; if (!f) return;
-  const r = new FileReader();
-  r.onload = e => { tempTeacherImgBase64 = e.target.result; document.getElementById('trImgPreview').innerHTML = `<img src="${tempTeacherImgBase64}" class="thumb-mini" style="width:68px;height:52px;">`; };
-  r.readAsDataURL(f);
+function handlePartnerPhotos(inp) {
+  Array.from(inp.files || []).forEach(file => {
+    const r = new FileReader();
+    r.onload = e => { tempPartnerPhotos.push(e.target.result); document.getElementById('wPhotoPreview').innerHTML = tempPartnerPhotos.map(s => `<img src="${s}" class="work-thumb">`).join(''); };
+    r.readAsDataURL(file);
+  });
 }
-function openTeacherRegModal() { tempTeacherImgBase64 = ''; document.getElementById('trImgPreview').innerHTML = ''; document.getElementById('teacherRegModal').classList.add('open'); }
-function registerTeacher() {
-  const name = document.getElementById('trName').value.trim();
-  const phone = document.getElementById('trPhone').value.trim();
-  const subject = document.getElementById('trSub').value.trim();
-  const qual = document.getElementById('trQual').value.trim() || 'Graduate';
-  const area = document.getElementById('trArea').value;
-  const exp = Number(document.getElementById('trExp').value) || 1;
-  const salary = Number(document.getElementById('trSal').value) || 5000;
-  const mode = document.getElementById('trMode').value;
-  const img = tempTeacherImgBase64 || document.getElementById('trImgUrl').value.trim();
-  if (!name || !phone || !subject) return alert('Name, Mobile aur Subject zaroori hai!');
-  teachers.unshift({ id: 't' + Date.now(), name, phone, subject, qual, area, exp, salary, mode, img, approved: false });
-  saveAll(); closeModal('teacherRegModal');
-  alert('✅ Teacher registration submit ho gaya! Admin approval ke baad profile Teachers tab mein dikhegi.');
-}
-
-function openPartnerRegModal() { document.getElementById('partnerRegModal').classList.add('open'); }
+function openPartnerRegModal() { tempPartnerPhotos = []; document.getElementById('wPhotoPreview').innerHTML = ''; document.getElementById('partnerRegModal').classList.add('open'); }
 function registerPartner() {
-  const name = document.getElementById('wName').value.trim();
-  const phone = document.getElementById('wPhone').value.trim();
+  const name = document.getElementById('wName').value.trim(), phone = document.getElementById('wPhone').value.trim();
   if (!name || !phone) return alert('Naam aur Mobile zaroori hai!');
-  workers.unshift({ id: 'w' + Date.now(), name, phone, cat: document.getElementById('wCat').value, area: document.getElementById('wArea').value, exp: Number(document.getElementById('wExp').value)||1, fee: Number(document.getElementById('wFee').value)||100, approved: false });
+  const urlPhotos = (document.getElementById('wPhotoUrls').value || '').split(',').map(x => x.trim()).filter(Boolean);
+  workers.unshift({
+    id: 'w' + Date.now(), name, phone,
+    cat: document.getElementById('wCat').value, area: document.getElementById('wArea').value,
+    rate: Number(document.getElementById('wRate').value) || 0, unit: document.getElementById('wUnit').value,
+    payCycle: document.getElementById('wPayCycle').value, exp: Number(document.getElementById('wExp').value) || 1,
+    workPhotos: Array.from(new Set([...tempPartnerPhotos, ...urlPhotos])), approved: false
+  });
   saveAll(); closeModal('partnerRegModal'); alert('✅ Service Partner registration submit ho gaya!');
 }
 
-function renderTabs() {
-  document.getElementById('tabsContainer').innerHTML = TABS.map(t => `<div class="tab-card ${activeTab===t.id?'active':''}" onclick="switchTab('${t.id}')"><span class="icon">${t.icon}</span><span class="label">${lang==='hi'?t.hi:t.en}</span></div>`).join('');
+function handleTeacherImgFile(inp) { const f = inp.files[0]; if (!f) return; const r = new FileReader(); r.onload = e => { tempTeacherImgBase64 = e.target.result; document.getElementById('trImgPreview').innerHTML = `<img src="${tempTeacherImgBase64}" class="thumb-mini">`; }; r.readAsDataURL(f); }
+function openTeacherRegModal() { tempTeacherImgBase64 = ''; document.getElementById('trImgPreview').innerHTML = ''; document.getElementById('teacherRegModal').classList.add('open'); }
+function registerTeacher() {
+  const name = document.getElementById('trName').value.trim(), phone = document.getElementById('trPhone').value.trim(), subject = document.getElementById('trSub').value.trim();
+  if (!name || !phone || !subject) return alert('Name, Mobile aur Subject zaroori hai!');
+  teachers.unshift({ id: 't' + Date.now(), name, phone, subject, qual: document.getElementById('trQual').value.trim() || 'Graduate', area: document.getElementById('trArea').value, salary: Number(document.getElementById('trSal').value) || 5000, img: tempTeacherImgBase64 || document.getElementById('trImgUrl').value.trim(), approved: false });
+  saveAll(); closeModal('teacherRegModal'); alert('✅ Teacher registration submit ho gaya!');
 }
+
+function renderTabs() { document.getElementById('tabsContainer').innerHTML = TABS.map(t => `<div class="tab-card ${activeTab===t.id?'active':''}" onclick="switchTab('${t.id}')"><span class="icon">${t.icon}</span><span class="label">${lang==='hi'?t.hi:t.en}</span></div>`).join(''); }
 
 function renderAll() {
   renderTabs();
@@ -508,15 +498,31 @@ function renderAll() {
 
   if (tab.type === 'service') {
     tb.innerHTML = `<div class="toolbar"><strong>${tab.icon} ${lang==='hi'?'अनुमान का प्रकार:':'Estimate Mode:'}</strong><div class="toggle-group"><button class="toggle-btn ${serviceMode==='labour'?'active':''}" onclick="serviceMode='labour';renderAll();">Labour Only</button><button class="toggle-btn ${serviceMode==='full'?'active':''}" onclick="serviceMode='full';renderAll();">Labour + Material</button></div></div>`;
+    const verified = workers.filter(w => w.cat === activeTab && w.approved);
+    if (verified.length) {
+      sp.innerHTML = `<div class="section-title"><span>✅ Verified Service Partners & Their Work Rates (${verified.length})</span></div>
+      <div class="grid" style="margin-bottom:14px;">
+        ${verified.map(w => `<div class="card">
+          <div>
+            <h3>${w.name} <span class="pill pill-green">Verified</span></h3>
+            <p class="sub">📍 ${w.area} • ${w.exp || 1} yrs exp</p>
+            <div style="margin:6px 0;">
+              <span class="pill pill-amber">₹${w.rate || 0} / ${w.unit || 'job'}</span>
+              <span class="pill pill-blue">Pay: ${w.payCycle || 'Daily'}</span>
+            </div>
+            ${(w.workPhotos && w.workPhotos.length) ? `<div class="work-strip">${w.workPhotos.map(p => `<img src="${p}" class="work-thumb" onclick="openImgModal('${p}')">`).join('')}</div>` : '<p class="sub">📷 No work photos uploaded yet</p>'}
+          </div>
+          <div style="margin-top:8px; display:flex; gap:6px;"><a class="btn btn-sm" href="tel:${w.phone}" style="text-decoration:none;">📞 Call</a></div>
+        </div>`).join('')}
+      </div>`;
+    }
     hd.innerHTML = `<span>${lang==='hi'?tab.hi:tab.en}</span>`;
     gr.innerHTML = catalog.filter(i => i.cat === activeTab).map(item => {
       const lo = serviceMode==='labour'?item.minL:item.minF, hi = serviceMode==='labour'?item.maxL:item.maxF, qty = cart[item.id]||0;
       return `<div class="card"><div>${item.img?`<img class="card-media" src="${item.img}">`:''}<div class="card-top"><div class="item-icon">${item.icon}</div><div><h3>${lang==='hi'?item.hi:item.en}</h3></div></div><div class="price-row"><span class="price">₹${lo} – ₹${hi}</span><span class="unit">/ ${item.unit}</span></div></div><div class="qty-bar">${item.video?`<button class="btn btn-sm btn-blue" onclick="openVideoModal('${item.en}','${item.video}')">▶️ Video</button>`:'<span></span>'}<div class="qty-ctrl"><button onclick="changeQty('${item.id}',-1)">−</button><span>${qty}</span><button onclick="changeQty('${item.id}',1)">+</button></div></div></div>`;
     }).join('');
   } else if (tab.type === 'material') {
-    nt.innerHTML = `<div class="notice">${activeTab==='houseshop'
-      ? '🏠 House Shop: Admin / verified local shop partners products, photos, aur rates update karte hain. Customer order + ~25% token advance se book kar sakta hai.'
-      : '🚚 Direct-to-Site Partner Delivery (~25% token advance).'}</div>`;
+    nt.innerHTML = `<div class="notice">${activeTab==='houseshop' ? '🏠 House Shop: Admin / shop partners manage items, rates & photos.' : '🚚 Direct-to-Site Delivery.'}</div>`;
     hd.innerHTML = `<span>${tab.icon} ${lang==='hi'?tab.hi:tab.en}</span>`;
     gr.innerHTML = catalog.filter(i => i.cat === activeTab).map(item => {
       const qty = cart[item.id]||0;
@@ -559,20 +565,57 @@ function updateTotals() { const s = getCartSummary(); document.getElementById('c
 function openCheckout() {
   const s = getCartSummary(); if (!s.count) return alert('Pehle item chunein!');
   document.getElementById('checkoutItems').innerHTML = s.lines.map(l=>`<div class="summary-line"><span>${l.name} × ${l.qty}</span><strong>₹${l.lo}</strong></div>`).join('');
-  document.getElementById('payBreakdown').innerHTML = `<div class="summary-line"><span>Token Advance (25%):</span><strong>₹${Math.round(s.min*0.25)}</strong></div>`;
+  document.getElementById('payBreakdown').innerHTML = `<div class="summary-line"><span>Total Approx.:</span><strong>₹${s.min}</strong></div>`;
   document.getElementById('checkoutModal').classList.add('open');
 }
 function submitOrder() {
   const name = document.getElementById('cName').value.trim(), phone = document.getElementById('cPhone').value.trim();
   if (!name || !phone) return alert('Naam aur Mobile zaroori hai!');
   const s = getCartSummary();
-  orders.unshift({ id:'SS-'+Date.now().toString().slice(-5), date:new Date().toLocaleString('en-IN'), name, phone, area:document.getElementById('cArea').value, lines:s.lines, cats:s.cats, min:s.min, max:s.max, status:'Pending', acceptedBy:null });
-  saveAll(); cart={}; closeModal('checkoutModal'); renderAll(); alert('✅ Order confirmed & synced!');
+  orders.unshift({
+    id: 'SS-' + Date.now().toString().slice(-5), date: new Date().toLocaleString('en-IN'),
+    name, phone, area: document.getElementById('cArea').value, payMode: document.getElementById('cPay').value,
+    lines: s.lines, cats: s.cats, min: s.min, max: s.max,
+    paidAmount: 0, dueAmount: s.min, paymentStatus: 'Unpaid',
+    status: 'Pending', acceptedBy: null
+  });
+  saveAll(); cart = {}; closeModal('checkoutModal'); renderAll(); alert('✅ Order confirmed! Payment track karne ke liye "My Orders / Payment" kholein.');
 }
 function shareWhatsApp() {
   const s = getCartSummary();
-  let txt = `*SevaSetu Digital Parchi*\n` + s.lines.map(l=>`• ${l.name} x${l.qty}: ₹${l.lo}`).join('\n') + `\nTotal: ₹${s.min}`;
-  window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+  window.open('https://wa.me/?text=' + encodeURIComponent(`*SevaSetu Digital Parchi*\n` + s.lines.map(l=>`• ${l.name} x${l.qty}: ₹${l.lo}`).join('\n') + `\nTotal: ₹${s.min}`), '_blank');
+}
+
+function openMyOrdersModal() {
+  const box = document.getElementById('myOrdersList');
+  if (!orders.length) { box.innerHTML = '<div class="summary-box">Abhi koi order nahi hai.</div>'; }
+  else {
+    box.innerHTML = orders.map(o => {
+      const paid = Number(o.paidAmount) || 0;
+      const due = Math.max(0, o.min - paid);
+      const badge = paid >= o.min ? '<span class="pill pill-green">✅ Full Paid</span>' : `<span class="pill pill-red">⏳ Due: ₹${due}</span>`;
+      return `<div class="card" style="margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+          <strong>${o.id} — ${o.name} (${o.area})</strong> ${badge}
+        </div>
+        <p class="sub">Total Bill: ₹${o.min} • Paid: ₹${paid} • Due: ₹${due} • ${o.date}</p>
+        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center;">
+          <input id="payInp_${o.id}" type="number" min="0" value="${paid || o.min}" style="width:120px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;">
+          <button class="btn btn-sm btn-primary" onclick="submitCustomerPayment('${o.id}')">💳 Submit Payment</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  document.getElementById('myOrdersModal').classList.add('open');
+}
+
+function submitCustomerPayment(oid) {
+  const o = orders.find(x => x.id === oid); if (!o) return;
+  const val = Math.max(0, Number(document.getElementById('payInp_' + oid).value) || 0);
+  o.paidAmount = val;
+  o.dueAmount = Math.max(0, o.min - val);
+  o.paymentStatus = o.dueAmount === 0 ? 'Full Paid' : `Due ₹${o.dueAmount}`;
+  saveAll(); openMyOrdersModal(); alert(o.dueAmount === 0 ? '✅ Full payment recorded!' : `⏳ Partial payment recorded. Due: ₹${o.dueAmount}`);
 }
 
 function updateWorkerBadge() { const p = orders.filter(o=>o.status==='Pending').length; const b = document.getElementById('workerAlertBadge'); b.style.display = p?'inline-block':'none'; b.textContent = p; }
@@ -582,10 +625,35 @@ function openWorkerPanel() {
 }
 function renderWorkerPanel() {
   const w = workers.find(x=>x.id===document.getElementById('activeWorkerSelect').value);
+  const ed = document.getElementById('partnerProfileEditor');
   const box = document.getElementById('workerOrdersList');
-  if (!w) { box.innerHTML = 'No approved partner.'; return; }
+  if (!w) { ed.innerHTML = 'No approved partner.'; box.innerHTML = ''; return; }
+  ed.innerHTML = `<div class="form-row">
+    <div class="form-group"><label>My Rate (₹)</label><input id="epRate" type="number" value="${w.rate||0}"></div>
+    <div class="form-group"><label>Unit</label><select id="epUnit"><option value="point" ${w.unit==='point'?'selected':''}>Per Point</option><option value="sq ft" ${w.unit==='sq ft'?'selected':''}>Per sq ft</option><option value="day" ${w.unit==='day'?'selected':''}>Per Day</option><option value="job" ${w.unit==='job'?'selected':''}>Per Job</option></select></div>
+  </div>
+  <div class="form-row">
+    <div class="form-group"><label>Payment Cycle</label><select id="epCycle"><option value="Daily" ${w.payCycle==='Daily'?'selected':''}>Daily</option><option value="Weekly" ${w.payCycle==='Weekly'?'selected':''}>Weekly</option><option value="Monthly" ${w.payCycle==='Monthly'?'selected':''}>Monthly</option></select></div>
+    <div class="form-group"><label>Add Work Photo (URL / File)</label><input id="epPhotoUrl" placeholder="https://..."><input type="file" accept="image/*" onchange="addWorkPhotoFile('${w.id}', this)"></div>
+  </div>
+  <button class="btn btn-sm btn-primary" onclick="updatePartnerProfile('${w.id}')">💾 Save My Rate & Photo</button>`;
   const rel = orders.filter(o=>o.cats && o.cats.includes(w.cat));
-  box.innerHTML = rel.length ? rel.map(o => `<div class="card" style="margin-bottom:8px;"><strong>${o.id} — ${o.name} (${o.area})</strong><div style="margin-top:6px;"><a class="btn btn-sm" target="_blank" href="https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(w.area)}&destination=${encodeURIComponent(o.area)}">🗺️ Map</a> ${o.status==='Accepted'?`<span class="pill pill-green">Accepted by ${o.acceptedBy}</span>`:`<button class="btn btn-sm btn-primary" onclick="acceptOrder('${o.id}','${w.id}')">✅ Accept</button>`}</div></div>`).join('') : '<div class="summary-box">No orders in this category.</div>';
+  box.innerHTML = rel.length ? rel.map(o => `<div class="card" style="margin-bottom:8px;"><strong>${o.id} — ${o.name} (${o.area})</strong><p class="sub">Bill: ₹${o.min} • <span class="pill ${o.dueAmount===0 && o.paidAmount>0?'pill-green':'pill-amber'}">${o.paymentStatus||'Unpaid'}</span></p><div style="margin-top:6px;"><a class="btn btn-sm" target="_blank" href="https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(w.area)}&destination=${encodeURIComponent(o.area)}">🗺️ Map</a> ${o.status==='Accepted'?`<span class="pill pill-green">Accepted by ${o.acceptedBy}</span>`:`<button class="btn btn-sm btn-primary" onclick="acceptOrder('${o.id}','${w.id}')">✅ Accept</button>`}</div></div>`).join('') : '<div class="summary-box">No orders in this category.</div>';
+}
+function addWorkPhotoFile(wid, inp) {
+  const f = inp.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = e => { const w = workers.find(x=>x.id===wid); if(w){ w.workPhotos = w.workPhotos||[]; w.workPhotos.push(e.target.result); saveAll(); renderAll(); renderWorkerPanel(); } };
+  r.readAsDataURL(f);
+}
+function updatePartnerProfile(wid) {
+  const w = workers.find(x=>x.id===wid); if (!w) return;
+  w.rate = Number(document.getElementById('epRate').value)||0;
+  w.unit = document.getElementById('epUnit').value;
+  w.payCycle = document.getElementById('epCycle').value;
+  const u = document.getElementById('epPhotoUrl').value.trim();
+  if (u) { w.workPhotos = w.workPhotos||[]; w.workPhotos.push(u); }
+  saveAll(); renderAll(); renderWorkerPanel(); alert('✅ Rate & Work Photos updated!');
 }
 function acceptOrder(oid, wid) { const o=orders.find(x=>x.id===oid), w=workers.find(x=>x.id===wid); if(!o||!w||o.status==='Accepted')return; o.status='Accepted'; o.acceptedBy=w.name; saveAll(); renderWorkerPanel(); updateWorkerBadge(); }
 
@@ -597,9 +665,9 @@ function handleNewImgFile(inp) { const f=inp.files[0]; if(!f)return; const r=new
 function renderAdminBody() {
   const body = document.getElementById('adminBody');
   if (adminTab === 'orders') {
-    body.innerHTML = `<div class="table-wrap"><table><tr><th>ID</th><th>Customer</th><th>Area</th><th>Total</th><th>Status</th></tr>${orders.map(o=>`<tr><td>${o.id}</td><td>${o.name}</td><td>${o.area}</td><td>₹${o.min}</td><td>${o.status}${o.acceptedBy?' ('+o.acceptedBy+')':''}</td></tr>`).join('')}</table></div>`;
+    body.innerHTML = `<div class="table-wrap"><table><tr><th>ID</th><th>Customer</th><th>Total</th><th>Paid / Due</th><th>Status</th></tr>${orders.map(o=>`<tr><td>${o.id}</td><td>${o.name}<br><small>${o.area}</small></td><td>₹${o.min}</td><td>${o.paidAmount>=o.min?'<span class="pill pill-green">Full Paid</span>':`<span class="pill pill-red">Paid ₹${o.paidAmount||0} | Due ₹${o.dueAmount??o.min}</span>`}</td><td>${o.status}${o.acceptedBy?' ('+o.acceptedBy+')':''}</td></tr>`).join('')}</table></div>`;
   } else if (adminTab === 'workers') {
-    body.innerHTML = `<div class="table-wrap"><table><tr><th>Name</th><th>Cat</th><th>Status</th><th>Action</th></tr>${workers.map(w=>`<tr><td>${w.name}</td><td>${w.cat}</td><td>${w.approved?'Approved':'Pending'}</td><td>${!w.approved?`<button class="btn btn-sm btn-primary" onclick="approveWorker('${w.id}')">Approve</button>`:''}</td></tr>`).join('')}</table></div>`;
+    body.innerHTML = `<div class="table-wrap"><table><tr><th>Name</th><th>Cat</th><th>Rate & Pay</th><th>Status</th><th>Action</th></tr>${workers.map(w=>`<tr><td>${w.name}</td><td>${w.cat}</td><td>₹${w.rate||0}/${w.unit||'job'} (${w.payCycle||'Daily'})</td><td>${w.approved?'Approved':'Pending'}</td><td>${!w.approved?`<button class="btn btn-sm btn-primary" onclick="approveWorker('${w.id}')">Approve</button>`:''}</td></tr>`).join('')}</table></div>`;
   } else if (adminTab === 'teachers') {
     body.innerHTML = `<div class="table-wrap"><table><tr><th>Photo</th><th>Name</th><th>Subject</th><th>Status</th><th>Action</th></tr>${teachers.map(t=>`<tr><td>${t.img?`<img class="thumb-mini" src="${t.img}">`:'—'}</td><td>${t.name}</td><td>${t.subject}</td><td>${t.approved?'Approved':'Pending'}</td><td>${!t.approved?`<button class="btn btn-sm btn-primary" onclick="approveTeacher('${t.id}')">Approve</button>`:''}</td></tr>`).join('')}</table></div>`;
   } else {
