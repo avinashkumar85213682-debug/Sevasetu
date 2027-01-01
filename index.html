@@ -460,6 +460,26 @@
   </div>
 </div>
 
+<!-- App Refer & Share Modal -->
+<div class="modal-bg" id="shareModal">
+  <div class="modal" style="max-width:440px;text-align:center;">
+    <div class="modal-head"><h2>📤 App Refer & Share</h2><button class="btn btn-sm" onclick="closeModal('shareModal')">✕</button></div>
+    <p class="sub" style="margin-bottom:10px;">Apne doston, parivar aur mistri bhaiyon ke saath <b>SevaSetu | सेवासेतु</b> share karein!</p>
+    <div class="summary-box" style="text-align:left;">
+      <div class="summary-line"><span>Aapka Referral Code:</span><strong id="refCodeText">SS-APP</strong></div>
+      <div class="form-group" style="margin-top:8px;margin-bottom:0;">
+        <label>App Share Link</label>
+        <input id="shareLinkInput" readonly onclick="this.select()">
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px;">
+      <button class="btn btn-primary" style="background:#16a34a;border-color:#16a34a;" onclick="shareAppWhatsApp()">💬 WhatsApp Share</button>
+      <button class="btn btn-blue" onclick="copyShareLink()">📋 Copy Link</button>
+      <button class="btn btn-amber" onclick="nativeShareApp()">📱 More Apps</button>
+    </div>
+  </div>
+</div>
+
 <!-- Admin Modal -->
 <div class="modal-bg" id="adminModal">
   <div class="modal modal-lg">
@@ -542,8 +562,16 @@ const DEFAULT_CATALOG = [
 ];
 
 const DEFAULT_WORKERS = [
-  { id: 'w1', name: 'Raju Sharma', phone: '9876543210', pin: '1234', cat: 'electrician', state: 'Bihar', district: 'West Champaran', area: 'Harnatand', pincode: '845105', expense: 100, payCycle: 'Weekly', avatar: '', workPhotos: [], approved: true, serviceRates: [{ work: 'Full House Wiring', rate: 180, unit: 'point' }, { work: 'Ceiling Fan Fitting', rate: 200, unit: 'job' }] },
-  { id: 'w2', name: 'Mohan Plumber', phone: '9876543215', pin: '1234', cat: 'plumber', state: 'Bihar', district: 'West Champaran', area: 'Harnatand', pincode: '845105', expense: 120, payCycle: 'Daily', avatar: '', workPhotos: [], approved: true, serviceRates: [{ work: 'Tap / Leakage Fix', rate: 150, unit: 'job' }] }
+  { id: 'w1', name: 'Raju Sharma', phone: '9876543210', email: 'raju@sevasetu.in', pin: '1234', cat: 'electrician', state: 'Bihar', district: 'West Champaran', area: 'Harnatand', pincode: '845105', expense: 100, payCycle: 'Weekly', avatar: '', workPhotos: [], approved: true, serviceRates: [{ work: 'Full House Wiring', rate: 180, unit: 'point' }, { work: 'Ceiling Fan Fitting', rate: 200, unit: 'job' }, { work: 'Pole / Main Line Repair', rate: 350, unit: 'job' }] },
+  { id: 'w3', name: 'Amit Electricals', phone: '9876543211', email: 'amit@sevasetu.in', pin: '1234', cat: 'electrician', state: 'Bihar', district: 'West Champaran', area: 'Bagaha', pincode: '845101', expense: 150, payCycle: 'Daily', avatar: '', workPhotos: [], approved: true, serviceRates: [{ work: 'Full House Wiring', rate: 240, unit: 'point' }, { work: 'Ceiling Fan Fitting', rate: 280, unit: 'job' }] },
+  { id: 'w2', name: 'Mohan Plumber', phone: '9876543215', email: 'mohan@sevasetu.in', pin: '1234', cat: 'plumber', state: 'Bihar', district: 'West Champaran', area: 'Harnatand', pincode: '845105', expense: 120, payCycle: 'Daily', avatar: '', workPhotos: [], approved: true, serviceRates: [{ work: 'Tap / Leakage Fix', rate: 150, unit: 'job' }, { work: 'Bathroom Full Fitting', rate: 420, unit: 'point' }, { work: 'Water Tank Fitting', rate: 550, unit: 'job' }] },
+  { id: 'w4', name: 'Suresh Pipe Works', phone: '9876543216', email: 'suresh@sevasetu.in', pin: '1234', cat: 'plumber', state: 'Bihar', district: 'West Champaran', area: 'Kataiya', pincode: '845105', expense: 100, payCycle: 'Weekly', avatar: '', workPhotos: [], approved: true, serviceRates: [{ work: 'Tap / Leakage Fix', rate: 220, unit: 'job' }, { work: 'Bathroom Full Fitting', rate: 580, unit: 'point' }, { work: 'Water Tank Fitting', rate: 750, unit: 'job' }] },
+  { id: 'w5', name: 'Deepak Carpenter', phone: '9876543220', email: 'deepak@sevasetu.in', pin: '1234', cat: 'carpenter', state: 'Bihar', district: 'West Champaran', area: 'Harnatand', pincode: '845105', expense: 100, payCycle: 'Weekly', avatar: '', workPhotos: [], approved: true, serviceRates: [{ work: 'Door Lock / Hinge', rate: 180, unit: 'job' }, { work: 'Furniture Making', rate: 320, unit: 'sq ft' }] },
+  { id: 'w6', name: 'Vikash Wood Works', phone: '9876543221', email: 'vikash@sevasetu.in', pin: '1234', cat: 'carpenter', state: 'Bihar', district: 'West Champaran', area: 'Sidhaw', pincode: '845105', expense: 120, payCycle: 'Daily', avatar: '', workPhotos: [], approved: true, serviceRates: [{ work: 'Door Lock / Hinge', rate: 300, unit: 'job' }, { work: 'Furniture Making', rate: 450, unit: 'sq ft' }] },
+  { id: 'w7', name: 'Manoj Rajmistri', phone: '9876543230', email: 'manoj@sevasetu.in', pin: '1234', cat: 'mason', state: 'Bihar', district: 'West Champaran', area: 'Harnatand', pincode: '845105', expense: 150, payCycle: 'Daily', avatar: '', workPhotos: [], approved: true, serviceRates: [{ work: 'Brick Masonry', rate: 600, unit: 'day' }, { work: 'Tiles Fitting', rate: 25, unit: 'sq ft' }] },
+  { id: 'w8', name: 'Ramesh Civil Team', phone: '9876543231', email: 'ramesh@sevasetu.in', pin: '1234', cat: 'mason', state: 'Bihar', district: 'West Champaran', area: 'Mahuawa', pincode: '845105', expense: 200, payCycle: 'Weekly', avatar: '', workPhotos: [], approved: true, serviceRates: [{ work: 'Brick Masonry', rate: 750, unit: 'day' }, { work: 'Tiles Fitting', rate: 35, unit: 'sq ft' }] },
+  { id: 'w9', name: 'Pankaj Painter', phone: '9876543240', email: 'pankaj@sevasetu.in', pin: '1234', cat: 'painter', state: 'Bihar', district: 'West Champaran', area: 'Harnatand', pincode: '845105', expense: 80, payCycle: 'Weekly', avatar: '', workPhotos: [], approved: true, serviceRates: [{ work: 'Wall Putty (2 Coats)', rate: 7, unit: 'sq ft' }, { work: 'Interior Paint', rate: 10, unit: 'sq ft' }] },
+  { id: 'w10', name: 'Ravi Colour Studio', phone: '9876543241', email: 'ravi@sevasetu.in', pin: '1234', cat: 'painter', state: 'Bihar', district: 'West Champaran', area: 'Bagaha', pincode: '845101', expense: 120, payCycle: 'Daily', avatar: '', workPhotos: [], approved: true, serviceRates: [{ work: 'Wall Putty (2 Coats)', rate: 10, unit: 'sq ft' }, { work: 'Interior Paint', rate: 14, unit: 'sq ft' }] }
 ];
 
 const DEFAULT_TEACHERS = [
@@ -713,13 +741,14 @@ function renderHeader() {
       }
       <button class="btn btn-primary" onclick="openPartnerHub()">🤝 Seva Partner</button>
       <button class="btn" onclick="openMyOrdersModal()">💳 Orders</button>
+      <button class="btn" onclick="openShareModal()">📤 Share</button>
       <button class="btn" onclick="openNotifs()">🔔 ${unread ? `<span class="badge-dot">${unread}</span>` : ''}</button>
       <button class="btn" onclick="document.getElementById('adminModal').classList.add('open')">🔒 Admin</button>`;
     rb.innerHTML = activeCustomer
       ? `<span>👤 Logged in as <strong>${activeCustomer.name}</strong> (${activeCustomer.phone}${activeCustomer.email ? ' • ' + activeCustomer.email : ''}) — Apna order status <b>💳 Orders</b> mein dekhein.</span>`
       : `<span>👤 <strong>Customer Preview</strong> — Service Partner, Teacher, Seller ya Room Owner banne ke liye upar <b>🤝 Seva Partner</b> par click karein.</span>`;
   } else {
-    ha.innerHTML = `<button class="btn" onclick="openForgotPinModal()">🔑 Change PIN</button><button class="btn" onclick="openNotifs()">🔔 ${unread ? `<span class="badge-dot">${unread}</span>` : ''}</button><button class="btn btn-danger" onclick="logoutToCustomer()">↩ Logout</button>`;
+    ha.innerHTML = `<button class="btn" onclick="openShareModal()">📤 Share</button><button class="btn" onclick="openForgotPinModal()">🔑 Change PIN</button><button class="btn" onclick="openNotifs()">🔔 ${unread ? `<span class="badge-dot">${unread}</span>` : ''}</button><button class="btn btn-danger" onclick="logoutToCustomer()">↩ Logout</button>`;
     rb.innerHTML = `<span>🔐 <strong>${session.role.toUpperCase()} Private Dashboard</strong> — केवल आपका डेटा व ऑर्डर दिख रहे हैं।</span>`;
   }
 }
@@ -1005,6 +1034,51 @@ function openNotifs() {
     </div>`).join('') : '<div class="summary-box">No notifications yet.</div>';
   document.getElementById('notifModal').classList.add('open');
   renderHeader();
+}
+
+function getAppRefData() {
+  const refCode = activeCustomer
+    ? ('SS-' + (activeCustomer.phone || activeCustomer.id).slice(-4).toUpperCase())
+    : (session.userId ? 'SS-' + session.userId.slice(-4).toUpperCase() : 'SS-APP');
+  const baseUrl = (window.location.href && window.location.href.startsWith('http'))
+    ? window.location.href.split('?')[0]
+    : 'https://sevasetu.app';
+  const link = `${baseUrl}?ref=${encodeURIComponent(refCode)}`;
+  const msg = `Namaste! *SevaSetu | सेवासेतु* — Har Kaam, Har Saaman, Ek Jagah!\nElectrician, Plumber, Carpenter, Rajmistri, Painter, Construction Material, Room Rental & Teachers sab ek hi app par.\n\nReferral Code: *${refCode}*\nAbhi open karein: ${link}`;
+  return { refCode, link, msg };
+}
+
+function openShareModal() {
+  const data = getAppRefData();
+  document.getElementById('refCodeText').textContent = data.refCode;
+  document.getElementById('shareLinkInput').value = data.link;
+  document.getElementById('shareModal').classList.add('open');
+}
+
+function shareAppWhatsApp() {
+  const data = getAppRefData();
+  window.open(`https://wa.me/?text=${encodeURIComponent(data.msg)}`, '_blank');
+}
+
+function copyShareLink() {
+  const inp = document.getElementById('shareLinkInput');
+  inp.select();
+  inp.setSelectionRange(0, 99999);
+  try {
+    document.execCommand('copy');
+    showToast('✅ Share link copied!');
+  } catch (e) {
+    showToast('Link copy nahi ho paya, manually copy karein.');
+  }
+}
+
+function nativeShareApp() {
+  const data = getAppRefData();
+  if (navigator.share) {
+    navigator.share({ title: 'SevaSetu | सेवासेतु', text: data.msg, url: data.link }).catch(() => {});
+  } else {
+    shareAppWhatsApp();
+  }
 }
 
 function openRoleLogin(role) {
